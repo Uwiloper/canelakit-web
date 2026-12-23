@@ -18,7 +18,20 @@
   document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('header')) ponerMenu(false); });
 
   // Kit: tocar una pieza la levanta y dice qué hace
-  const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '«Juan te yapeó 25 soles»', 'Clientes y cobros: en construcción'];
+  const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '', 'Clientes y cobros: en construcción'];
+  // Lo que dice Cheka: cada toque, una cosa distinta (voces de la web de Cheka)
+  const frases = [
+    { txt: '«Juan te yapeó 25 soles»', a: ['/audio/moneda.wav', '/audio/voz-yape.mp3'] },
+    { txt: '«El yapeo a tu proveedor lo anoto como gasto»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto.mp3'] },
+    { txt: '«María te plineó 48 soles con 50»', a: ['/audio/moneda.wav', '/audio/voz-plin.mp3'] },
+    { txt: '«Lo que cobraste hoy, y tus gastos aparte»', a: ['/audio/voz-resumen.mp3'] },
+    { txt: '«Luis te transfirió 120 soles por BCP»', a: ['/audio/moneda.wav', '/audio/voz-bcp.mp3'] },
+    { txt: '«¿Alguien mira tu pantalla? Tapo los montos»', a: ['/audio/voz-ojo.mp3'] },
+  ];
+  const textoDe = {};
+  frases.forEach((f) => (textoDe[f.a[f.a.length - 1]] = f.txt));
+  let frase = -1;
+  let vecesCheka = 0;
   const giros = { 1: -2, 2: 1, 3: 2 };
   let activa = 0;
   const ponerKit = () => {
@@ -34,16 +47,48 @@
     $('#globos').style.justifyContent = ['center', 'flex-start', 'center', 'flex-end'][activa];
   };
   let tocado = false;
+  const pistaKit = $('[data-si="g0"]');
   $$('[data-ver]').forEach((b) => b.addEventListener('click', () => {
     const n = +b.dataset.ver;
-    activa = activa === n ? 0 : n;
-    if (!tocado) { tocado = true; $('[data-si="g0"]').hidden = true; }
+    // Cheka no se apaga al tocarla otra vez: dice la siguiente frase
+    activa = n === 2 ? 2 : activa === n ? 0 : n;
+    tocado = true;
+    pistaKit.hidden = true;
+    if (activa === 2) {
+      frase = (frase + 1) % frases.length;
+      hace[2] = frases[frase].txt;
+      $('[data-si="g2"]').hidden = true;
+      void $('[data-si="g2"]').offsetWidth; // vuelve a saltar el globo
+      vecesCheka += 1;
+    }
     ponerKit();
-    // Tocar a Cheka la hace hablar
-    if (activa === 2) hablar(['/audio/moneda.wav', '/audio/voz-yape.mp3'], null);
+    if (activa === 2) hablar(frases[frase].a, null);
     else if (pista >= 0 && !boton) { audio.pause(); terminar(); }
   }));
   ponerKit();
+
+  // Cheka en el celular (tarjeta de Cheka): canta sola mientras se ve
+  const cel = $('.cel-cheka');
+  let ultimoCanto = 0;
+  function cantar(txt) {
+    if (!cel) return;
+    $('[data-canta-txt]', cel).textContent = txt;
+    cel.classList.remove('suena');
+    void cel.offsetWidth;
+    cel.classList.add('suena');
+    ultimoCanto = Date.now();
+  }
+  if (cel && 'IntersectionObserver' in window) {
+    let n = 0;
+    let reloj = 0;
+    new IntersectionObserver(([e]) => {
+      clearInterval(reloj);
+      if (!e.isIntersecting) return;
+      const toca = () => { if (Date.now() - ultimoCanto > 3500) cantar(frases[n++ % frases.length].txt); };
+      toca();
+      reloj = setInterval(toca, 4300);
+    }, { threshold: 0.35 }).observe(cel);
+  }
 
   // Escuchar a Cheka: moneda y voz, tres cobros seguidos (los audios son los de la web de Cheka)
   const todas = ['/audio/moneda.wav', '/audio/voz-yape.mp3', '/audio/moneda.wav', '/audio/voz-plin.mp3', '/audio/moneda.wav', '/audio/voz-bcp.mp3'];
@@ -52,6 +97,12 @@
   let pista = -1;
   let boton = null;
   const terminar = () => {
+    // La primera vez que Cheka habla en la caja, invita a tocarla otra vez
+    if (pista >= 0 && !boton && activa === 2 && vecesCheka === 1) {
+      pistaKit.textContent = 'Tócala otra vez';
+      pistaKit.hidden = false;
+      $('[data-si="g2"]').hidden = true;
+    }
     pista = -1;
     $$('[data-escuchar]').forEach((b) => {
       b.classList.remove('sonando');
@@ -63,6 +114,7 @@
     pista += 1;
     if (pista >= cola.length) return terminar();
     audio.src = cola[pista];
+    if (textoDe[cola[pista]]) cantar(textoDe[cola[pista]]);
     audio.play().catch(terminar);
   };
   audio.addEventListener('ended', siguiente);

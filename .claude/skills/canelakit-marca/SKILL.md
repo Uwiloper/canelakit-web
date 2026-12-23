@@ -10,7 +10,8 @@ description: Marca de CanelaKit (la empresa) y su relación con Cheka (el produc
 ## Quién es quién
 - **CanelaKit** es la empresa peruana; vende un kit de apps para mypes y emprendedores que se conectan entre sí.
 - **Cheka** es su primer producto (cobros con voz). Se escribe «Cheka, de CanelaKit». Keka es la voz de Cheka, no de la empresa.
-- Los módulos que vienen: **Clientes y cobros** (antes «Tesorería», llega *dentro* de Cheka) y **Catálogo**. Lo que no funciona se anuncia «en camino».
+- Los módulos que vienen: **Clientes y cobros** (llega *dentro* de Cheka), **Catálogo**, **Almacén** (productos e insumos) y **Reparto**. Cada uno con un nombre que dice lo que hace y la firma «de CanelaKit». En la web, lo que no funciona lleva la etiqueta «En construcción» (decisión del usuario, 2026-12-23).
+- El módulo de tesorería y contabilidad aún no tiene nombre: «Cuenta» está registrada en Indecopi (clase 9). Opciones: «Cuadre, de CanelaKit» o «Tesorería, de CanelaKit». Caja chica se queda en Cheka.
 - Mientras opere con RUC 10 no se presenta como S.A.C. No se ponen razón social, RUC ni textos legales sin que el usuario los dé.
 - En videos y redes de Cheka se habla solo de Cheka, salvo que el usuario diga otra cosa.
 
@@ -34,7 +35,7 @@ Inspirada en Canela, una pitbull «tosca» por fuera y cariñosa en casa. Canela
 | Verde | #1DD382 | **Solo Cheka**; nunca en el logo de CanelaKit |
 
 - Letra: Rubik 700 en titulares y marca (espaciado −0,04 a −0,055 em), Rubik 600 en textos. En la web va dentro del sitio, no desde Google Fonts.
-- Esquinas redondeadas de 16 a 36 px. Ilustraciones 3D de acabado plastilina: la caja canela con broches amarillos, las piezas de cada app, monedas con «S/».
+- Esquinas redondeadas de 16 a 36 px. CanelaKit va en 3D y las pantallas de cada producto van planas. Ilustraciones 3D de acabado plastilina: la caja canela con broches amarillos, las piezas de cada app, monedas con «S/».
 - **Logo: todavía no existe.** Hasta entonces, la palabra «CanelaKit» en Rubik 700. Guía: firme y suave a la vez, legible a 32 px, a una tinta, distinto de la burbuja verde de Cheka. Ideas en el documento: la caja de frente, tres piezas que encajan, la «K» como broche.
 
 ## Direcciones (decisión del 2026-12-22, tarea w-25 de la Ruta Cheka)

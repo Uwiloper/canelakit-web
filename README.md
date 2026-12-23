@@ -12,6 +12,9 @@ La web de la empresa CanelaKit. Es aparte de la web de Cheka (`cheka-web`), que 
 - Imágenes en WEBP, con `width`/`height` y, si se muestran más chicas que su tamaño, una versión chica en `srcset` (`nombre-700.webp`).
 - La letra Rubik va dentro del sitio (`public/fuentes/`), no desde Google Fonts.
 - Tesorería ya no es una app aparte: se llama «Clientes y cobros» y llega dentro de Cheka. Las imágenes `*-clientes.webp` son las de ese módulo.
+- Cada módulo lleva un nombre que dice lo que hace y la firma «de CanelaKit» debajo. En construcción: Clientes y cobros, Catálogo, Almacén (productos e insumos, sirve también al taller) y Reparto.
+- CanelaKit se dibuja en 3D de plastilina (la caja, las piezas, los íconos de cada módulo); las pantallas de cada producto van planas. Los íconos 3D nuevos salen de una escena de three.js (`app-almacen`, `app-reparto`).
+- `cheka-celular.webp` es la maqueta del celular de la web de Cheka. Las voces de `public/audio/` son las de la web de Cheka (Keka); `voz-gasto`, `voz-resumen` y `voz-ojo` son recortes de sus guías.
 - No se agregan términos, privacidad ni Libro de Reclamaciones sin la razón social y el RUC de CanelaKit.
 
 ## SEO (revisado 2026-12-23 con Lighthouse 12)
