@@ -33,12 +33,60 @@
     });
     $('#globos').style.justifyContent = ['center', 'flex-start', 'center', 'flex-end'][activa];
   };
+  let tocado = false;
   $$('[data-ver]').forEach((b) => b.addEventListener('click', () => {
     const n = +b.dataset.ver;
     activa = activa === n ? 0 : n;
+    if (!tocado) { tocado = true; $('[data-si="g0"]').hidden = true; }
     ponerKit();
   }));
   ponerKit();
+
+  // Escuchar a Cheka: moneda y voz, tres cobros seguidos (los audios son los de la web de Cheka)
+  const cola = ['/audio/moneda.wav', '/audio/voz-yape.mp3', '/audio/moneda.wav', '/audio/voz-plin.mp3', '/audio/moneda.wav', '/audio/voz-bcp.mp3'];
+  const audio = new Audio();
+  let pista = -1;
+  let boton = null;
+  const terminar = () => {
+    pista = -1;
+    $$('[data-escuchar]').forEach((b) => {
+      b.classList.remove('sonando');
+      $('[data-escuchar-txt]', b).textContent = b.dataset.texto;
+    });
+    boton = null;
+  };
+  const siguiente = () => {
+    pista += 1;
+    if (pista >= cola.length) return terminar();
+    audio.src = cola[pista];
+    audio.play().catch(terminar);
+  };
+  audio.addEventListener('ended', siguiente);
+  audio.addEventListener('error', terminar);
+  $$('[data-escuchar]').forEach((b) => b.addEventListener('click', () => {
+    if (pista >= 0) {
+      const mismo = boton === b;
+      audio.pause();
+      terminar();
+      if (mismo) return;
+    }
+    boton = b;
+    b.classList.add('sonando');
+    if (b.dataset.texto) $('[data-escuchar-txt]', b).textContent = 'Escuchando…';
+    siguiente();
+  }));
+
+  // Barra fija en celular: aparece cuando el botón del inicio ya no se ve y se va al llegar al cierre
+  const barra = $('[data-barra]');
+  if (barra && 'IntersectionObserver' in window) {
+    let inicioVisible = true;
+    let finVisible = false;
+    const poner = () => barra.classList.toggle('ver', !inicioVisible && !finVisible);
+    new IntersectionObserver(([e]) => { inicioVisible = e.isIntersecting || e.boundingClientRect.top > 0; poner(); })
+      .observe($('[data-inicio-cta]'));
+    new IntersectionObserver(([e]) => { finVisible = e.isIntersecting; poner(); })
+      .observe($('[data-fin]'));
+  }
 
   // Demo: una venta en tres pasos
   let paso = 1;
@@ -55,6 +103,20 @@
       b.style.color = on ? '#35160A' : '#FFFFFF';
     });
   };
-  $$('[data-paso]').forEach((b) => b.addEventListener('click', () => { paso = +b.dataset.paso; ponerPaso(); }));
+  // Avanza sola mientras se ve; si la persona toca un paso, se queda donde eligió
+  let solo = true;
+  let reloj = 0;
+  $$('[data-paso]').forEach((b) => b.addEventListener('click', () => {
+    solo = false;
+    clearInterval(reloj);
+    paso = +b.dataset.paso;
+    ponerPaso();
+  }));
   ponerPaso();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      clearInterval(reloj);
+      if (e.isIntersecting && solo) reloj = setInterval(() => { paso = (paso % 3) + 1; ponerPaso(); }, 3200);
+    }, { threshold: 0.4 }).observe($('#demo'));
+  }
 })();
