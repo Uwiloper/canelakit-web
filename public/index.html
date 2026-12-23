@@ -157,6 +157,30 @@ body{margin:0}
 .k .proximo-chico{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:#35160A;color:#FFE9D6;font-size:12px;font-weight:700;white-space:nowrap}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 .k .logo3d{animation:flota 4.5s ease-in-out infinite}
+/* Inicio en pantallas de todo tamaño: que la caja se vea al entrar */
+.k .inicio-texto{display:contents}
+@media (min-width:1000px) and (max-height:920px){
+.k .inicio-fondo{background-size:100% 100%!important}
+.k #inicio{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:center;text-align:left!important;min-height:100svh;padding:calc(78px + 20px) 20px 36px!important}
+.k .inicio-texto{display:flex;flex-direction:column;align-items:flex-start}
+.k .inicio-t{font-size:clamp(46px,4.5vw,70px)!important}
+.k .inicio-texto .par{justify-content:flex-start!important}
+.k #inicio>.kit{width:100%!important;margin:56px 0 0!important}}
+.k .kit{text-align:center}
+@media (max-width:860px){
+.k #inicio{padding-top:calc(78px + 22px)!important}
+.k .inicio-p{font-size:19px!important;margin-top:16px!important}
+.k .inicio-texto .par{margin-top:20px!important}
+.k .inicio-seg{margin-top:12px!important;font-size:15px!important}
+.k .kit{margin-top:56px!important}}
+@media (max-width:860px) and (max-height:760px){
+.k #inicio{padding-top:calc(78px + 16px)!important}
+.k .inicio-t{font-size:37px!important}
+.k .inicio-p{font-size:18px!important;margin-top:14px!important}
+.k .inicio-texto .par{margin-top:18px!important}
+.k .inicio-texto .par>*{min-height:50px!important}
+.k .inicio-seg{display:none}
+.k .kit{margin-top:54px!important}}
 .k [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -191,15 +215,17 @@ html{scroll-behavior:smooth}
 </header>
 
 <main>
-<div style="overflow: clip; background: linear-gradient(#BFE3FF 0 0) 0 0 / 100% calc(100% - min(20cqi, 164px)) no-repeat">
+<div class="inicio-fondo" style="overflow: clip; background: linear-gradient(#BFE3FF 0 0) 0 0 / 100% calc(100% - min(20cqi, 164px)) no-repeat">
 <section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: calc(78px + clamp(40px, 5cqi, 64px)) 20px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center">
-<h1 style="margin: 0; font-weight: 700; font-size: clamp(43px, 6.6cqi, 84px); line-height: 1; letter-spacing: -0.045em"><span class="e1" style="display: block; text-wrap: balance">La tecnología parece brava.</span> <span class="e2" style="display: block; text-wrap: balance">La nuestra es de la casa.</span></h1>
-<p class="e3" style="margin: 22px 0 0; max-width: 30em; font-size: 21px; line-height: 1.45; text-wrap: balance">Empieza con <strong style="font-weight: 600">Cheka</strong>: te avisa en voz alta cuando te pagan por Yape, Plin o tu banco. Gratis mientras está en pruebas.</p>
+<div class="inicio-texto">
+<h1 class="inicio-t" style="margin: 0; font-weight: 700; font-size: clamp(43px, 6.6cqi, 84px); line-height: 1; letter-spacing: -0.045em"><span class="e1" style="display: block; text-wrap: balance">La tecnología parece brava.</span> <span class="e2" style="display: block; text-wrap: balance">La nuestra es de la casa.</span></h1>
+<p class="e3 inicio-p" style="margin: 22px 0 0; max-width: 30em; font-size: 21px; line-height: 1.45; text-wrap: balance">Empieza con <strong style="font-weight: 600">Cheka</strong>: te avisa en voz alta cuando te pagan por Yape, Plin o tu banco. Gratis mientras está en pruebas.</p>
 <div class="par" style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
 <a class="osc e4" href="https://cheka-pe-six.vercel.app/tester?utm_source=canelakit&amp;utm_medium=web" data-inicio-cta style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #35160A">Probar Cheka gratis</a>
 <button type="button" class="e5 escuchar" data-escuchar data-texto="Escuchar a Cheka" aria-label="Escuchar a Cheka: «Juan te yapeó 25 soles.» «María te plineó 48 soles con 50 céntimos.» «Luis te transfirió 120 soles por BCP.»" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-escuchar-txt>Escuchar a Cheka</span></button>
 </div>
-<p class="e5" style="margin: 16px 0 0; font-size: 16px; line-height: 1.4; color: #6B2A12; text-wrap: balance"><span style="white-space: nowrap">Solo necesitas un Android</span> · <span style="white-space: nowrap">No toca tu plata</span> · <span style="white-space: nowrap">Te ayudamos a instalarla</span></p>
+<p class="e5 inicio-seg" style="margin: 16px 0 0; font-size: 16px; line-height: 1.4; color: #6B2A12; text-wrap: balance"><span style="white-space: nowrap">Solo necesitas un Android</span> · <span style="white-space: nowrap">No toca tu plata</span> · <span style="white-space: nowrap">Te ayudamos a instalarla</span></p>
+</div>
 
 <div class="kit e6" style="position: relative; flex: none; width: min(100%, 900px); margin: clamp(76px, 6.4cqi, 82px) auto 0; aspect-ratio: 1.66">
 <img src="/img/caja-sombra.webp" srcset="/img/caja-sombra-700.webp 700w, /img/caja-sombra.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
@@ -228,7 +254,7 @@ html{scroll-behavior:smooth}
 
 <div class="cheka crece" style="overflow: clip; border-radius: 36px; background: #1DD382">
 <div style="padding: clamp(28px, 4.4cqi, 56px); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
-<img class="logo3d" src="/img/logo-cheka-3d.webp" srcset="/img/logo-cheka-3d-320.webp 320w, /img/logo-cheka-3d.webp 640w" sizes="240px" width="640" height="430" alt="Cheka" style="display: block; width: clamp(190px, 20cqi, 240px); height: auto; margin: -14px 0 -10px -12px">
+<img class="logo3d" src="/img/logo-cheka-3d.webp" srcset="/img/logo-cheka-3d-320.webp 320w, /img/logo-cheka-3d.webp 640w" sizes="240px" width="640" height="433" alt="Cheka" style="display: block; width: clamp(190px, 20cqi, 240px); height: auto; margin: -14px 0 -10px -12px">
 <h3 style="margin: 0; font-weight: 700; font-size: clamp(32px, 3.8cqi, 46px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance">Te avisa en voz alta cuando te pagan</h3>
 <p style="margin: 0; max-width: 22em; font-size: 19px; line-height: 1.45">Por Yape, Plin o tu banco. Tú sigues atendiendo, sin sacar el celular. Está en pruebas y es gratis.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
