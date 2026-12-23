@@ -19,14 +19,15 @@
 
   // Kit: tocar una pieza la levanta y dice qué hace
   const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '', 'Clientes y cobros: en construcción'];
-  // Lo que dice Cheka: cada toque, una cosa distinta (voces de la web de Cheka)
+  // Lo que dice Cheka: cada toque, una cosa distinta. Voz de Keka armada con sus piezas, como en la app (no se usa la voz Celeste)
   const frases = [
     { txt: '«Juan te yapeó 25 soles»', a: ['/audio/moneda.wav', '/audio/voz-yape.mp3'] },
-    { txt: '«El yapeo a tu proveedor lo anoto como gasto»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto.mp3'] },
-    { txt: '«María te plineó 48 soles con 50»', a: ['/audio/moneda.wav', '/audio/voz-plin.mp3'] },
-    { txt: '«Lo que cobraste hoy, y tus gastos aparte»', a: ['/audio/voz-resumen.mp3'] },
+    { txt: '«Le yapeaste 85 soles a Pedro»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto.mp3'] },
+    { txt: '«María te plineó 48 soles con 50 céntimos»', a: ['/audio/moneda.wav', '/audio/voz-plin.mp3'] },
+    { txt: '«Te sipearon 15 soles»', a: ['/audio/moneda.wav', '/audio/voz-sip.mp3'] },
+    { txt: '«Ana te transfirió por Interbank. Falta ver el monto»', a: ['/audio/moneda.wav', '/audio/voz-falta.mp3'] },
     { txt: '«Luis te transfirió 120 soles por BCP»', a: ['/audio/moneda.wav', '/audio/voz-bcp.mp3'] },
-    { txt: '«¿Alguien mira tu pantalla? Tapo los montos»', a: ['/audio/voz-ojo.mp3'] },
+    { txt: '«Le transferiste 200 soles a Rosa con BCP»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto-banco.mp3'] },
   ];
   const textoDe = {};
   frases.forEach((f) => (textoDe[f.a[f.a.length - 1]] = f.txt));
@@ -90,7 +91,7 @@
     }, { threshold: 0.35 }).observe(cel);
   }
 
-  // Escuchar a Cheka: moneda y voz, tres cobros seguidos (los audios son los de la web de Cheka)
+  // Escuchar a Cheka: moneda y voz de Keka, tres cobros seguidos
   const todas = ['/audio/moneda.wav', '/audio/voz-yape.mp3', '/audio/moneda.wav', '/audio/voz-plin.mp3', '/audio/moneda.wav', '/audio/voz-bcp.mp3'];
   let cola = todas;
   const audio = new Audio();
