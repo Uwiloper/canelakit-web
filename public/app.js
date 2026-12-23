@@ -18,7 +18,7 @@
   document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('header')) ponerMenu(false); });
 
   // Kit: tocar una pieza la levanta y dice qué hace
-  const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '', 'Clientes y cobros: en construcción'];
+  const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '', 'Tesoro: en construcción'];
   // Lo que dice Cheka: cada toque, una cosa distinta. Voz de Keka armada con sus piezas, como en la app (no se usa la voz Celeste)
   const frases = [
     { txt: '«Juan te yapeó 25 soles»', a: ['/audio/moneda.wav', '/audio/keka-yape.mp3'] },
