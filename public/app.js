@@ -21,13 +21,13 @@
   const hace = ['', 'Catálogo: tu tienda con pedidos. En construcción', '', 'Clientes y cobros: en construcción'];
   // Lo que dice Cheka: cada toque, una cosa distinta. Voz de Keka armada con sus piezas, como en la app (no se usa la voz Celeste)
   const frases = [
-    { txt: '«Juan te yapeó 25 soles»', a: ['/audio/moneda.wav', '/audio/voz-yape.mp3'] },
-    { txt: '«Le yapeaste 85 soles a Pedro»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto.mp3'] },
-    { txt: '«María te plineó 48 soles con 50 céntimos»', a: ['/audio/moneda.wav', '/audio/voz-plin.mp3'] },
-    { txt: '«Te sipearon 15 soles»', a: ['/audio/moneda.wav', '/audio/voz-sip.mp3'] },
-    { txt: '«Ana te transfirió por Interbank. Falta ver el monto»', a: ['/audio/moneda.wav', '/audio/voz-falta.mp3'] },
-    { txt: '«Luis te transfirió 120 soles por BCP»', a: ['/audio/moneda.wav', '/audio/voz-bcp.mp3'] },
-    { txt: '«Le transferiste 200 soles a Rosa con BCP»', a: ['/audio/moneda-gasto.wav', '/audio/voz-gasto-banco.mp3'] },
+    { txt: '«Juan te yapeó 25 soles»', a: ['/audio/moneda.wav', '/audio/keka-yape.mp3'] },
+    { txt: '«Le yapeaste 85 soles a Pedro»', a: ['/audio/moneda-gasto.wav', '/audio/keka-gasto.mp3'] },
+    { txt: '«María te plineó 48 soles con 50 céntimos»', a: ['/audio/moneda.wav', '/audio/keka-plin.mp3'] },
+    { txt: '«Te sipearon 15 soles»', a: ['/audio/moneda.wav', '/audio/keka-sip.mp3'] },
+    { txt: '«Ana te transfirió por Interbank. Falta ver el monto»', a: ['/audio/moneda.wav', '/audio/keka-falta.mp3'] },
+    { txt: '«Luis te transfirió 120 soles por BCP»', a: ['/audio/moneda.wav', '/audio/keka-bcp.mp3'] },
+    { txt: '«Le transferiste 200 soles a Rosa con BCP»', a: ['/audio/moneda-gasto.wav', '/audio/keka-gasto-banco.mp3'] },
   ];
   const textoDe = {};
   frases.forEach((f) => (textoDe[f.a[f.a.length - 1]] = f.txt));
@@ -92,7 +92,7 @@
   }
 
   // Escuchar a Cheka: moneda y voz de Keka, tres cobros seguidos
-  const todas = ['/audio/moneda.wav', '/audio/voz-yape.mp3', '/audio/moneda.wav', '/audio/voz-plin.mp3', '/audio/moneda.wav', '/audio/voz-bcp.mp3'];
+  const todas = ['/audio/moneda.wav', '/audio/keka-yape.mp3', '/audio/moneda.wav', '/audio/keka-plin.mp3', '/audio/moneda.wav', '/audio/keka-bcp.mp3'];
   let cola = todas;
   const audio = new Audio();
   let pista = -1;
