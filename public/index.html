@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanelaKit · Apps peruanas que se conectan entre sí</title>
+<meta name="description" content="Somos un equipo peruano. Hacemos apps que se conectan entre sí: Cheka te avisa en voz alta cuando te pagan.">
+<meta property="og:title" content="CanelaKit">
+<meta property="og:description" content="Apps peruanas que se conectan entre sí. Empieza con Cheka.">
+<meta property="og:image" content="/img/kit.webp">
+<meta name="theme-color" content="#35160A">
+<link rel="icon" href="/img/kit.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.k a{color:#35160A}.k a:hover{color:#8F3413}
+.k a.osc{color:#FFFFFF}.k a.osc:hover{color:#FFFFFF;background:#6B2A12}
+.k a:focus-visible,.k button:focus-visible{outline:3px solid #35160A;outline-offset:3px}
+.k .pieza{transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.k .toque{border:0;padding:0;background:transparent;cursor:pointer;position:absolute;border-radius:24px}
+.k .cheka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.k .pronto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.k .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k .cel{display:none!important}
+@keyframes globo{from{transform:translateY(16px) scale(.9)}}
+.k .globo{animation:globo .4s cubic-bezier(.3,1.6,.5,1)}
+.k .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.k .giro{transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
+.k .paso{transition:background-color .25s}
+.k .dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.k .fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.k summary{list-style:none;cursor:pointer}.k summary::-webkit-details-marker{display:none}
+.k summary svg{transition:transform .25s ease-out}.k details[open] summary svg{transform:rotate(45deg)}
+.k summary:focus-visible{outline:3px solid #35160A;outline-offset:3px;border-radius:20px}
+.k .noche a{color:#FFE9D6}.k .noche a:hover{color:#FFC52E}
+.k .noche a:focus-visible,.k .noche button:focus-visible{outline-color:#FFC52E}
+@keyframes linea{from{transform:translateY(70%);clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -5% -30% -5%)}}
+@keyframes asoma{from{transform:translateY(26px);opacity:0}}
+@keyframes boton{from{transform:translateY(20px) scale(.7);opacity:0}}
+@keyframes emerge{from{transform:translateY(105%)}}
+@keyframes brinca{from{transform:translateY(46%)}}
+@keyframes baja{from{transform:translateY(-150%)}}
+.k .e1{animation:linea .8s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.k .e2{animation:linea .8s cubic-bezier(.2,.8,.2,1) .32s backwards}
+.k .e3{animation:asoma .6s cubic-bezier(.2,.8,.2,1) .7s backwards}
+.k .e4{animation:boton .55s cubic-bezier(.3,1.5,.5,1) .9s backwards}
+.k .e5{animation:boton .55s cubic-bezier(.3,1.5,.5,1) 1s backwards}
+.k .e6{animation:emerge .95s cubic-bezier(.25,1.2,.4,1) 1.25s backwards}
+.k .p1{animation:brinca .6s cubic-bezier(.3,1.6,.5,1) 1.95s backwards}
+.k .p2{animation:brinca .6s cubic-bezier(.3,1.6,.5,1) 2.1s backwards}
+.k .p3{animation:brinca .6s cubic-bezier(.3,1.6,.5,1) 2.25s backwards}
+.k .e7{animation:baja .75s cubic-bezier(.25,1.25,.4,1) 2.6s backwards}
+@keyframes sube{from{transform:translateY(70px);opacity:0}}
+@keyframes crece{from{transform:translateY(60px) scale(.88)}}
+@keyframes salta{from{transform:translateY(45%) rotate(-14deg) scale(.7)}}
+@supports (animation-timeline:view()){
+.k .sube{animation:sube cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0px entry 260px}
+.k .crece{animation:crece cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0px entry 380px}
+.k .salta{animation:salta cubic-bezier(.3,1.4,.5,1) both;animation-timeline:view();animation-range:entry 60px entry 440px}}
+@container (max-width:860px){
+.k .demo,.k .dudas,.k .fin{grid-template-columns:minmax(0,1fr);gap:32px}
+.k .fin{gap:28px}
+.k .izq{display:contents!important}.k .izq>*,.k .escena{order:3}.k .izq>h2{order:1}.k .escena{order:2}
+.k .cheka,.k .pronto,.k .menu{grid-template-columns:minmax(0,1fr)}
+.k .kit{width:128%!important;margin-left:-14%!important}
+.k .par{gap:8px!important;flex-wrap:nowrap!important}.k .par>*{padding:0 18px!important;white-space:nowrap}
+.k .pc{display:none!important}.k .cel{display:flex!important}}
+@media (prefers-reduced-motion:reduce){.k *{animation:none!important;transition:none!important}}
+
+.k [hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="k" style="container-type: inline-size; background: #FFFFFF; color: #35160A; font-family: Rubik, system-ui, sans-serif; font-size: 18px; line-height: 1.5">
+
+<header class="e7" style="position: sticky; top: 0; z-index: 5; max-width: 1200px; margin: 0 auto -78px; padding: 14px 20px 0; box-sizing: border-box">
+<nav aria-label="Principal" style="padding: 8px 8px 8px 22px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 14px 34px -20px rgba(53, 22, 10, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" style="min-height: 48px; display: inline-flex; align-items: center; font-weight: 700; font-size: 24px; letter-spacing: -0.03em; text-decoration: none">CanelaKit</a>
+<div class="pc" style="display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 500">
+<button type="button" aria-expanded="false" aria-controls="menu" data-menu style="min-height: 48px; padding: 0 16px; border: 0; background: transparent; color: #35160A; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><span>Apps</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="flecha"><path d="M2.5 5l4.5 4.5L11.500 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<a href="#demo" style="min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; text-decoration: none">Cómo se conectan</a>
+<a href="#dudas" style="min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; text-decoration: none">Dudas</a>
+</div>
+<a class="osc pc" href="https://wa.me/51992594145" target="_blank" rel="noopener" style="min-height: 48px; padding: 0 22px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 14px; background: #35160A; font-weight: 600; font-size: 17px; text-decoration: none">Escríbenos</a>
+<button type="button" class="cel" aria-expanded="false" aria-controls="menu" data-menu style="display: flex; min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #35160A; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; align-items: center">Menú</button>
+</nav>
+<div data-si="abierto" hidden id="menu" style="position: absolute; left: 20px; right: 20px; top: 100%; margin-top: 8px; padding: 8px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 30px 60px -24px rgba(53, 22, 10, 0.45)">
+<div class="menu">
+<a href="https://cheka-pe-six.vercel.app" style="padding: 12px; border-radius: 16px; background: #D5F7E6; display: flex; align-items: center; gap: 14px; text-decoration: none"><img src="/img/app-cheka.webp" alt="" style="display: block; width: 76px; height: 76px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Cheka</strong><span>Te avisa cuando te pagan</span></span></a>
+<div style="padding: 12px; border-radius: 16px; background: #FFF0C2; display: flex; align-items: center; gap: 14px"><img src="/img/app-tesoreria.webp" alt="" style="display: block; width: 76px; height: 76px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Tesorería</strong><span>En camino</span></span></div>
+<div style="padding: 12px; border-radius: 16px; background: #FFE0E7; display: flex; align-items: center; gap: 14px"><img src="/img/app-catalogo.webp" alt="" style="display: block; width: 76px; height: 76px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Catálogo</strong><span>En camino</span></span></div>
+</div>
+<div class="cel" style="display: flex; gap: 8px; margin-top: 8px"><a href="#demo" data-cerrar style="flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Cómo se conectan</a><a href="#dudas" data-cerrar style="flex: none; padding: 0 20px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Dudas</a></div>
+<a class="osc cel" href="https://wa.me/51992594145" target="_blank" rel="noopener" style="margin-top: 8px; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #35160A; font-weight: 600; text-decoration: none">Escríbenos por WhatsApp</a>
+</div>
+
+</header>
+
+<div style="overflow: clip; background: linear-gradient(#BFE3FF 0 0) 0 0 / 100% calc(100% - min(20cqi, 164px)) no-repeat">
+<section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: calc(78px + clamp(40px, 5cqi, 64px)) 20px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center">
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(43px, 6.6cqi, 84px); line-height: 1; letter-spacing: -0.045em"><span class="e1" style="display: block; text-wrap: balance">La tecnología parece brava.</span> <span class="e2" style="display: block; text-wrap: balance">La nuestra es de la casa.</span></h1>
+<p class="e3" style="margin: 22px 0 0; max-width: 34em; font-size: 20px; line-height: 1.45; text-wrap: balance">Somos un equipo peruano. Hacemos apps que se conectan entre sí.</p>
+<div class="par" style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<a class="osc e4" href="#apps" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 16px; background: #35160A; font-weight: 600; text-decoration: none">Ver las apps</a>
+<a class="e5" href="https://cheka-pe-six.vercel.app" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 16px; background: #FFFFFF; font-weight: 600; text-decoration: none">Conocer Cheka</a>
+</div>
+
+<div class="kit e6" style="position: relative; flex: none; width: min(100%, 900px); margin: clamp(76px, 6.4cqi, 82px) auto 0; aspect-ratio: 1.66">
+<img src="/img/caja-sombra.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img src="/img/caja-fondo.webp" alt="Una caja color canela con las tres apps del kit adentro" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img class="pieza p1" src="/img/pieza-catalogo.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="1">
+<img class="pieza p3" src="/img/pieza-tesoreria.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="3">
+<img class="pieza p2" src="/img/pieza-cheka.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="2">
+<img src="/img/caja-frente.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 64%; color: #FFE9D6; font-weight: 700; font-size: clamp(30px, 5.4cqi, 62px); line-height: 1; letter-spacing: -0.04em">CanelaKit</span>
+<button type="button" class="toque" aria-label="Catálogo: qué hace" data-ver="1" style="left: 17%; top: 4%; width: 19%; height: 46%"></button>
+<button type="button" class="toque" aria-label="Cheka: qué hace" data-ver="2" style="left: 37%; top: 4%; width: 26%; height: 46%"></button>
+<button type="button" class="toque" aria-label="Tesorería: qué hace" data-ver="3" style="left: 64%; top: 4%; width: 20%; height: 46%"></button>
+<div aria-live="polite" style="position: absolute; left: 15%; right: 15%; bottom: 100%; margin-bottom: 6px; display: flex; justify-content: center" id="globos; pointer-events: none">
+<span data-si="g1" hidden class="globo" style="padding: 12px 20px; border-radius: 20px 20px 20px 4px; background: #FFFFFF; font-size: clamp(18px, 2cqi, 22px); line-height: 1.25; font-weight: 600" data-texto></span>
+<span data-si="g2" hidden class="globo" style="padding: 12px 20px; border-radius: 20px; background: #FFFFFF; font-size: clamp(18px, 2cqi, 22px); line-height: 1.25; font-weight: 600" data-texto></span>
+<span data-si="g3" hidden class="globo" style="padding: 12px 20px; border-radius: 20px 20px 4px 20px; background: #FFFFFF; font-size: clamp(18px, 2cqi, 22px); line-height: 1.25; font-weight: 600" data-texto></span>
+</div>
+</div>
+</section>
+</div>
+
+<section id="apps" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6cqi, 80px) 20px clamp(64px, 8cqi, 104px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4.4cqi, 56px)">
+<h2 class="sube" style="margin: 0 auto; max-width: 17em; text-align: center; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.04em"><span style="display: block">Empieza con una.</span> <span style="display: block; text-wrap: balance">Cuando necesites otra, se suma con la misma cuenta.</span></h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+
+<div class="cheka crece" style="overflow: clip; border-radius: 36px; background: #1DD382">
+<div style="padding: clamp(28px, 4.4cqi, 56px); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<img src="/img/logo-cheka.png" alt="Cheka" style="display: block; width: 128px; height: auto">
+<h3 style="margin: 0; font-weight: 700; font-size: clamp(32px, 3.8cqi, 46px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance">Te avisa en voz alta cuando te pagan</h3>
+<p style="margin: 0; max-width: 22em; font-size: 19px; line-height: 1.45">Por Yape, Plin o tu banco. Tú sigues atendiendo. Está en pruebas y es gratis.</p>
+<a class="osc" href="https://cheka-pe-six.vercel.app" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 16px; background: #35160A; font-weight: 600; text-decoration: none">Conocer Cheka</a>
+</div>
+<div style="align-self: end; min-width: 0; padding: clamp(0px, 5cqi, 64px) 0 0 28px"><div style="overflow: hidden; border-radius: 24px 0 0 0; aspect-ratio: 1.42; background: #FFFFFF"><img loading="lazy" src="/img/panel-cheka.webp" alt="Panel de Cheka con los ingresos del día y los movimientos en vivo" style="display: block; width: 118%; max-width: none; height: auto"></div></div>
+</div>
+
+<div class="pronto">
+<div class="crece" style="border-radius: 36px; background: #FFE08A; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="/img/app-tesoreria.webp" class="salta" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Tesorería</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Ordena lo que cobras y pagas. En camino.</p></div>
+<div class="crece" style="border-radius: 36px; background: #FFC4D0; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><img src="/img/app-catalogo.webp" class="salta" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Catálogo</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Tu tienda con pedidos. En camino.</p></div>
+</div>
+</div>
+</section>
+
+<section id="demo" class="noche" style="scroll-margin-top: 78px; background: #8F3413; color: #FFFFFF; overflow: clip">
+<div class="demo" style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8cqi, 104px) 20px; box-sizing: border-box">
+<div class="izq" style="display: flex; flex-direction: column; gap: 28px; min-width: 0">
+<h2 class="sube" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance">Una venta y las tres apps se enteran</h2>
+<div class="sube" role="group" aria-label="Pasos de una venta" style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="paso" aria-pressed="true" data-paso="1" style="padding: 18px 22px; border: 0; border-radius: 24px; background: #FFC52E; color: #35160A; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 18px"><span style="flex: none; font-size: 30px; line-height: 1; font-weight: 700; min-width: 22px">1</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 22px; line-height: 1.25; font-weight: 600">Rosa pide</strong><span style="line-height: 1.4">Elige en tu Catálogo y te llega el pedido.</span></span></button>
+<button type="button" class="paso" aria-pressed="false" data-paso="2" style="padding: 18px 22px; border: 0; border-radius: 24px; background: #7A2B0F; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 18px"><span style="flex: none; font-size: 30px; line-height: 1; font-weight: 700; min-width: 22px">2</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 22px; line-height: 1.25; font-weight: 600">Rosa paga</strong><span style="line-height: 1.4">Cheka lo dice en voz alta al instante.</span></span></button>
+<button type="button" class="paso" aria-pressed="false" data-paso="3" style="padding: 18px 22px; border: 0; border-radius: 24px; background: #7A2B0F; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 18px"><span style="flex: none; font-size: 30px; line-height: 1; font-weight: 700; min-width: 22px">3</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 22px; line-height: 1.25; font-weight: 600">Tú lo ves</strong><span style="line-height: 1.4">Tesorería marca el pedido como pagado.</span></span></button>
+</div>
+<p class="sube" style="margin: 0; color: #FFE9D6">Hoy Cheka está en pruebas. Tesorería y Catálogo están en camino.</p>
+</div>
+<div class="crece escena" style="position: relative; min-width: 0; aspect-ratio: 1 / 0.98">
+<img class="giro" src="/img/demo-catalogo.webp" alt="" style="position: absolute; left: 14%; top: 18%; width: 72%; height: auto; transform: none" data-d="1">
+<img class="giro" src="/img/demo-tesoreria.webp" alt="" style="position: absolute; left: 14%; top: 18%; width: 72%; height: auto; transform: none" data-d="3">
+<img class="giro" src="/img/app-cheka.webp" alt="" style="position: absolute; left: 14%; top: 18%; width: 72%; height: auto; transform: none" data-d="2">
+<div aria-live="polite" style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center">
+<span data-si="v1" class="globo" style="padding: 14px 22px; border-radius: 22px; background: #FFFFFF; color: #35160A; font-size: clamp(19px, 2.2cqi, 25px); line-height: 1.2; font-weight: 600">Rosa pidió 3 polos</span>
+<span data-si="v2" hidden class="globo" style="padding: 14px 22px; border-radius: 22px; background: #FFFFFF; color: #35160A; font-size: clamp(19px, 2.2cqi, 25px); line-height: 1.2; font-weight: 600">«Rosa te yapeó 45&nbsp;soles»</span>
+<span data-si="v3" hidden class="globo" style="padding: 14px 22px; border-radius: 22px; background: #FFFFFF; color: #35160A; font-size: clamp(19px, 2.2cqi, 25px); line-height: 1.2; font-weight: 600">Pedido de Rosa, pagado</span>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="donde" style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8cqi, 104px) 20px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4.4cqi, 56px)">
+<h2 id="donde" class="sube" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; text-align: center">En tu puesto o por internet</h2>
+<div class="pronto">
+<div class="crece" style="border-radius: 36px; background: #BFE3FF; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><img loading="lazy" class="salta" src="/img/puesto.webp" alt="Puesto con toldo rosado y blanco" style="display: block; align-self: center; width: min(100%, 400px); height: auto; margin-bottom: 12px"><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.035em">Vendes en persona</h3><p style="margin: 0; font-size: 19px">Tienes las manos ocupadas. Cheka te dice en voz alta quién te pagó, sin que saques el celular.</p></div>
+<div class="crece" style="border-radius: 36px; background: #FFC52E; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><img loading="lazy" class="salta" src="/img/tienda-celular.webp" alt="Celular con una tienda y un aviso de Cheka" style="display: block; align-self: center; width: min(100%, 400px); height: auto; margin-bottom: 12px"><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.035em">Vendes por internet</h3><p style="margin: 0; font-size: 19px">Te piden por redes y te pagan a cualquier hora. Con Catálogo tendrás tu tienda y tus pedidos en un solo lugar. En camino.</p></div>
+</div>
+</section>
+
+<section id="dudas" style="scroll-margin-top: 60px; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8cqi, 104px) 20px; box-sizing: border-box">
+<div class="dudas">
+<h2 class="sube" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance">Dudas que nos harías en persona</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<details class="sube" style="border-radius: 24px; background: #F6F0F2"><summary style="min-height: 64px; padding: 16px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.3; font-weight: 600"><span>¿Cuánto cuesta?</span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></summary><p style="margin: 0; padding: 0 24px 24px; max-width: 34em; font-size: 19px; line-height: 1.5">Cheka es gratis mientras está en pruebas. Cuando haya planes, verás el precio antes de decidir.</p></details>
+<details class="sube" style="border-radius: 24px; background: #F6F0F2"><summary style="min-height: 64px; padding: 16px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.3; font-weight: 600"><span>¿Tengo que usar las tres apps?</span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></summary><p style="margin: 0; padding: 0 24px 24px; max-width: 34em; font-size: 19px; line-height: 1.5">No. Cada una funciona sola. Si usas más de una, comparten la misma cuenta.</p></details>
+<details class="sube" style="border-radius: 24px; background: #F6F0F2"><summary style="min-height: 64px; padding: 16px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.3; font-weight: 600"><span>¿Qué necesito para usar Cheka?</span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></summary><p style="margin: 0; padding: 0 24px 24px; max-width: 34em; font-size: 19px; line-height: 1.5">Un celular Android donde te lleguen los avisos de Yape, Plin o tu banco. El panel lo abres desde el navegador.</p></details>
+<details class="sube" style="border-radius: 24px; background: #F6F0F2"><summary style="min-height: 64px; padding: 16px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.3; font-weight: 600"><span>¿Cuándo salen Tesorería y Catálogo?</span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></summary><p style="margin: 0; padding: 0 24px 24px; max-width: 34em; font-size: 19px; line-height: 1.5">Todavía no tienen fecha. Las estamos construyendo y lo contaremos aquí cuando se puedan usar.</p></details>
+<details class="sube" style="border-radius: 24px; background: #F6F0F2"><summary style="min-height: 64px; padding: 16px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; line-height: 1.3; font-weight: 600"><span>¿Quiénes son?</span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></summary><p style="margin: 0; padding: 0 24px 24px; max-width: 34em; font-size: 19px; line-height: 1.5">Un equipo peruano. Cheka es nuestro primer producto y el kit irá creciendo.</p></details>
+</div>
+</div>
+</section>
+
+<section style="background: #BFE3FF; overflow: clip">
+<div class="fin" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 6cqi, 80px) 20px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 class="sube" style="margin: 0; font-weight: 700; font-size: clamp(43px, 6cqi, 76px); line-height: 1; letter-spacing: -0.045em; text-wrap: balance">Cuéntanos de tu negocio</h2>
+<p class="sube" style="margin: 0; max-width: 24em; font-size: 20px; line-height: 1.45">Escríbenos y te ayudamos a empezar con Cheka.</p>
+<a class="osc sube" href="https://wa.me/51992594145" target="_blank" rel="noopener" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #35160A">Escríbenos por WhatsApp</a>
+</div>
+<img loading="lazy" class="salta" src="/img/kit.webp" alt="El kit de CanelaKit con sus tres apps" style="display: block; justify-self: center; width: min(112%, 640px); height: auto">
+</div>
+</section>
+
+<footer class="noche" style="background: #35160A; color: #FFE9D6">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 5cqi, 64px) 20px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<strong style="font-weight: 700; font-size: clamp(60px, 20.2cqi, 262px); line-height: 0.95; letter-spacing: -0.055em; color: #FFFFFF">CanelaKit</strong>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<nav aria-label="Pie de página" style="display: flex; flex-wrap: wrap; gap: 0 26px"><a href="https://cheka-pe-six.vercel.app" style="min-height: 48px; display: inline-flex; align-items: center">Cheka</a></nav>
+<span>© 2026 CanelaKit · Hecho en Perú</span>
+</div>
+</div>
+</footer>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
