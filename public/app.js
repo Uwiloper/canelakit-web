@@ -166,20 +166,24 @@
       .observe($('[data-fin]'));
   }
 
-  // Demo: una venta en tres pasos
+  // Demo: un pedido que pasa por todas las apps
+  const total = $$('[data-paso]').length;
   let paso = 1;
-  const lugar = (n) => n === paso ? 'none'
-    : (n - paso + 3) % 3 === 1 ? 'translate(50%, 40%) scale(.4) rotate(8deg)'
-    : 'translate(-50%, 40%) scale(.4) rotate(-8deg)';
+  const lugar = (n) => {
+    const d = (n - paso + total) % total;
+    if (d === 0) return ['none', 1];
+    if (d === 1) return ['translate(50%, 40%) scale(.4) rotate(8deg)', 1];
+    if (d === total - 1) return ['translate(-50%, 40%) scale(.4) rotate(-8deg)', 1];
+    return ['translate(0, 55%) scale(.2)', 0];
+  };
   const ponerPaso = () => {
-    $$('[data-d]').forEach((im) => (im.style.transform = lugar(+im.dataset.d)));
-    ['v1', 'v2', 'v3'].forEach((v, i) => ($(`[data-si="${v}"]`).hidden = paso !== i + 1));
-    $$('[data-paso]').forEach((b) => {
-      const on = +b.dataset.paso === paso;
-      b.setAttribute('aria-pressed', String(on));
-      b.style.background = on ? '#FFC52E' : '#7A2B0F';
-      b.style.color = on ? '#35160A' : '#FFFFFF';
+    $$('[data-d]').forEach((im) => {
+      const [t, o] = lugar(+im.dataset.d);
+      im.style.transform = t;
+      im.style.opacity = o;
     });
+    $$('[data-si^="v"]').forEach((g) => (g.hidden = g.dataset.si !== `v${paso}`));
+    $$('[data-paso]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.paso === paso)));
   };
   // Avanza sola mientras se ve; si la persona toca un paso, se queda donde eligió
   let solo = true;
@@ -194,7 +198,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       clearInterval(reloj);
-      if (e.isIntersecting && solo) reloj = setInterval(() => { paso = (paso % 3) + 1; ponerPaso(); }, 3200);
+      if (e.isIntersecting && solo) reloj = setInterval(() => { paso = (paso % total) + 1; ponerPaso(); }, 3400);
     }, { threshold: 0.4 }).observe($('#demo'));
   }
 })();
