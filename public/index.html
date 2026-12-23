@@ -97,18 +97,18 @@ body{margin:0}
 @keyframes linea{from{transform:translateY(70%);clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -5% -30% -5%)}}
 @keyframes asoma{from{transform:translateY(26px);opacity:0}}
 @keyframes boton{from{transform:translateY(20px) scale(.7);opacity:0}}
-@keyframes emerge{from{transform:translateY(12%);opacity:0}}
-@keyframes salto{0%,100%{transform:none}35%{transform:translateY(calc(var(--s,1) * -6%))}62%{transform:translateY(calc(var(--s,1) * 1.5%))}82%{transform:translateY(calc(var(--s,1) * -1.5%))}}
+@keyframes emerge{from{transform:translateY(55%);opacity:0}40%{opacity:1}}
+@keyframes cae{0%{transform:translateY(calc(var(--s,1) * -38%));opacity:0}25%{opacity:1}60%{transform:translateY(calc(var(--s,1) * 2%))}80%{transform:translateY(calc(var(--s,1) * -1.2%))}100%{transform:none}}
 @keyframes baja{from{transform:translateY(-150%)}}
 .k .e1{animation:linea .8s cubic-bezier(.2,.8,.2,1) .15s backwards}
 .k .e2{animation:linea .8s cubic-bezier(.2,.8,.2,1) .32s backwards}
 .k .e3{animation:asoma .6s cubic-bezier(.2,.8,.2,1) .7s backwards}
 .k .e4{animation:boton .55s cubic-bezier(.3,1.5,.5,1) .9s backwards}
 .k .e5{animation:boton .55s cubic-bezier(.3,1.5,.5,1) 1s backwards}
-.k .e6{animation:emerge .8s cubic-bezier(.25,1,.4,1) .95s backwards}
-.k .p1{animation:salto .8s ease-out 1.7s}
-.k .p2{animation:salto .8s ease-out 1.8s}
-.k .p3{animation:salto .8s ease-out 1.9s}
+.k .e6{animation:emerge .75s cubic-bezier(.2,.9,.3,1) .9s backwards}
+.k .p1{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.55s backwards}
+.k .p2{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.67s backwards}
+.k .p3{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.79s backwards}
 .k .e7{animation:baja .75s cubic-bezier(.25,1.25,.4,1) 2.6s backwards}
 @keyframes sube{from{transform:translateY(70px);opacity:0}}
 @keyframes crece{from{transform:translateY(60px) scale(.88)}}
@@ -140,7 +140,11 @@ body{margin:0}
 .k .lista li{display:flex;gap:14px;align-items:flex-start}
 .k .lista svg{flex:none;margin-top:2px}
 @keyframes pista{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.k .pista{animation:pista 1.6s ease-in-out infinite}
+@keyframes entra{from{opacity:0}}
+@keyframes etiqueta{from{opacity:0;transform:translate(-50%,-14px)}}
+.k .pista{animation:entra .4s ease-out 2.6s backwards,pista 1.6s ease-in-out 3s infinite}
+.k .kit .pi{animation:etiqueta .45s cubic-bezier(.3,1.4,.5,1) 2.15s backwards}
+.k .kit .pd{animation:etiqueta .45s cubic-bezier(.3,1.4,.5,1) 2.39s backwards}
 .k .avisame{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;border-radius:14px;background:#FFFFFF;font-weight:600;text-decoration:none;margin-top:10px}
 .k .barra{display:none}
 .k .barra a,.k .barra button{transition:none}
@@ -152,11 +156,9 @@ body{margin:0}
 .k .barra{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;gap:8px;padding:8px;border-radius:22px;background:#FFFFFF;box-shadow:0 18px 40px -16px rgba(53,22,10,.55);transform:translateY(150%);transition:transform .4s cubic-bezier(.3,1.3,.5,1)!important}
 .k .barra.ver{transform:none}}
 .k .tapa{position:relative;display:grid;place-items:center}
-.k .borroso{filter:blur(10px) saturate(.85);opacity:.8}
 .k .proximo{position:absolute;padding:10px 20px;border-radius:999px;background:#35160A;color:#FFE9D6;font-weight:700;font-size:clamp(17px,1.9cqi,21px);letter-spacing:.01em;transform:rotate(-4deg);box-shadow:0 14px 28px -14px rgba(53,22,10,.6);white-space:nowrap}
 .k .proximo-chico{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:#35160A;color:#FFE9D6;font-size:12px;font-weight:700;white-space:nowrap}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
-.k .pieza.borrosa{filter:blur(7px) saturate(.8);opacity:.92}
 /* Inicio en pantallas de todo tamaño: que la caja se vea al entrar */
 .k .inicio-texto{display:contents}
 .k .bajar{display:none;align-items:center;gap:8px;font-weight:600;font-size:17px;text-decoration:none;min-height:48px}
@@ -208,8 +210,8 @@ html{scroll-behavior:smooth}
 <div data-si="abierto" hidden id="menu" style="position: absolute; left: 20px; right: 20px; top: 100%; margin-top: 8px; padding: 8px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 30px 60px -24px rgba(53, 22, 10, 0.45)">
 <div class="menu">
 <a href="https://cheka-pe-six.vercel.app" data-cerrar style="padding: 12px; border-radius: 16px; background: #D5F7E6; display: flex; align-items: center; gap: 14px; text-decoration: none"><img src="/img/app-cheka.webp" srcset="/img/app-cheka-320.webp 320w, /img/app-cheka.webp 640w" sizes="76px" width="640" height="640" alt="" style="display: block; width: 76px; height: 76px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Cheka</strong><span>Te avisa cuando te pagan</span></span></a>
-<div style="padding: 12px; border-radius: 16px; background: #FFF0C2; display: flex; align-items: center; gap: 14px"><span class="tapa" style="flex: none"><img class="borroso" src="/img/app-clientes.webp" srcset="/img/app-clientes-320.webp 320w, /img/app-clientes.webp 640w" sizes="76px" width="640" height="640" alt="" style="display: block; width: 76px; height: 76px; filter: blur(5px) saturate(.85)"><span class="proximo-chico">Pronto</span></span><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Clientes y cobros</strong><span>Próximamente, dentro de Cheka</span></span></div>
-<div style="padding: 12px; border-radius: 16px; background: #FFE0E7; display: flex; align-items: center; gap: 14px"><span class="tapa" style="flex: none"><img class="borroso" src="/img/app-catalogo.webp" srcset="/img/app-catalogo-320.webp 320w, /img/app-catalogo.webp 640w" sizes="76px" width="640" height="640" alt="" style="display: block; width: 76px; height: 76px; filter: blur(5px) saturate(.85)"><span class="proximo-chico">Pronto</span></span><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Catálogo</strong><span>Próximamente</span></span></div>
+<div style="padding: 12px; border-radius: 16px; background: #FFF0C2; display: flex; align-items: center; gap: 14px"><span class="tapa" style="flex: none"><img src="/img/app-clientes.webp" srcset="/img/app-clientes-320.webp 320w, /img/app-clientes.webp 640w" sizes="76px" width="640" height="640" alt="" style="display: block; width: 76px; height: 76px"><span class="proximo-chico">En construcción</span></span><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Clientes y cobros</strong><span>En construcción, dentro de Cheka</span></span></div>
+<div style="padding: 12px; border-radius: 16px; background: #FFE0E7; display: flex; align-items: center; gap: 14px"><span class="tapa" style="flex: none"><img src="/img/app-catalogo.webp" srcset="/img/app-catalogo-320.webp 320w, /img/app-catalogo.webp 640w" sizes="76px" width="640" height="640" alt="" style="display: block; width: 76px; height: 76px"><span class="proximo-chico">En construcción</span></span><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Catálogo</strong><span>En construcción</span></span></div>
 </div>
 <div class="cel" style="display: flex; gap: 8px; margin-top: 8px"><a href="#empezar" data-cerrar style="flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Cómo empezar</a><a href="#dudas" data-cerrar style="flex: none; padding: 0 20px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Dudas</a></div>
 <a class="osc cel" href="https://cheka-pe-six.vercel.app/tester?utm_source=canelakit&amp;utm_medium=web" style="margin-top: 8px; min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #35160A; font-weight: 600; text-decoration: none">Probar Cheka gratis</a>
@@ -233,16 +235,16 @@ html{scroll-behavior:smooth}
 <div class="kit e6" style="position: relative; flex: none; width: min(100%, 900px); margin: clamp(76px, 6.4cqi, 82px) auto 0; aspect-ratio: 1.66">
 <img src="/img/caja-sombra.webp" srcset="/img/caja-sombra-700.webp 700w, /img/caja-sombra.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <img src="/img/caja-fondo.webp" srcset="/img/caja-fondo-700.webp 700w, /img/caja-fondo.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="Una caja color canela con las tres apps del kit adentro" style="position: absolute; inset: 0; width: 100%; height: 100%">
-<img class="pieza p1 borrosa" src="/img/pieza-catalogo.webp" srcset="/img/pieza-catalogo-700.webp 700w, /img/pieza-catalogo.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="1">
-<img class="pieza p3 borrosa" src="/img/pieza-clientes.webp" srcset="/img/pieza-clientes-700.webp 700w, /img/pieza-clientes.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="3">
+<img class="pieza p1" src="/img/pieza-catalogo.webp" srcset="/img/pieza-catalogo-700.webp 700w, /img/pieza-catalogo.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="1">
+<img class="pieza p3" src="/img/pieza-clientes.webp" srcset="/img/pieza-clientes-700.webp 700w, /img/pieza-clientes.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: none" data-t="3">
 <img class="pieza p2" src="/img/pieza-logo-cheka.webp" srcset="/img/pieza-logo-cheka-450.webp 450w, /img/pieza-logo-cheka.webp 900w" sizes="(max-width: 860px) 52vw, 360px" width="900" height="539" alt="" style="position: absolute; left: 26%; top: 6%; width: 48%; height: auto; transform: none; --s: 2" data-t="2">
 <img src="/img/caja-frente.webp" srcset="/img/caja-frente-700.webp 700w, /img/caja-frente.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 64%; color: #FFE9D6; font-weight: 700; font-size: clamp(30px, 5.4cqi, 62px); line-height: 1; letter-spacing: -0.04em">CanelaKit</span>
 <button type="button" class="toque" aria-label="Catálogo: qué hace" data-ver="1" style="left: 14%; top: 4%; width: 13%; height: 46%"></button>
 <button type="button" class="toque" aria-label="Cheka: qué hace" data-ver="2" style="left: 27%; top: 6%; width: 46%; height: 42%"></button>
 <button type="button" class="toque" aria-label="Clientes y cobros: qué hace" data-ver="3" style="left: 73%; top: 4%; width: 13%; height: 46%"></button>
-<span class="proximo-chico pi" aria-hidden="true" style="left: 18%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">Próximamente</span>
-<span class="proximo-chico pd" aria-hidden="true" style="left: 83%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">Próximamente</span>
+<span class="proximo-chico pi" aria-hidden="true" style="left: 18%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">En construcción</span>
+<span class="proximo-chico pd" aria-hidden="true" style="left: 83%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">En construcción</span>
 <div aria-live="polite" style="position: absolute; left: 15%; right: 15%; bottom: 100%; margin-bottom: 6px; display: flex; justify-content: center; pointer-events: none" id="globos">
 <span data-si="g0" class="pista" style="padding: 10px 18px; border-radius: 20px; background: #35160A; color: #FFE9D6; font-size: clamp(16px, 1.8cqi, 19px); line-height: 1.25; font-weight: 600; white-space: nowrap">Toca una pieza</span>
 <span data-si="g1" hidden class="globo" style="padding: 12px 20px; border-radius: 20px 20px 20px 4px; background: #FFFFFF; font-size: clamp(18px, 2cqi, 22px); line-height: 1.25; font-weight: 600" data-texto></span>
@@ -273,8 +275,8 @@ html{scroll-behavior:smooth}
 </div>
 
 <div class="pronto">
-<div class="crece" style="border-radius: 36px; background: #FFE08A; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span class="tapa"><span class="salta" style="display: block"><img class="borroso" src="/img/app-clientes.webp" srcset="/img/app-clientes-320.webp 320w, /img/app-clientes.webp 640w" sizes="280px" width="640" height="640" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"></span><span class="proximo">Próximamente</span></span><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Clientes y cobros</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Cada pago con su cliente: quién te pagó y quién te debe. Llegará dentro de Cheka.</p><a class="avisame" href="https://wa.me/51992594145?text=CANELAKIT%3A%20av%C3%ADsame%20cuando%20salga%20Clientes%20y%20cobros" target="_blank" rel="noopener">Avísame cuando salga</a></div>
-<div class="crece" style="border-radius: 36px; background: #FFC4D0; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span class="tapa"><span class="salta" style="display: block"><img class="borroso" src="/img/app-catalogo.webp" srcset="/img/app-catalogo-320.webp 320w, /img/app-catalogo.webp 640w" sizes="280px" width="640" height="640" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"></span><span class="proximo">Próximamente</span></span><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Catálogo</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Tu tienda con pedidos.</p><a class="avisame" href="https://wa.me/51992594145?text=CANELAKIT%3A%20av%C3%ADsame%20cuando%20salga%20Cat%C3%A1logo" target="_blank" rel="noopener">Avísame cuando salga</a></div>
+<div class="crece" style="border-radius: 36px; background: #FFE08A; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span class="tapa"><span class="salta" style="display: block"><img src="/img/app-clientes.webp" srcset="/img/app-clientes-320.webp 320w, /img/app-clientes.webp 640w" sizes="280px" width="640" height="640" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"></span><span class="proximo">En construcción</span></span><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Clientes y cobros</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Cada pago con su cliente: quién te pagó y quién te debe. Llegará dentro de Cheka.</p><a class="avisame" href="https://wa.me/51992594145?text=CANELAKIT%3A%20av%C3%ADsame%20cuando%20salga%20Clientes%20y%20cobros" target="_blank" rel="noopener">Avísame cuando salga</a></div>
+<div class="crece" style="border-radius: 36px; background: #FFC4D0; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px"><span class="tapa"><span class="salta" style="display: block"><img src="/img/app-catalogo.webp" srcset="/img/app-catalogo-320.webp 320w, /img/app-catalogo.webp 640w" sizes="280px" width="640" height="640" alt="" style="display: block; width: clamp(190px, 23cqi, 280px); height: auto"></span><span class="proximo">En construcción</span></span><h3 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.035em">Catálogo</h3><p style="margin: 0; font-size: 19px; text-wrap: balance">Tu tienda con pedidos.</p><a class="avisame" href="https://wa.me/51992594145?text=CANELAKIT%3A%20av%C3%ADsame%20cuando%20salga%20Cat%C3%A1logo" target="_blank" rel="noopener">Avísame cuando salga</a></div>
 </div>
 </div>
 </section>
