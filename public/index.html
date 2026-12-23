@@ -143,8 +143,6 @@ body{margin:0}
 @keyframes entra{from{opacity:0}}
 @keyframes etiqueta{from{opacity:0;transform:translate(-50%,-14px)}}
 .k .pista{animation:entra .4s ease-out 2.6s backwards,pista 1.6s ease-in-out 3s infinite}
-.k .kit .pi{animation:etiqueta .45s cubic-bezier(.3,1.4,.5,1) 2.15s backwards}
-.k .kit .pd{animation:etiqueta .45s cubic-bezier(.3,1.4,.5,1) 2.39s backwards}
 .k .avisame{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;border-radius:14px;background:#FFFFFF;font-weight:600;text-decoration:none;margin-top:10px}
 .k .barra{display:none}
 .k .barra a,.k .barra button{transition:none}
@@ -174,7 +172,6 @@ body{margin:0}
 .k #inicio{position:relative;align-content:center;padding-bottom:84px!important}
 .k .bajar{display:inline-flex;position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}}
 .k .kit{text-align:center}
-@media (max-width:860px){.k .kit .pi{left:24%!important}.k .kit .pd{left:76%!important}}
 @media (max-width:860px){
 .k #inicio{padding-top:calc(78px + 22px)!important}
 .k .inicio-p{font-size:19px!important;margin-top:16px!important}
@@ -187,6 +184,30 @@ body{margin:0}
 .k .inicio-texto .par{margin-top:18px!important}
 .k .inicio-texto .par>*{min-height:50px!important}
 .k .kit{margin-top:54px!important}}
+/* Cada sección entra completa debajo de la barra en laptops bajas (720p, 768p) */
+.k main section{scroll-margin-top:84px!important}
+@media (min-width:1000px) and (max-height:920px){
+.k main h2{font-size:clamp(34px,3.6vw,48px)!important}
+.k #apps{padding-top:48px!important;padding-bottom:56px!important;gap:32px!important}
+.k .cheka>div:first-child{padding:36px 40px!important;gap:14px!important}
+.k .cheka>div:first-child>img{width:104px!important}
+.k .cheka h3{font-size:clamp(30px,3vw,38px)!important}
+.k .cheka>div:last-child{padding-top:36px!important}
+.k .pronto .tapa img{width:min(23cqi,30svh)!important}
+.k #empezar>div,.k section[aria-labelledby=seguro-t],.k #dudas{padding-top:52px!important;padding-bottom:52px!important;gap:28px!important}
+.k .pasos3>li{padding:28px!important}
+.k .seguro>div{padding:30px 36px!important}
+.k .demo{padding-top:44px!important;padding-bottom:44px!important}
+.k .demo .izq{gap:20px!important}
+.k .paso{padding:13px 20px!important}
+.k .escena{width:min(100%,calc((100svh - 78px - 88px) / .98))!important;justify-self:center}
+.k section[aria-labelledby=donde]{padding-top:52px!important;gap:28px!important}
+.k section[aria-labelledby=donde] img{width:min(100%,400px,max(200px,calc(100svh - 500px)))!important;margin-bottom:4px!important}
+.k section[aria-labelledby=donde] .crece{padding:28px 36px!important}}
+/* Dudas: se abren y cierran deslizando */
+.k details{overflow:hidden;transition:background-color .25s}
+.k details[open]{background:#FFE9D6!important}
+.k summary:hover{color:#8F3413}
 .k [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -228,7 +249,6 @@ html{scroll-behavior:smooth}
 <p class="e3 inicio-p" style="margin: 22px 0 0; max-width: 30em; font-size: 21px; line-height: 1.45; text-wrap: balance">Empieza con <strong style="font-weight: 600">Cheka</strong>: te avisa en voz alta cuando te pagan y cuando gastas. Gratis mientras está en pruebas.</p>
 <div class="par" style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
 <a class="osc e4" href="https://cheka-pe-six.vercel.app/tester?utm_source=canelakit&amp;utm_medium=web" data-inicio-cta style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #35160A">Probar Cheka gratis</a>
-<button type="button" class="e5 escuchar" data-escuchar data-texto="Escuchar a Cheka" aria-label="Escuchar a Cheka: «Juan te yapeó 25 soles.» «María te plineó 48 soles con 50 céntimos.» «Luis te transfirió 120 soles por BCP.»" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-escuchar-txt>Escuchar a Cheka</span></button>
 </div>
 </div>
 
@@ -241,10 +261,8 @@ html{scroll-behavior:smooth}
 <img src="/img/caja-frente.webp" srcset="/img/caja-frente-700.webp 700w, /img/caja-frente.webp 1305w" sizes="(max-width: 860px) 128vw, 900px" width="1305" height="786" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 64%; color: #FFE9D6; font-weight: 700; font-size: clamp(30px, 5.4cqi, 62px); line-height: 1; letter-spacing: -0.04em">CanelaKit</span>
 <button type="button" class="toque" aria-label="Catálogo: qué hace" data-ver="1" style="left: 14%; top: 4%; width: 13%; height: 46%"></button>
-<button type="button" class="toque" aria-label="Cheka: qué hace" data-ver="2" style="left: 27%; top: 6%; width: 46%; height: 42%"></button>
+<button type="button" class="toque" aria-label="Cheka: escúchala" data-ver="2" style="left: 27%; top: 6%; width: 46%; height: 42%"></button>
 <button type="button" class="toque" aria-label="Clientes y cobros: qué hace" data-ver="3" style="left: 73%; top: 4%; width: 13%; height: 46%"></button>
-<span class="proximo-chico pi" aria-hidden="true" style="left: 18%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">En construcción</span>
-<span class="proximo-chico pd" aria-hidden="true" style="left: 83%; top: 4%; bottom: auto; font-size: clamp(11px, 1.3cqi, 14px); pointer-events: none">En construcción</span>
 <div aria-live="polite" style="position: absolute; left: 15%; right: 15%; bottom: 100%; margin-bottom: 6px; display: flex; justify-content: center; pointer-events: none" id="globos">
 <span data-si="g0" class="pista" style="padding: 10px 18px; border-radius: 20px; background: #35160A; color: #FFE9D6; font-size: clamp(16px, 1.8cqi, 19px); line-height: 1.25; font-weight: 600; white-space: nowrap">Toca una pieza</span>
 <span data-si="g1" hidden class="globo" style="padding: 12px 20px; border-radius: 20px 20px 20px 4px; background: #FFFFFF; font-size: clamp(18px, 2cqi, 22px); line-height: 1.25; font-weight: 600" data-texto></span>
