@@ -4,6 +4,7 @@ La web de la empresa CanelaKit. Es aparte de la web de Cheka (`cheka-web`), que 
 
 - Sale de la maqueta del artifact «Web de CanelaKit», página «Inicio de CanelaKit».
 - Sitio estático, sin compilar: `public/index.html`, `public/app.js` (menú, kit y demo), `public/img/`, `public/fuentes/`.
+- Pruebas, imágenes 3D y voz: `herramientas/` (ver `herramientas/README.md`). Reglas de trabajo: `CLAUDE.md` › «Cómo avanzar».
 - Se publica en Cloudflare con la misma cuenta del panel, como proyecto aparte: `npx wrangler deploy`.
 - Dirección provisional: https://canelakit-web.wilmeran12438.workers.dev (hasta comprar el dominio).
 

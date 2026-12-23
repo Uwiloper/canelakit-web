@@ -1,0 +1,10 @@
+{
+  "name": "canelakit-herramientas",
+  "private": true,
+  "description": "Pruebas de la web e imágenes 3D de CanelaKit. Instalar: npm install (aquí, en herramientas/).",
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Íconos 3D de plastilina para los módulos que vienen (crema = en construcción).
+// ?modelo=almacen|reparto&w=&h=&fondo=
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1200), H = +(q.get('h') || 1200);
+const modelo = q.get('modelo') || 'almacen';
+const color = parseInt(q.get('color') || 'f6e8dc', 16);
+
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H);
+r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.05;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(r.domElement);
+
+const escena = new THREE.Scene();
+if (q.get('fondo')) escena.background = new THREE.Color('#' + q.get('fondo'));
+const pm = new THREE.PMREMGenerator(r);
+escena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+escena.environmentIntensity = 0.5;
+const cam = new THREE.PerspectiveCamera(24, W / H, 10, 10000);
+cam.position.set(0, 0, 2400);
+
+escena.add(new THREE.HemisphereLight(0xffffff, 0xcdb7a6, 0.95));
+const clave = new THREE.DirectionalLight(0xfff4e8, 2.0);
+clave.position.set(-700, 1000, 1300);
+clave.castShadow = true;
+clave.shadow.mapSize.set(2048, 2048);
+Object.assign(clave.shadow.camera, { left: -700, right: 700, top: 700, bottom: -700, near: 100, far: 5000 });
+clave.shadow.radius = 14; clave.shadow.blurSamples = 25; clave.shadow.bias = -0.0005;
+escena.add(clave);
+const relleno = new THREE.DirectionalLight(0xeef6ff, 0.55);
+relleno.position.set(900, -300, 900);
+escena.add(relleno);
+
+const arcilla = (c, rug = 0.5) => new THREE.MeshPhysicalMaterial({
+  color: c, roughness: rug, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.5, sheen: 0.35, sheenRoughness: 0.6, sheenColor: 0xffffff,
+});
+const mat = arcilla(color);
+const mat2 = arcilla(q.get('c2') ? parseInt(q.get('c2'), 16) : new THREE.Color(color).multiplyScalar(0.93).getHex());
+const mat3 = q.get('c3') ? arcilla(parseInt(q.get('c3'), 16), 0.42) : mat;
+const mat4 = q.get('c3') ? arcilla(new THREE.Color(parseInt(q.get('c3'), 16)).multiplyScalar(0.86).getHex(), 0.45) : mat2;
+
+const grupo = new THREE.Group();
+const pon = (geo, x, y, z, m = mat, rot = [0, 0, 0]) => {
+  const me = new THREE.Mesh(geo, m);
+  me.position.set(x, y, z); me.rotation.set(...rot);
+  me.castShadow = true; me.receiveShadow = true;
+  grupo.add(me); return me;
+};
+const caja = (w, h, d, rad) => new RoundedBoxGeometry(w, h, d, 8, rad);
+
+if (modelo === 'almacen') {
+  // Dos cajas apiladas (productos) y un carrete de hilo (insumos)
+  pon(caja(420, 300, 360, 46), -40, -150, 0);
+  pon(caja(424, 34, 90, 16), -40, -2, 0, mat2);            // cinta de la caja de abajo
+  pon(caja(150, 70, 14, 7), -40, -170, 184, mat2);         // etiqueta
+  const arriba = new THREE.Group();
+  const ca = new THREE.Mesh(caja(320, 230, 280, 40), mat); ca.castShadow = ca.receiveShadow = true;
+  const ci = new THREE.Mesh(caja(324, 28, 74, 14), mat2); ci.position.y = 117; ci.castShadow = true;
+  const et = new THREE.Mesh(caja(110, 54, 12, 6), mat2); et.position.set(0, -14, 144); et.castShadow = true;
+  arriba.add(ca, ci, et); arriba.position.set(-60, 116, 20); arriba.rotation.y = 0.32;
+  grupo.add(arriba);
+  // carrete: dos tapas y el hilo enrollado
+  const carrete = new THREE.Group();
+  const tapa = new THREE.CylinderGeometry(92, 92, 26, 64);
+  const t1 = new THREE.Mesh(tapa, mat3); t1.position.y = 70;
+  const t2 = new THREE.Mesh(tapa, mat3); t2.position.y = -70;
+  const hilo = new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 118, 64), mat4);
+  for (let i = -48; i <= 48; i += 16) {
+    const v = new THREE.Mesh(new THREE.TorusGeometry(70, 7, 12, 64), mat4); v.rotation.x = Math.PI / 2; v.position.y = i; carrete.add(v);
+  }
+  [t1, t2, hilo].forEach((m) => { m.castShadow = m.receiveShadow = true; carrete.add(m); });
+  carrete.position.set(250, -205, 120); carrete.rotation.set(0.1, 0, -0.12);
+  grupo.add(carrete);
+} else if (modelo === 'reparto') {
+  // Un paquete con su cinta y un pin de ubicación encima
+  pon(caja(400, 340, 400, 48), -20, -140, 0);
+  pon(caja(92, 346, 406, 18), -20, -140, 0, mat2);          // cinta de adelante hacia atrás
+  pon(caja(120, 74, 14, 7), 105, -190, 204, mat2);          // etiqueta
+  // pin: perfil torneado (gota)
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const ang = -Math.PI / 2 + t * Math.PI * 1.5;              // de la punta hacia arriba
+    if (t < 0.34) { const k = t / 0.34; pts.push(new THREE.Vector2(k * 118 * Math.sin(k * Math.PI / 2), -160 + k * 170)); }
+  }
+  const pin = [];
+  pin.push(new THREE.Vector2(0.01, -175));
+  for (let i = 1; i <= 24; i++) { const k = i / 24; pin.push(new THREE.Vector2(Math.sin(k * Math.PI / 2.2) * 120 * k ** 0.6, -175 + k * 175)); }
+  for (let i = 1; i <= 30; i++) { const a = (i / 30) * Math.PI / 2; pin.push(new THREE.Vector2(Math.cos(a) * 122, Math.sin(a) * 122)); }
+  const gpin = new THREE.LatheGeometry(pin, 96);
+  const p = new THREE.Group();
+  const cuerpo = new THREE.Mesh(gpin, mat3); cuerpo.castShadow = cuerpo.receiveShadow = true;
+  const ojo = new THREE.Mesh(new THREE.TorusGeometry(44, 18, 24, 64), arcilla(0xfff6ee)); ojo.position.z = 112; ojo.castShadow = true;
+  const centro = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 32), arcilla(0xfff6ee)); centro.position.z = 104;
+  p.add(cuerpo, ojo, centro);
+  p.scale.setScalar(1.12); p.position.set(-10, 228, 20); p.rotation.set(-0.25, 0.55, -0.06);
+  grupo.add(p);
+}
+
+const piv = new THREE.Group();
+piv.add(grupo);
+piv.rotation.set(+(q.get('gx') ?? 0.32), +(q.get('gy') ?? -0.55), +(q.get('gz') ?? 0.04));
+escena.add(piv);
+const bb = new THREE.Box3().setFromObject(piv);
+const c = bb.getCenter(new THREE.Vector3());
+piv.position.sub(c);
+
+r.render(escena, cam);
+window.listo = true;
+</script>
+</body></html>

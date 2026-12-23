@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 1000);
+const giroY = +(q.get('gy') ?? -0.36), giroX = +(q.get('gx') ?? 0.2), giroZ = +(q.get('gz') ?? 0.05);
+const fondo = q.get('fondo'); // color de prueba, o nada = transparente
+
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H);
+r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.12;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(r.domElement);
+
+const escena = new THREE.Scene();
+if (fondo) escena.background = new THREE.Color(fondo);
+const pm = new THREE.PMREMGenerator(r);
+escena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+escena.environmentIntensity = 0.55;
+
+const cam = new THREE.PerspectiveCamera(26, W / H, 10, 10000);
+cam.position.set(0, 0, 2050);
+
+// luz suave de estudio, como las piezas de plastilina del kit
+escena.add(new THREE.HemisphereLight(0xffffff, 0xd9c7b8, 0.9));
+const clave = new THREE.DirectionalLight(0xfff4e8, 2.1);
+clave.position.set(-500, 900, 1400);
+clave.castShadow = true;
+clave.shadow.mapSize.set(2048, 2048);
+Object.assign(clave.shadow.camera, { left: -700, right: 700, top: 500, bottom: -500, near: 100, far: 4000 });
+clave.shadow.radius = 18; clave.shadow.blurSamples = 25; clave.shadow.bias = -0.0004;
+escena.add(clave);
+const relleno = new THREE.DirectionalLight(0xe8f4ff, 0.6);
+relleno.position.set(900, -200, 800);
+escena.add(relleno);
+
+const arcilla = (color, rug = 0.48) => new THREE.MeshPhysicalMaterial({
+  color, roughness: rug, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.45, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff,
+});
+const blanco = arcilla(0xfffdfa, 0.5);
+const verde = arcilla(0x17cf80, 0.42);
+const azul = arcilla(0x18213d, 0.4);
+
+const texto = await (await fetch('logo.svg')).text();
+const datos = new SVGLoader().parse(texto);
+const grupo = new THREE.Group();
+
+// Estilo de la burbuja del inicio: una sola pieza verde bien inflada y las letras blancas, también infladas, apoyadas en ella.
+// El contorno oscuro del logo plano no va: en 3D el borde lo da la luz.
+const cuerpo = { prof: 18, bt: 58, bs: 36, seg: 18 };
+const letra = { prof: 2, bt: 20, bs: 8, seg: 16 };
+const frente = cuerpo.prof + cuerpo.bt;
+
+const hacer = (forma, aj, mat, z) => {
+  let g = new THREE.ExtrudeGeometry(forma, { depth: aj.prof, bevelEnabled: true, bevelThickness: aj.bt, bevelSize: aj.bs, bevelSegments: aj.seg, curveSegments: 48 });
+  g.deleteAttribute('normal'); g.deleteAttribute('uv');
+  g = mergeVertices(g, 0.01); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat);
+  m.position.z = z; m.castShadow = true; m.receiveShadow = true;
+  grupo.add(m);
+};
+datos.paths.forEach((p, i) => {
+  if (i === 1) return; // contorno
+  const formas = SVGLoader.createShapes(p);
+  const hex = p.color.getHexString().toLowerCase();
+  if (i === 0) formas.forEach((f) => hacer(f, cuerpo, blanco, 0));
+  else formas.forEach((f) => hacer(f, letra, hex === '0c1327' ? azul : verde, frente - 15));
+});
+
+// el SVG va con y hacia abajo: se voltea y se centra
+grupo.scale.set(1, -1, 1);
+const caja = new THREE.Box3().setFromObject(grupo);
+const centro = caja.getCenter(new THREE.Vector3());
+grupo.position.set(-centro.x, -centro.y, 0);
+const pivote = new THREE.Group();
+pivote.add(grupo);
+pivote.rotation.set(giroX, giroY, giroZ);
+escena.add(pivote);
+
+// sombra suave sobre lo que haya detrás (la tarjeta verde)
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.22 }));
+piso.position.z = -60; piso.receiveShadow = true;
+if (q.get('sombra') !== '0') escena.add(piso);
+
+r.render(escena, cam);
+window.listo = true;
+</script>
+</body></html>
