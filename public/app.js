@@ -18,7 +18,7 @@
   document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('header')) ponerMenu(false); });
 
   // Kit: tocar una pieza la levanta y dice qué hace
-  const hace = ['', 'Catálogo muestra lo que vendes', 'Cheka te avisa cuando te pagan', 'Tesorería ordena tus cuentas'];
+  const hace = ['', 'Catálogo muestra lo que vendes', 'Cheka te avisa cuando te pagan', 'Clientes: quién te pagó y quién te debe'];
   const giros = { 1: -2, 2: 1, 3: 2 };
   let activa = 0;
   const ponerKit = () => {

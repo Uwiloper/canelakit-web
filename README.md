@@ -3,11 +3,36 @@
 La web de la empresa CanelaKit. Es aparte de la web de Cheka (`cheka-web`), que sigue vendiendo Cheka.
 
 - Sale de la maqueta del artifact «Web de CanelaKit», página «Inicio de CanelaKit».
-- Es un sitio estático: `public/index.html`, `public/app.js` (menú, kit y demo) y `public/img/`.
-- Se publica en Cloudflare con la misma cuenta del panel: `npx wrangler deploy`.
-- Dirección provisional: `canelakit-web.<subdominio>.workers.dev`, hasta comprar el dominio.
+- Sitio estático, sin compilar: `public/index.html`, `public/app.js` (menú, kit y demo), `public/img/`, `public/fuentes/`.
+- Se publica en Cloudflare con la misma cuenta del panel, como proyecto aparte: `npx wrangler deploy`.
+- Dirección provisional: https://canelakit-web.wilmeran12438.workers.dev (hasta comprar el dominio).
 
-## Dominios (cuando se compre)
+## Reglas de la web
+
+- Imágenes en WEBP, con `width`/`height` y, si se muestran más chicas que su tamaño, una versión chica en `srcset` (`nombre-700.webp`).
+- La letra Rubik va dentro del sitio (`public/fuentes/`), no desde Google Fonts.
+- Tesorería ya no es una app aparte: se llama «Clientes y cobros» y llega dentro de Cheka. Las imágenes `*-clientes.webp` son las de ese módulo.
+- No se agregan términos, privacidad ni Libro de Reclamaciones sin la razón social y el RUC de CanelaKit.
+
+## SEO (revisado 2026-12-23 con Lighthouse 12)
+
+Celular y computadora: rendimiento 97, accesibilidad 100, buenas prácticas 100, SEO 100.
+
+Tiene: título y descripción, `canonical`, Open Graph con `compartir.jpg` (1200×630), datos estructurados
+(Organization, WebSite y la app Cheka), `robots.txt`, `sitemap.xml`, íconos, manifiesto, `lang="es-PE"`,
+cabeceras de seguridad y caché (`public/_headers`) y página 404 con `noindex`.
+
+La imagen para compartir se vuelve a sacar abriendo `herramientas/compartir.html` con Edge sin pantalla:
+
+```
+msedge --headless=new --window-size=1200,630 --screenshot=compartir.png herramientas/compartir.html
+```
+
+## Al comprar el dominio
+
+Cambiar `https://canelakit-web.wilmeran12438.workers.dev` por el dominio en: `public/index.html`
+(canonical, og:url, og:image y datos estructurados), `public/robots.txt` y `public/sitemap.xml`.
+Luego: conectar el dominio en Cloudflare, registrarlo en Google Search Console y enviar el sitemap.
 
 | Dirección | Qué es |
 |---|---|
@@ -15,8 +40,3 @@ La web de la empresa CanelaKit. Es aparte de la web de Cheka (`cheka-web`), que 
 | `cheka.canelakit.com` | La web de Cheka |
 | `app.canelakit.com` | El panel: una cuenta y adentro los módulos |
 | `admin.canelakit.com` | El admin |
-
-## Falta
-
-- Términos, privacidad y Libro de Reclamaciones de CanelaKit (necesitan la razón social y el RUC).
-- El texto de «Tesorería» se mantiene como en la maqueta; en la arquitectura nueva pasa a ser «Clientes y cuentas por cobrar» dentro de Cheka.
