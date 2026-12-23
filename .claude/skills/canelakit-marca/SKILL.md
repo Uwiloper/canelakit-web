@@ -10,7 +10,7 @@ description: Marca de CanelaKit (la empresa) y su relación con Cheka (el produc
 ## Quién es quién
 - **CanelaKit** es la empresa peruana; vende un kit de apps para mypes y emprendedores que se conectan entre sí.
 - **Cheka** es su primer producto (cobros con voz). Se escribe «Cheka, de CanelaKit». Keka es la voz de Cheka, no de la empresa. Audios: solo la voz de Keka (sus piezas grabadas, como en la app); **la voz Celeste de Cloudflare ya no se usa en nada** (decisión del usuario, 2026-12-23).
-- Los módulos que vienen: **Clientes y cobros** (llega *dentro* de Cheka), **Catálogo**, **Almacén** (productos e insumos) y **Reparto**. Cada uno con un nombre que dice lo que hace y la firma «de CanelaKit». En la web, lo que no funciona lleva la etiqueta «En construcción» (decisión del usuario, 2026-12-23).
+- Los módulos que vienen: **Clientes y cobros** (llega *dentro* de Cheka), **Catálogo**, **Almacén** (productos e insumos) y **Reparto**. Cada uno con un nombre que dice lo que hace. Fuera de la web de CanelaKit (tiendas de apps, redes, la web de cada producto) se acompaña de «de CanelaKit»; dentro de la web de CanelaKit no, porque la página ya es CanelaKit (decisión del usuario, 2026-12-23). En la web, lo que no funciona lleva la etiqueta «En construcción» (decisión del usuario, 2026-12-23).
 - El módulo de tesorería y contabilidad aún no tiene nombre: «Cuenta» está registrada en Indecopi (clase 9). Opciones: «Cuadre, de CanelaKit» o «Tesorería, de CanelaKit». Caja chica se queda en Cheka.
 - Mientras opere con RUC 10 no se presenta como S.A.C. No se ponen razón social, RUC ni textos legales sin que el usuario los dé.
 - En videos y redes de Cheka se habla solo de Cheka, salvo que el usuario diga otra cosa.
