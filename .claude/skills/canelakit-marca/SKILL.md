@@ -1,3 +1,4 @@
+- **La barra de arriba es la misma en todas las apps** (pedido del usuario, 2026-12-24): buscador, pendientes, ojo, claro u oscuro, Tus apps y cuenta. Cambian el color y lo que busca. Para salir dice «Cerrar sesión», en rojo suave, sin el nombre de la app.
 ---
 name: canelakit-marca
 description: Marca de CanelaKit (la empresa) y su relación con Cheka (el producto). Úsala antes de diseñar o escribir cualquier pieza de CanelaKit (web, logo, presentación, firma, pie de página), al decidir qué dice CanelaKit y qué dice Cheka, y al elegir colores, letra o ilustraciones.
