@@ -1,3 +1,5 @@
+- **Sin abusar de las tarjetas** (pedido del usuario, 2026-12-24): un listado son filas planas, no una tarjeta por fila ni tarjetas dentro de tarjetas. La tarjeta es para un resumen, lo elegido o un formulario.
+- **La ayuda guía paso a paso** (mismo pedido): una ventana ilumina cada parte de la pantalla y sale sola la primera vez, como en Cheka. El «?» la vuelve a abrir.
 - **La barra de arriba es la misma en todas las apps** (pedido del usuario, 2026-12-24): buscador, pendientes, ojo, claro u oscuro, Tus apps y cuenta. Cambian el color y lo que busca. Para salir dice «Cerrar sesión», en rojo suave, sin el nombre de la app.
 ---
 name: canelakit-marca
