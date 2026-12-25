@@ -1,40 +1,30 @@
 # Datos: cómo se ordenan para crecer
 
-Propuesta del 2026-12-25, probada en una base de prueba. **No está aplicada**: falta compararla con las migraciones 0001 a 0005 que ya corren en Supabase (repo `canelakit`).
+La base de Tesoro (repo `canelakit`, `supabase/migraciones`) ya sigue estas reglas. El 2026-12-25 se probó tal como está, con 10 000 negocios y 6 millones de pagos inventados, y **no hace falta rehacerla**. La propuesta aparte que había aquí se retiró.
 
-- `propuesta.sql`: los grupos de datos y sus candados.
-- `prueba.sh`: crea una base de usar y tirar con 10 000 negocios y 6 millones de cobros, y mide.
+## Medido en la base real (sus migraciones, datos inventados, 2 núcleos)
 
-## Dónde vive cada dato
+| Pregunta | Negocio normal (590 pagos) | Negocio enorme (100 000 pagos) |
+|---|---|---|
+| Últimos 50 pagos | 0,1 ms | 0,1 ms |
+| El mes en Contabilidad | 0,1 ms | 12 ms |
+| Saldo de cada cliente | 0,1 ms | 11 ms |
+| Por cobrar | 0,1 ms | 28 ms |
+| Pagos sin nombre, contarlos todos | 0,9 ms | 914 ms |
 
-| Grupo | Qué guarda | Cuánto crece | Cuánto se guarda |
-|---|---|---|---|
-| nucleo | Negocios, personas, qué apps usan | Poco | Mientras exista la cuenta |
-| cobros | Cada pago recibido | Mucho | Separado por mes |
-| tesoro | Clientes, deudas, pagos a trabajadores | Medio | Mientras exista la cuenta |
-| contenido | Temas, noticias y páginas de cada web | Poco | Siempre |
-| crecimiento | Un renglón por anuncio y día | Poco | Siempre |
-| medicion | Resúmenes por día | Medio | Siempre; el detalle de visitas, 90 días |
-| sistema | Actividad, reglas, tareas | Medio | Actividad, 2 años (por confirmar) |
+Cada pago ocupa unos 440 bytes con sus índices. En los 500 MB del plan gratis entra cerca de un millón, menos lo demás.
+
+## Qué hacer y cuándo
+
+- **Ahora:** nada más que el respaldo y el latido (README de `canelakit`).
+- **Cuando un negocio pase de 20 000 pagos:** «sin nombre» se cuenta por fechas y no entero. Es lo único que se pone lento.
+- **Al pasar de unos 10 millones de pagos en total:** separar los pagos por mes.
+- **nela admin:** pedir las listas de 50 en 50 y leer totales de un resumen por día. La vista previa trae todo porque son de ejemplo.
 
 ## Reglas
 
-1. Cada dato vive en un solo grupo. Otra app lo consulta; no lo copia. La copia de cobros de Cheka a Supabase es la única excepción y tiene llave para no duplicar.
-2. Todo dato de un negocio lleva su negocio, y la base impide ver el de otro aunque la app se equivoque.
-3. Las listas se piden de 50 en 50 y siguen desde la última vista. Nunca «salta 10 000».
-4. Los totales y gráficos se leen del resumen del día, no sumando cobros.
-5. La plata va en céntimos. Nada se borra: se anula. Las horas se guardan completas y el día se calcula en hora de Lima.
-6. Los temas son una lista cerrada por app. La base rechaza el tema de otra.
-7. Un campo o índice nuevo entra con su prueba de velocidad.
-8. El panel no trae a todos los negocios al navegador: pide páginas. La vista previa sí los trae porque son de ejemplo.
-
-## Medido (6 millones de cobros, 2 núcleos, datos en memoria)
-
-| Pregunta | Sin orden | Con la propuesta |
-|---|---|---|
-| Últimos 50 cobros de un negocio | 213 ms | 0,1 ms |
-| Total del mes de un negocio | 259 ms | 0,1 ms |
-| Cobros por día, 30 días, todos los negocios | 342 ms | 0,05 ms |
-| Una página muy atrás de la actividad | 69 ms | 0,04 ms |
-
-Es el tiempo dentro de la base. En la práctica se suma el viaje por internet, que es casi todo. Cada cobro ocupa unos 200 bytes con sus índices.
+1. Cada dato vive en una sola app; otra lo consulta. La copia de pagos de Cheka es la única excepción y no se duplica.
+2. Todo lleva su negocio y la base impide ver el de otro.
+3. La plata va en céntimos. Nada se borra: se anula.
+4. Los temas de noticias son una lista cerrada por app.
+5. Un campo o índice nuevo entra con su prueba de velocidad.

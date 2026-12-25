@@ -61,4 +61,4 @@ Cambia `BASE` en `herramientas/paginas/datos.mjs`, arma y prueba. Luego conecta 
 
 ## Tesoro en amarillo
 
-La paleta, la tabla de cambios y el revisor están en `herramientas/tesoro/`. El cambio se hace en el repo `canelakit`.
+La paleta, la tabla de cambios y el revisor están en `herramientas/tesoro/`. Aplicado en la rama `tesoro-amarillo` de `canelakit` y `cheka-panel`.
