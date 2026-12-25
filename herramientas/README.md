@@ -10,7 +10,7 @@ Instalar una vez (dentro de `herramientas/`): `npm install`. Sirve para las imá
 
 ## Ver la web en local
 
-Con las direcciones reales (`/apps`, `/noticias`): `npx wrangler dev --port 4370`, desde la raíz. Apágalo al terminar.
+Con las direcciones reales y comprimida: `python herramientas/pruebas/servir.py`, desde la raíz (http://localhost:4370). Apágalo al terminar.
 
 ## Pruebas (`pruebas/`)
 

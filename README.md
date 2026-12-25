@@ -37,6 +37,12 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 - Voz: solo Keka (`public/audio/keka-*.mp3`). Celeste no se usa.
 - No se agregan términos, privacidad ni Libro de Reclamaciones sin los datos legales del usuario.
 
+## Velocidad
+
+- `python herramientas/pruebas/velocidad.py <dirección>` mide cada página como en un celular lento y **falla** si lo principal tarda más de 2,5 s, si la página salta o si pesa más de 450 KB al entrar. Se corre antes de cada publicación.
+- Cada equipo baja la imagen del tamaño que muestra. Al agregar o cambiar una imagen: `armar.mjs`, luego `python herramientas/paginas/medir.py <dirección local>` y otra vez `armar.mjs`.
+- Cómo se ordenan los datos para crecer: `herramientas/datos/LEEME.md`.
+
 ## Íconos e imagen para compartir
 
 `python herramientas/paginas/iconos.py` los saca del logo (`public/img/nela-icono.svg`) y de `herramientas/compartir.html`.

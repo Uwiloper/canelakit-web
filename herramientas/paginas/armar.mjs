@@ -7,6 +7,9 @@ import { createHash } from 'node:crypto';
 import { BASE, PAGINAS } from './datos.mjs';
 const aqui = new URL('.', import.meta.url), raiz = new URL('../../public/', import.meta.url);
 const IMG = JSON.parse(readFileSync(new URL('imagenes.json', aqui)));
+const TAM = JSON.parse(readFileSync(new URL('tamanos.json', aqui)));
+// Cada equipo baja la imagen del tamaño que va a mostrar, no la grande.
+const medidas = (src, uso) => { const t = TAM.imagenes[src]; if (!t?.chicas.length || !uso) return ''; const cel = uso.cel || uso.pc || t.w, pc = uso.pc || uso.cel || t.w; return ` srcset="${[...t.chicas.map((w) => `${src.replace('.webp', `-w${w}.webp`)} ${w}w`), `${src} ${t.w}w`].join(', ')}" sizes="(max-width: 860px) ${cel}px, ${pc}px"`; };
 const esc = (s) => String(s ?? '').replace(/&(?!\w+;|#)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 globalThis.window = { innerHeight: 800, matchMedia: () => ({ matches: false }) }; globalThis.sessionStorage = { getItem: () => null };
 const FIJOS = /^(h[A-Z]\w*|fondo|mesa|linea\d)$/;
@@ -41,8 +44,8 @@ function cuerpo(s, nombre) {
   // Textos
   h = h.replace(/>\{\{(\w+)\}\}</g, (_, k) => (FIJOS.test(k) ? `>${esc(v[k])}<` : ` data-t="${k}">${esc(v[k])}<`)).replace(/\{\{(\w+)\}\}/g, (_, k) => (FIJOS.test(k) ? esc(v[k]) : `<span data-t="${k}">${esc(v[k])}</span>`));
   // Imágenes: nombre propio, medidas y carga cuando hace falta
-  let i = 0; const prim = h.indexOf('</header>'), pronto = PAGINAS[nombre].carga || [];
-  h = h.replace(/<img\b[^>]*>/g, (t, p) => { const m = t.match(/\/_blob\/([0-9a-f]+)/); if (!m) return t; const [src, w, a] = IMG[m[1]] || (() => { throw new Error(`Falta la imagen ${m[1]} de ${nombre}`); })(); t = t.replace(/\/_blob\/[0-9a-f]+/, src); if (!/\bwidth=/.test(t)) t = t.replace('<img', `<img width="${w}" height="${a}"`); const ya = p > prim && i++ < 4 || src.endsWith('.svg') || pronto.some((x) => src.includes(x)); return ya ? t : t.replace('<img', '<img loading="lazy" decoding="async"'); });
+  let i = 0, orden = -1; const prim = h.indexOf('</header>'), pronto = PAGINAS[nombre].carga || [];
+  h = h.replace(/<img\b[^>]*>/g, (t, p) => { orden++; const m = t.match(/\/_blob\/([0-9a-f]+)/); if (!m) return t; const [src, w, a] = IMG[m[1]] || (() => { throw new Error(`Falta la imagen ${m[1]} de ${nombre}`); })(); t = t.replace(/\/_blob\/[0-9a-f]+/, src); const md = medidas(src, TAM.usos[PAGINAS[nombre].ruta]?.[orden]); if (md) t = t.replace('<img', `<img${md}`); if (!/\bwidth=/.test(t)) t = t.replace('<img', `<img width="${w}" height="${a}"`); const ya = p > prim && i++ < 4 || src.endsWith('.svg') || pronto.some((x) => src.includes(x)); return ya ? t : t.replace('<img', '<img loading="lazy" decoding="async"'); });
   if (/\{\{|_blob|sc-(if|for)/.test(h)) throw new Error(`${nombre}: quedó algo sin convertir: ${h.match(/.{40}(\{\{|_blob|sc-if|sc-for).{40}/)?.[0]}`);
   return h.replace(/ data-texto=""/g, ' data-texto').trim();
 }
