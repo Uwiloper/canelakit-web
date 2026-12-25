@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Apps para tu negocio: Cheka, Tesoro y más | Nela Apps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.k h1,.k h2,.k h3{font-family:Fredoka,Rubik,sans-serif}
+.k a{color:#35160A}.k a:hover{color:#8F3413}
+.k a.osc{color:#FFFFFF}.k a.osc:hover{color:#FFFFFF;background:#6B2A12}
+.k a:focus-visible,.k button:focus-visible{outline:3px solid #35160A;outline-offset:3px}
+.k .bt{transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .2s}.k .bt:active{transform:scale(.96)}
+.k button{cursor:pointer}
+.k .noche a{color:#FFE9D6}.k .noche a:hover{color:#FFC52E}
+.k .noche a:focus-visible,.k .noche button:focus-visible{outline-color:#FFC52E}
+.k .cel{display:none!important}
+/* La barra crece y se vuelve el menú */
+.k .nav{border-radius:20px;background:#FFFFFF;box-shadow:0 14px 34px -20px rgba(53,22,10,.5);transition:border-radius .45s,box-shadow .45s}
+.k .nav.abierta{border-radius:28px;box-shadow:0 34px 70px -24px rgba(53,22,10,.55)}
+.k .panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .48s cubic-bezier(.2,.9,.25,1),visibility 0s .48s}
+.k .panel>div{overflow:hidden;min-height:0}
+.k .abierta .panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .48s cubic-bezier(.2,.9,.25,1),visibility 0s}
+.k .panel .it{opacity:0;transform:translateY(-14px);transition:opacity .16s,transform .2s}
+.k .abierta .panel .it{opacity:1;transform:none;transition:opacity .3s ease-out .1s,transform .5s cubic-bezier(.2,1.2,.4,1) .06s}
+.k .abierta .panel .it:nth-child(2){transition-delay:.12s,.1s}.k .abierta .panel .it:nth-child(3){transition-delay:.16s,.14s}.k .abierta .panel .it:nth-child(n+4){transition-delay:.2s,.18s}
+.k .menu4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k .rayas{position:relative;flex:none;width:22px;height:16px}
+.k .rayas i{position:absolute;left:0;top:0;width:22px;height:3px;border-radius:2px;background:currentColor;transition:transform .38s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+.k .rayas i:nth-child(2){transform:translateY(6.5px)}.k .rayas i:nth-child(3){transform:translateY(13px)}
+.k .abierta .rayas i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.k .abierta .rayas i:nth-child(2){transform:translateY(6.5px) scaleX(0);opacity:0}.k .abierta .rayas i:nth-child(3){transform:translateY(6.5px) rotate(-45deg)}
+.k .flecha{transition:transform .38s cubic-bezier(.3,1.3,.5,1)}.k .abierta .flecha{transform:rotate(180deg)}
+/* Lo que cambia de texto cambia de tamaño, sin saltos */
+.k [data-morph]{box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.k .aviso{position:absolute;left:50%;bottom:100%;margin-bottom:6px;transform:translateX(-50%);padding:12px 20px;border-radius:20px;background:#FFFFFF;color:#35160A;font-size:clamp(17px,2cqi,22px);line-height:1.25;font-weight:600;pointer-events:none;transition:left .5s cubic-bezier(.3,1.2,.4,1),border-radius .4s}
+.k .aviso.a1{left:30%;border-radius:20px 20px 20px 5px}.k .aviso.a3{left:70%;border-radius:20px 20px 5px 20px}
+/* Kit */
+.k .pieza{transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.k .toque{border:0;padding:0;background:transparent;position:absolute;border-radius:24px}
+@keyframes linea{from{transform:translateY(70%);clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -5% -30% -5%)}}
+@keyframes asoma{from{transform:translateY(26px);opacity:0}}
+@keyframes boton{from{transform:translateY(20px) scale(.7);opacity:0}}
+@keyframes emerge{from{transform:translateY(55%);opacity:0}40%{opacity:1}}
+@keyframes cae{0%{transform:translateY(calc(var(--s,1) * -38%));opacity:0}25%{opacity:1}60%{transform:translateY(calc(var(--s,1) * 2%))}80%{transform:translateY(calc(var(--s,1) * -1.2%))}100%{transform:none}}
+@keyframes baja{from{transform:translateY(-150%)}}
+@keyframes entra{from{opacity:0}}
+/* Apertura completa: solo la primera vez en Inicio. Entrada breve: el resto. La barra nunca espera */
+.k.abre .e1{animation:linea .8s cubic-bezier(.2,.8,.2,1) .1s backwards}
+.k.abre .e2{animation:linea .8s cubic-bezier(.2,.8,.2,1) .26s backwards}
+.k.abre .e3{animation:asoma .6s cubic-bezier(.2,.8,.2,1) .6s backwards}
+.k.abre .e4{animation:boton .55s cubic-bezier(.3,1.5,.5,1) .8s backwards}
+.k.abre .e6{animation:emerge .75s cubic-bezier(.2,.9,.3,1) .7s backwards}
+.k.abre .p1{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.3s backwards}
+.k.abre .p2{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.42s backwards}
+.k.abre .p3{animation:cae .85s cubic-bezier(.3,.7,.4,1) 1.54s backwards}
+.k.abre .aviso{animation:entra .4s ease-out 2.2s backwards}
+.k.breve .e1,.k.breve .e2,.k.breve .e3,.k.breve .e4{animation:asoma .5s cubic-bezier(.2,.8,.2,1) backwards}
+.k.breve .e6{animation:entra .5s ease-out .08s backwards}
+.k .bajar{display:none}
+/* Cheka */
+.k .cheka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.k .escuchar{border:0;font:inherit;color:#35160A;gap:12px}
+.k .ondas{flex:none;display:inline-flex;align-items:center;gap:3px;height:20px}
+.k .ondas i{display:block;width:4px;height:20px;border-radius:2px;background:currentColor;transform:scaleY(.5);transition:transform .2s}
+.k .ondas i:nth-child(2){transform:scaleY(.9)}.k .ondas i:nth-child(3){transform:scaleY(.65)}.k .ondas i:nth-child(4){transform:scaleY(.35)}
+@keyframes onda{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.k .suena .ondas i{animation:onda .45s ease-in-out infinite alternate}
+.k .suena .ondas i:nth-child(2){animation-delay:-.3s}.k .suena .ondas i:nth-child(3){animation-delay:-.6s}.k .suena .ondas i:nth-child(4){animation-delay:-.15s}
+.k .cel-cheka{position:absolute;left:-3%;bottom:-16%;width:31%;z-index:1}
+.k .cel-cheka>img{display:block;width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 26px 30px rgba(12,19,39,.38))}
+@keyframes canta-tel{0%,100%{transform:rotate(-5deg)}20%{transform:rotate(-7deg) translateY(-3%)}45%{transform:rotate(-3.5deg) translateY(-1%)}70%{transform:rotate(-5.5deg)}}
+.k .cel-cheka.suena>img{animation:canta-tel .7s ease-out}
+.k .canta{position:absolute;left:62%;top:6%;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:20px 20px 20px 6px;background:#FFFFFF;color:#35160A;font-weight:600;font-size:clamp(15px,1.5cqi,18px);line-height:1.25;box-shadow:0 18px 34px -16px rgba(12,19,39,.5)}
+.k .canta .ondas{color:#1DD382}
+.k .mini4,.k .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.k .mini{border-radius:28px;padding:22px 28px 22px 16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 20px;align-items:center}
+.k .mini img{display:block;width:100%;height:140px;object-fit:contain}
+.k .mini h3{margin:0;font-weight:700;font-size:clamp(26px,2.8cqi,32px);line-height:1.1;letter-spacing:-.015em}
+.k .mini p{margin:4px 0 12px;font-size:18px;line-height:1.35;text-wrap:balance}
+.k .avisame{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;border-radius:14px;background:#FFFFFF;font-weight:600;text-decoration:none}
+.k .lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:center}
+.k .lado>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.k .fila{display:flex;gap:22px;align-items:flex-start;padding:28px 0;border-bottom:2px solid #F3E3D5}
+.k .fila:last-child{border-bottom:0}
+.k .lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.k .lista li{display:flex;gap:14px;align-items:flex-start}.k .lista svg{flex:none;margin-top:2px}
+/* Pedido: la marca amarilla viaja de un paso al otro */
+.k .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.k .pasos5{position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.k .pasos5 li{border-radius:22px;background:#7A2B0F}
+.k .pasos5 .marca{position:absolute;z-index:1;left:0;right:0;top:0;height:0;border-radius:22px;background:#FFC52E;transition:transform .5s cubic-bezier(.3,1.15,.4,1),height .5s cubic-bezier(.3,.9,.4,1)}
+.k .paso{position:relative;z-index:2;width:100%;box-sizing:border-box;padding:13px 20px;border:0;border-radius:22px;background:transparent;color:#FFFFFF;font:inherit;text-align:left;display:flex;align-items:flex-start;gap:16px;transition:color .3s}
+.k .paso .n{flex:none;min-width:20px;font-size:24px;line-height:28px;font-weight:700}
+.k .paso .tx{display:flex;flex-direction:column;min-width:0}
+.k .paso .cab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:28px}
+.k .paso strong{font-size:20px;line-height:1.25;font-weight:600}
+.k .paso .app{padding:2px 10px;border-radius:999px;background:rgba(255,233,214,.16);font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .3s}
+.k .paso .app.hoy{background:#1DD382;color:#0C3B26}
+.k .paso .det{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.3,.9,.4,1),opacity .3s}
+.k .paso .det>span{overflow:hidden;min-height:0;line-height:1.4}
+.k .paso .det>span>span{display:block;padding-top:4px}
+.k .paso[aria-pressed="true"]{color:#35160A}
+.k .paso[aria-pressed="true"] .det{grid-template-rows:1fr;opacity:1}
+.k .paso[aria-pressed="true"] .app:not(.hoy){background:rgba(53,22,10,.12)}
+.k .giro{transition:transform .75s cubic-bezier(.3,1.35,.5,1),opacity .45s}
+.k .lazo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+/* Dudas: cada respuesta se abre desde su pregunta */
+.k .dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.k{interpolate-size:allow-keywords}
+.k details{border-radius:24px;background:#F6F0F2;overflow:hidden;transition:background-color .3s}
+.k details[open]{background:#FFE9D6}
+.k details::details-content{height:0;overflow:clip;opacity:0;transition:height .42s cubic-bezier(.2,.9,.25,1),opacity .3s,content-visibility .42s allow-discrete}
+.k details[open]::details-content{height:auto;opacity:1}
+.k summary{list-style:none;cursor:pointer}.k summary::-webkit-details-marker{display:none}
+.k summary:hover{color:#8F3413}
+.k summary:focus-visible{outline:3px solid #35160A;outline-offset:-3px;border-radius:24px}
+.k summary svg{transition:transform .42s cubic-bezier(.3,1.4,.5,1)}.k details[open] summary svg{transform:rotate(135deg)}
+.k .fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.k section[id]{scroll-margin-top:84px}
+@container (min-width:1000px){.k .abierta .panel>div{max-height:none}}
+@container (max-width:1040px){.k .ancho{display:none!important}}
+@container (max-width:860px){
+.k .demo,.k .dudas,.k .fin,.k .lado{grid-template-columns:minmax(0,1fr);gap:28px}
+.k .cheka,.k .dos,.k .lazo{grid-template-columns:minmax(0,1fr)}.k .lazo{gap:6px}
+.k .izq{display:contents!important}.k .izq>*{order:3}.k .izq>.t{order:1}.k .derecha{order:2}
+.k .izq>*{justify-self:start}
+.k .kit{width:128%!important;margin-left:-14%!important;margin-top:62px!important}
+.k .aviso.a1{left:40%}.k .aviso.a3{left:60%}
+.k .par{flex-direction:column;align-items:stretch!important;width:100%;max-width:340px}
+.k .cel-cheka{left:7%;bottom:-20%;width:36%}.k .canta{left:-6%;top:-7%;padding:10px 14px}.k .canta .ondas{display:none}
+.k .mini4{gap:12px}
+.k .mini{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:18px 12px;align-content:start;gap:6px}
+.k .mini>div{display:flex;flex-direction:column;align-items:center;height:100%}.k .mini{grid-template-rows:auto 1fr}
+.k .mini img{height:96px}.k .mini p{flex:1;font-size:16px}
+.k .fila{gap:16px;padding:22px 0}
+.k .pc{display:none!important}.k .cel{display:flex!important}
+.k .m4{padding:8px!important;gap:8px!important}.k .m4 img{width:44px!important;height:44px!important}.k .m4 strong{font-size:17px!important}}
+/* En laptop, el título y la caja entran juntos al abrir la página */
+@media (max-height:920px){@container (min-width:1000px){
+.k .inicio-fondo{background-size:100% 100%!important}
+.k #inicio{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:center;align-content:center;text-align:left!important;min-height:100svh;padding:98px 20px 84px!important}
+.k .inicio-texto{align-items:flex-start!important}
+.k .inicio-t{font-size:clamp(46px,4.7cqi,66px)!important}
+.k .inicio-texto .par{justify-content:flex-start!important}
+.k #inicio>.kit{width:100%!important;margin:56px 0 0!important}
+.k .bajar{display:inline-flex;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);align-items:center;gap:8px;min-height:48px;font-weight:600;font-size:17px;text-decoration:none}}}
+@media (prefers-reduced-motion:reduce){.k *,.k details::details-content{animation:none!important;transition:none!important}}
+
+.k .nav a[aria-current="page"]{font-weight:600;box-shadow:inset 0 -3px 0 #FFC52E}
+.k .panel a[aria-current="page"]{box-shadow:none;background:#FFE9D6!important}
+.k .mini.breve{padding:16px 24px 16px 16px;text-decoration:none;grid-template-columns:minmax(0,116px) minmax(0,1fr);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.k .mini.breve img{height:104px}.k .mini.breve p{margin-bottom:0}
+.k .breve:active,.k .nota:active{transform:scale(.98)}
+.k .app-g{border-radius:36px;padding:clamp(28px,3.6cqi,44px);box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.k .app-g>img{align-self:center;height:clamp(200px,22cqi,270px);width:auto;max-width:100%;margin-bottom:12px}
+.k .app-g p{margin:0;font-size:19px;line-height:1.45;flex:1}
+.k .portada{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.k .nota{display:flex;flex-direction:column;gap:18px;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.k .foto{border-radius:32px;display:grid;place-items:center;aspect-ratio:1.6;overflow:hidden;box-sizing:border-box;padding:24px}
+.k .foto img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-width:0;min-height:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.k .nota:hover .foto img{transform:translateY(-3%) scale(1.04)}
+.k .nota.grande{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.k .nota>div:last-child{display:flex;flex-direction:column;gap:10px}
+.k .nota .mas{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.k .texto{max-width:35em;margin:0 auto;display:flex;flex-direction:column;gap:20px;font-size:20px;line-height:1.6}
+.k .texto p,.k .texto ul{margin:0}.k .texto ul{padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
+.k .texto h2{margin:20px 0 0;font-size:clamp(27px,3cqi,34px);line-height:1.15;letter-spacing:-.015em}
+@container (max-width:860px){
+.k .portada,.k .nota.grande{grid-template-columns:minmax(0,1fr);gap:24px}
+.k .mini.breve{grid-template-columns:minmax(0,1fr);padding:16px 12px}.k .mini.breve img{height:88px}
+.k .texto{font-size:19px}}
+
+.k .saltar{position:absolute;left:20px;top:-80px;z-index:9;padding:14px 20px;border-radius:14px;background:#35160A;color:#FFFFFF;font-weight:600}.k .saltar:focus{top:14px}
+/* Noticias */
+.k .cabeza-n{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px;padding-bottom:20px;border-bottom:4px solid #35160A}
+.k .temas{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.k .temas button{position:relative;z-index:1;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:transparent;color:#35160A;font:inherit;font-weight:600;font-size:17px;transition:color .3s}
+.k .temas button span{font-weight:400;margin-left:4px}
+.k .temas button[aria-pressed="true"]{color:#FFFFFF}
+.k .tema-m{position:absolute;left:0;top:0;width:0;height:0;border-radius:14px;background:#35160A;transition:transform .45s cubic-bezier(.3,1.15,.4,1),width .45s cubic-bezier(.3,1.15,.4,1)}
+.k .portada-n{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:40px;align-items:start}
+.k .n{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.k .n .im{overflow:hidden;border-radius:20px;aspect-ratio:1.62;background:#F6F0F2}
+.k .n .im>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}.k .n:hover .im>img{transform:scale(1.03)}
+.k .n h2,.k .n h3,.k .fila-n h3{margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.14;text-wrap:balance}
+.k .n:hover h2,.k .n:hover h3,.k .fila-n:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.k .n p{margin:0;font-size:19px;line-height:1.45}
+.k .tema{font-size:15px;font-weight:600;color:#8F3413}
+.k .dato{font-size:15px;color:#6B2A12}
+.k .cred{margin:0;font-size:14px;line-height:1.4;color:#6B2A12}
+.k .fila-n{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:22px 0;border-top:1px solid #D9C3B2;text-decoration:none}
+.k .fila-n time{font-size:16px;line-height:1.5;color:#6B2A12}
+.k .fila-n>span{display:flex;flex-direction:column;gap:6px}
+.k .fila-n h3{font-size:clamp(21px,2.1cqi,25px)}
+.k .fila-n p{margin:0;max-width:44em;font-size:17px;line-height:1.45}
+.k .tapa{height:100%;display:grid;place-items:center;box-sizing:border-box;padding:20px;container-type:inline-size}
+.k .tapa-n{background:#FFE9D6}.k .tapa-c{position:relative;background:#1DD382;overflow:hidden}.k .tapa-p{background:#FFE08A;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqi;align-items:center}
+.k .tapa img{display:block;max-width:100%;max-height:100%}
+.k .arti{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:72px;align-items:start}
+.k .arti .texto{margin:0}
+.k .lado-n{display:flex;flex-direction:column;border-top:4px solid #35160A}
+.k .lado-n>a{padding:16px 0;border-bottom:1px solid #D9C3B2;display:flex;flex-direction:column;gap:4px;text-decoration:none;font-weight:600;font-size:18px;line-height:1.3}
+.k .lado-n>a:hover{text-decoration:underline;text-underline-offset:4px}
+.k .firma{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding:16px 0;border-top:1px solid #D9C3B2;border-bottom:1px solid #D9C3B2}
+.k .firma p{margin:0;font-size:17px;line-height:1.45}
+.k .bt2{min-height:48px;padding:0 18px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:14px;background:#F6F0F2;color:#35160A;font:inherit;font-weight:600;font-size:17px;text-decoration:none}
+/* Antes y con Cheka */
+.k .cambio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:36px;overflow:hidden}
+.k .cambio>*{padding:clamp(20px,2.6cqi,32px) clamp(20px,3.6cqi,44px);font-size:clamp(18px,1.9cqi,22px);line-height:1.35;box-sizing:border-box}
+.k .cambio>:nth-child(odd){background:#F6F0F2}.k .cambio>:nth-child(even){background:#D5F7E6;font-weight:600}
+.k .cambio>:nth-child(n+3){border-top:2px solid #FFFFFF}
+.k .cambio h3{margin:0;font-size:clamp(23px,2.6cqi,30px);font-weight:700}
+.k .hacer{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-top:1px solid #D9C3B2;text-decoration:none}
+.k .hacer strong{font-size:21px;font-weight:600;line-height:1.25}.k .hacer:hover strong{text-decoration:underline;text-underline-offset:4px}
+@container (max-width:860px){
+.k .portada-n{grid-template-columns:minmax(0,1fr)}.k .arti{grid-template-columns:minmax(0,1fr);gap:48px}
+.k .n .im{border-radius:16px}
+.k .fila-n{grid-template-columns:minmax(0,1fr);padding:18px 0}
+.k .temas button{padding:0 14px;font-size:16px}
+.k .cambio>*{padding:18px 14px;font-size:17px}.k .cambio h3{font-size:21px}}
+
+.k{overflow-x:clip}
+.k .solo-cel{display:none}
+/* Botones oscuros: el color entra desde la izquierda */
+.k .osc.bt{position:relative;isolation:isolate;overflow:hidden}
+.k .osc.bt::before{content:"";position:absolute;z-index:-1;left:-12%;top:50%;width:124%;aspect-ratio:1;border-radius:50%;background:#B8521C;transform:translate(-100%,-50%);transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.k a.osc.bt:hover{background:#35160A}
+@media (hover:hover){.k .osc.bt:hover::before{transform:translate(0,-50%)}}
+/* Letras de la marca */
+.k .letras .l{display:inline-block;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.k .letras .esp{display:inline-block;width:.18em}
+@keyframes brinca{35%{transform:translateY(-22%) rotate(-5deg)}70%{transform:translateY(4%)}}
+@media (hover:hover){.k a:hover>.letras .l{animation:brinca .5s cubic-bezier(.3,1.2,.5,1)}}
+.k .letras .l:nth-child(2){animation-delay:.04s}.k .letras .l:nth-child(3){animation-delay:.08s}.k .letras .l:nth-child(4){animation-delay:.12s}.k .letras .l:nth-child(6){animation-delay:.18s}.k .letras .l:nth-child(7){animation-delay:.22s}.k .letras .l:nth-child(8){animation-delay:.26s}.k .letras .l:nth-child(9){animation-delay:.3s}
+/* Barra */
+.k .guia{position:relative}
+.k .guia .g{position:relative;z-index:1;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:transparent;color:#35160A;font:inherit;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.k .guia .g[aria-current="page"]{font-weight:600;box-shadow:none}
+.k .guia .g:hover{color:#35160A}
+.k .guia-m{position:absolute;left:0;top:0;height:48px;width:0;border-radius:14px;background:#FFE9D6;opacity:0;transition:transform .42s cubic-bezier(.3,1.2,.4,1),width .42s cubic-bezier(.3,1.2,.4,1),opacity .2s}
+.k .nav .flecha,.k .abierta .flecha{transform:none}.k .nav [aria-expanded="true"] .flecha{transform:rotate(180deg)}
+.k .cajon{position:relative;height:0;overflow:hidden;visibility:hidden;transition:height .46s cubic-bezier(.2,.95,.25,1),visibility 0s .46s}
+.k .cajon.on{visibility:visible;transition:height .46s cubic-bezier(.2,.95,.25,1),visibility 0s}
+.k .hoja{position:absolute;left:0;right:0;top:0;box-sizing:border-box;padding:6px 8px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;opacity:0;visibility:hidden;transform:translateX(var(--d,0));transition:opacity .09s,transform .42s cubic-bezier(.2,.95,.25,1),visibility 0s .1s}
+.k .hoja.on{opacity:1;visibility:visible;transform:none;transition:opacity .28s .1s,transform .46s cubic-bezier(.2,.95,.25,1),visibility 0s}
+.k .hoja>*{min-width:0}
+.k .ficha{position:relative;overflow:hidden;border-radius:20px;padding:22px 24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none;line-height:1.35}
+.k .ficha strong{font-family:Fredoka,Rubik,sans-serif;font-size:25px;font-weight:700;line-height:1.15}
+.k .ficha .obj,.k .cuadro img{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.k .ficha .ir{margin-top:auto;padding-top:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.k .ir svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.k .cuatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k .cuadro{border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:19px;min-height:88px;box-sizing:border-box}
+.k .cuadro img{flex:none;width:64px;height:64px;object-fit:contain}
+.k .renglon{min-height:52px;padding:10px 18px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;line-height:1.3;box-sizing:border-box;transition:background-color .2s}
+.k .renglon span{display:flex;flex-direction:column}.k .renglon strong{font-weight:600}.k .renglon small{font-size:15px;color:#6B2A12}
+@media (hover:hover){
+.k .ficha:hover .obj{transform:translateY(-8%) rotate(-4deg) scale(1.06)}
+.k .cuadro:hover img{transform:translateY(-10%) rotate(-8deg) scale(1.16)}
+.k .ficha:hover .ir svg,.k .renglon:hover svg,.k .pie a:hover .f svg{transform:translateX(5px)}
+.k .renglon:hover{background:#FFE9D6}}
+/* Aparecer: una vez, sin atrapar el scroll; sale por el lado contrario */
+.k [data-m]{transition:translate .85s cubic-bezier(.16,.9,.24,1),scale .85s cubic-bezier(.16,.9,.24,1),opacity .55s ease-out,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.k [data-v="dentro"]{transition-delay:var(--r,0s),var(--r,0s),var(--r,0s),0s}
+.k [data-v="abajo"],.k [data-v="arriba"]{opacity:0}
+.k [data-m="sube"][data-v="abajo"]{translate:0 72px}.k [data-m="sube"][data-v="arriba"]{translate:0 -48px}
+.k [data-m="crece"][data-v="abajo"]{translate:0 48px;scale:.84}.k [data-m="crece"][data-v="arriba"]{translate:0 -24px;scale:1.05}
+.k [data-m="izq"][data-v="abajo"]{translate:-96px 24px}.k [data-m="izq"][data-v="arriba"]{translate:56px -24px}
+.k [data-m="der"][data-v="abajo"]{translate:96px 24px}.k [data-m="der"][data-v="arriba"]{translate:-56px -24px}
+.k [data-m="cae"][data-v="abajo"]{translate:0 -150%}
+.k [data-m="cae"]{transition:translate .8s cubic-bezier(.3,1.35,.45,1),opacity .2s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+/* Pie */
+.k .pie{position:relative;margin-top:-44px;border-radius:44px 44px 0 0;background:#35160A;color:#FFE9D6;overflow:clip}
+.k .pie-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7cqi,96px);align-items:start}
+.k .ico{flex:none}
+.k .red,.k .bt,.k .bt2{gap:10px}
+.k .red{min-height:48px;padding:0 20px 0 16px;border-radius:14px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;background:#50261A;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background-color .2s,color .2s}
+.k .grupo{border-bottom:2px solid #5A3022}
+.k .grupo>button{width:100%;min-height:72px;padding:0;border:0;background:transparent;color:#FFFFFF;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:clamp(28px,3.2cqi,38px);letter-spacing:-.015em;display:flex;align-items:center;justify-content:space-between;text-align:left;transition:color .2s,padding .4s cubic-bezier(.3,1.3,.5,1)}
+.k .grupo>button[aria-expanded="true"]{color:#FFC52E}
+.k .grupo .mas{position:relative;flex:none;width:22px;height:22px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.k .grupo .mas::before,.k .grupo .mas::after{content:"";position:absolute;left:0;top:9.500px;width:22px;height:3px;border-radius:2px;background:currentColor}
+.k .grupo .mas::after{transform:rotate(90deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.k .grupo [aria-expanded="true"] .mas{transform:rotate(180deg)}.k .grupo [aria-expanded="true"] .mas::after{transform:rotate(0)}
+.k .doblez{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .46s cubic-bezier(.2,.95,.25,1),visibility 0s .46s}
+.k .doblez>ul{overflow:hidden;min-height:0;margin:0;padding:0;list-style:none}
+.k .doblez.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .46s cubic-bezier(.2,.95,.25,1),visibility 0s}
+.k .doblez a{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;font-size:19px;transition:padding .3s cubic-bezier(.3,1.3,.5,1),color .2s}
+.k .doblez li:last-child{padding-bottom:18px}
+.k .subraya{min-height:48px;display:inline-flex;align-items:center;text-decoration:none;background:linear-gradient(currentColor 0 0) 0 calc(50% + 13px)/100% 1px no-repeat}
+.k .marca-pie{position:relative;margin-top:clamp(56px,9cqi,120px);container-type:inline-size}
+.k .marca-pie>div{position:relative;font-size:23.7cqi;line-height:.95}
+.k .marca-pie .l{cursor:default}
+.k .marca-pie .fig{position:absolute;z-index:1;width:10.6cqi;height:10.6cqi;padding:0}
+.k .marca-pie .fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .5s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 100%}
+@media (hover:hover){
+.k .red:hover{transform:translateY(-4px) rotate(-2deg);background:#FFC52E;color:#35160A}
+.k .grupo>button:hover{color:#FFC52E;padding-left:10px}
+.k .doblez a:hover{padding-left:12px}
+.k .subraya{background-size:0 1px;transition:background-size .35s cubic-bezier(.3,.9,.3,1),color .2s}.k .subraya:hover{background-size:100% 1px}
+.k .marca-pie .l:hover{transform:translateY(-9%) rotate(-3deg)}.k .marca-pie .l:has(+ .l:hover),.k .marca-pie .l:hover+.l{transform:translateY(-4%)}
+.k .marca-pie .fig:hover img{transform:translateY(-16%) rotate(-10deg)}
+.k .subir:hover svg{transform:translateY(-4px)}}
+.k .subir svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@container (max-width:1040px){.k .guia .g{padding:0 11px}}
+.k .pc.bt{white-space:nowrap}@container (max-width:950px){.k .guia .g{padding:0 7px;font-size:16px}.k .pc.bt{padding:0 14px !important;font-size:16px !important}}
+@container (max-width:860px){.k .solo-cel{display:grid}.k .pie-2{grid-template-columns:minmax(0,1fr);gap:28px}
+.k .pie{border-radius:32px 32px 0 0;margin-top:-32px}.k .marca-pie{margin-top:72px}
+.k [data-m="izq"][data-v="abajo"]{translate:-44px 24px}.k [data-m="der"][data-v="abajo"]{translate:44px 24px}
+.k [data-m="izq"][data-v="arriba"]{translate:28px -20px}.k [data-m="der"][data-v="arriba"]{translate:-28px -20px}}
+@media print{.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
+</style>
+</helmet>
+<div class="{{claseRaiz}}" ref="{{raiz}}" style="container-type: inline-size; background: #FFFFFF; color: #35160A; font-family: Rubik, system-ui, sans-serif; font-size: 18px; line-height: 1.5">
+
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header style="position: sticky; top: 0; z-index: 5; height: 78px; max-width: 1200px; margin: 0 auto -78px; padding: 14px 20px 0; box-sizing: border-box">
+<nav class="{{claseNav}}" aria-label="Principal" onPointerLeave="{{salir}}" onPointerEnter="{{quedar}}" onBlur="{{perder}}">
+<div style="padding: 8px 8px 8px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<a href="{{hInicio}}" style="min-height: 48px; display: inline-flex; align-items: center; font-size: 28px; text-decoration: none" aria-label="Nela Apps, inicio"><span translate="no" class="letras" aria-hidden="true" style="font-family: Fredoka, Rubik, sans-serif; white-space: nowrap; letter-spacing: -0.02em"><img class="l" src="/_blob/64ba942283a813f6453d6f23908fa2da" alt="" width="246" height="136" style="height: 1.05em; width: auto; display: inline-block; vertical-align: -0.285em"><span class="esp" style="width: 0.18em"> </span><span class="l" style="color: #8F3413; font-weight: 400">a</span><span class="l" style="color: #8F3413; font-weight: 400">p</span><span class="l" style="color: #8F3413; font-weight: 400">p</span><span class="l" style="color: #8F3413; font-weight: 400">s</span></span></a>
+<div class="pc guia" style="display: flex; align-items: center; gap: 2px; font-size: 17px"><span class="guia-m" aria-hidden="true"></span><button type="button" class="g" data-g="apps" aria-current="page" aria-expanded="{{xapps}}" aria-controls="h-apps" onPointerEnter="{{eapps}}" onClick="{{capps}}"><span>Apps</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="flecha"><path d="M2.5 5l4.500 4.500L11.500 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><a class="g" data-g="Empezar" href="{{hEmpezar}}" onPointerEnter="{{enada}}">Empezar</a><button type="button" class="g" data-g="noticias" aria-expanded="{{xnoticias}}" aria-controls="h-noticias" onPointerEnter="{{enoticias}}" onClick="{{cnoticias}}"><span>Noticias</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="flecha"><path d="M2.5 5l4.500 4.500L11.500 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><a class="g" data-g="Nosotros" href="{{hNosotros}}" onPointerEnter="{{enada}}">Nosotros</a><button type="button" class="g" data-g="ayuda" aria-expanded="{{xayuda}}" aria-controls="h-ayuda" onPointerEnter="{{eayuda}}" onClick="{{cayuda}}"><span>Ayuda</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="flecha"><path d="M2.5 5l4.500 4.500L11.500 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<a class="osc pc bt" href="https://cheka-pe-six.vercel.app/tester?utm_source=nelaapps&amp;utm_medium=web" style="min-height: 48px; padding: 0 22px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 14px; background: #35160A; font-weight: 600; font-size: 17px; text-decoration: none">Probar Cheka gratis</a>
+<button type="button" class="cel" data-morph="menu" aria-expanded="{{abierto}}" aria-controls="menu" onClick="{{alternarMenu}}" style="display: flex; min-height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: #35160A; color: #FFFFFF; font: inherit; font-weight: 600; align-items: center; gap: 12px"><span class="rayas" aria-hidden="true"><i></i><i></i><i></i></span><span data-texto="">{{textoMenu}}</span></button>
+</div>
+<div class="panel solo-cel" id="menu"><div>
+<div style="padding: 0 8px 8px; display: flex; flex-direction: column; gap: 8px">
+<a class="it" href="https://cheka-pe-six.vercel.app" onClick="{{cerrar}}" style="padding: 10px 14px; border-radius: 16px; background: #D5F7E6; display: flex; align-items: center; gap: 14px; text-decoration: none"><img src="/_blob/49e32a7c50925a67063eff43369f5d75" alt="" style="flex: none; display: block; width: 84px; height: 56px; object-fit: contain"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 21px; font-weight: 600">Cheka</strong><span>Te avisa cuando te pagan</span></span></a>
+<p class="it" style="margin: 6px 14px 0; font-size: 16px; font-weight: 600; color: #6B2A12">En construcción</p>
+<div class="it menu4"><a class="m4" href="{{hApps}}" onClick="{{cerrar}}" style="text-decoration: none; padding: 10px 14px; border-radius: 16px; background: #FFF0C2; display: flex; align-items: center; gap: 14px"><img src="/_blob/133d37f2151b83c6a1b06d904f1d72e1" alt="" style="flex: none; display: block; width: 64px; height: 64px; object-fit: contain"><strong style="font-size: 20px; font-weight: 600">Tesoro</strong></a><a class="m4" href="{{hApps}}" onClick="{{cerrar}}" style="text-decoration: none; padding: 10px 14px; border-radius: 16px; background: #FFE0E7; display: flex; align-items: center; gap: 14px"><img src="/_blob/f758db7a941c2bef5fe0925f3de8a4e7" alt="" style="flex: none; display: block; width: 64px; height: 64px; object-fit: contain"><strong style="font-size: 20px; font-weight: 600">Catálogo</strong></a><a class="m4" href="{{hApps}}" onClick="{{cerrar}}" style="text-decoration: none; padding: 10px 14px; border-radius: 16px; background: #DDF0FF; display: flex; align-items: center; gap: 14px"><img src="/_blob/680e4d05d4f1d13e8983b3b886fcdd27" alt="" style="flex: none; display: block; width: 64px; height: 64px; object-fit: contain"><strong style="font-size: 20px; font-weight: 600">Almacén</strong></a><a class="m4" href="{{hApps}}" onClick="{{cerrar}}" style="text-decoration: none; padding: 10px 14px; border-radius: 16px; background: #FFF3E6; display: flex; align-items: center; gap: 14px"><img src="/_blob/63ad8f1f0823cac943026027fc7c5a52" alt="" style="flex: none; display: block; width: 64px; height: 64px; object-fit: contain"><strong style="font-size: 20px; font-weight: 600">Reparto</strong></a></div>
+<a class="it" href="{{hApps}}" aria-current="page" onClick="{{cerrar}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Ver todas las apps</a>
+<div class="it cel"><div class="menu4" style="width: 100%"><a href="{{hEmpezar}}" onClick="{{cerrar}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Empezar</a><a href="{{hNoticias}}" onClick="{{cerrar}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Noticias</a><a href="{{hNosotros}}" onClick="{{cerrar}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Nosotros</a><a href="{{hAyuda}}" onClick="{{cerrar}}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Ayuda</a></div></div>
+<a class="it osc cel" href="https://cheka-pe-six.vercel.app/tester?utm_source=nelaapps&amp;utm_medium=web" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #35160A; font-weight: 600; text-decoration: none">Probar Cheka gratis</a>
+<a class="it cel" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20quiero%20empezar%20con%20Cheka%20en%20mi%20negocio" target="_blank" rel="noopener" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F6F0F2; font-weight: 600; text-decoration: none">Escríbenos por WhatsApp</a>
+</div></div></div>
+<div class="{{claseCajon}} pc" onClick="{{cerrar}}"><div class="hoja h-apps" id="h-apps" data-hoja="apps">
+<a class="ficha" href="https://cheka-pe-six.vercel.app" style="background: #1DD382; padding-right: 47%"><strong>Cheka</strong><span>Te avisa en voz alta cuando te pagan. Gratis en pruebas.</span><span class="ir">Conocer Cheka <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><img src="/_blob/49e32a7c50925a67063eff43369f5d75" alt="" class="obj" style="position: absolute; right: 18px; top: 50%; margin-top: -76px; width: 42%; height: 152px; object-fit: contain"></a>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 4px 16px 0; font-size: 16px; font-weight: 600; color: #6B2A12">En construcción</p><div class="cuatro"><a class="cuadro" href="{{hApps}}" style="background: #FFF0C2"><img src="/_blob/133d37f2151b83c6a1b06d904f1d72e1" alt=""><span>Tesoro</span></a><a class="cuadro" href="{{hApps}}" style="background: #FFE0E7"><img src="/_blob/f758db7a941c2bef5fe0925f3de8a4e7" alt=""><span>Catálogo</span></a><a class="cuadro" href="{{hApps}}" style="background: #DDF0FF"><img src="/_blob/680e4d05d4f1d13e8983b3b886fcdd27" alt=""><span>Almacén</span></a><a class="cuadro" href="{{hApps}}" style="background: #FFF3E6"><img src="/_blob/63ad8f1f0823cac943026027fc7c5a52" alt=""><span>Reparto</span></a></div><a class="renglon" href="{{hApps}}"><strong>Ver todas las apps</strong><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+</div>
+<div class="hoja h-noticias" id="h-noticias" data-hoja="noticias">
+<a class="ficha" href="https://cheka-pe-six.vercel.app/noticias/igv-restaurantes-y-hoteles-2027" target="_blank" rel="noopener" style="min-height: 268px; justify-content: flex-end; color: #FFFFFF; background: #35160A"><img class="obj" src="/_blob/3d16cdb8e4764590ca01d31de91fc07c" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(53,22,10,.94) 22%, rgba(53,22,10,0) 78%)"></span><span style="position: relative; font-size: 15px; font-weight: 600; color: #FFC52E">SUNAT e impuestos</span><strong style="position: relative">¿Vendes comida? Tu IGV sube a 15 % el 1 de enero de 2027</strong></a>
+<div style="display: flex; flex-direction: column"><a class="renglon" href="{{hNotaCheka}}"><span><strong>Cheka está en pruebas y puedes usarla gratis</strong><small>Nuestras apps, 25 de diciembre</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="renglon" href="https://cheka-pe-six.vercel.app/noticias/como-se-pagaria-con-tapp-paso-a-paso" target="_blank" rel="noopener"><span><strong>¿Cómo se pagaría con TAPP? Paso a paso</strong><small>Pagos y QR, 24 de diciembre</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="renglon" href="https://cheka-pe-six.vercel.app/noticias/12-propositos-para-tu-negocio-en-2027" target="_blank" rel="noopener"><span><strong>12 propósitos para tu negocio en 2027, uno por cada uva</strong><small>Tu negocio, 19 de diciembre</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="renglon" href="{{hNoticias}}" style="margin-top: auto"><strong>Ver todas las noticias</strong><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+</div>
+<div class="hoja h-ayuda" id="h-ayuda" data-hoja="ayuda">
+<div style="display: flex; flex-direction: column"><a class="renglon" href="{{hAyuda}}"><span><strong>Dudas frecuentes</strong><small>Precio, seguridad y qué necesitas</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="renglon" href="https://cheka-pe-six.vercel.app/tutoriales" target="_blank" rel="noopener"><span><strong>Guías de Cheka</strong><small>Paso a paso, con la voz de Keka</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="renglon" href="{{hEmpezar}}"><span><strong>Cómo empezar</strong><small>Tres pasos para probarla</small></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+<a class="ficha" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20quiero%20empezar%20con%20Cheka%20en%20mi%20negocio" target="_blank" rel="noopener" style="background: #FFC52E; padding-right: 44%; min-height: 190px"><strong>Te responde una persona</strong><span>Escríbenos y te ayudamos a instalarla.</span><span class="ir">Abrir WhatsApp <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><img src="/_blob/8b1b1c5c4b2bc655b86a55022b4cb433" alt="" class="obj" style="position: absolute; right: 18px; bottom: -34px; width: 36%; height: 210px; object-fit: contain"></a>
+</div></div>
+</nav>
+</header>
+
+<main id="contenido">
+
+<section style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8cqi, 104px) 20px; box-sizing: border-box; padding-top: calc(78px + clamp(44px, 6cqi, 80px)); padding-bottom: clamp(56px, 7cqi, 88px); display: flex; flex-direction: column; gap: clamp(36px, 4.4cqi, 56px)">
+<div style="display: flex; flex-direction: column; gap: 18px"><h1 style="margin: 0; font-weight: 700; font-size: clamp(42px, 6cqi, 76px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; max-width: 12em">Una app para cada parte de tu negocio</h1><p style="margin: 0; max-width: 30em; font-size: 20px; line-height: 1.45">Empieza con una. Cuando necesites otra, se suma con la misma cuenta. Hoy ya puedes usar Cheka.</p></div>
+<div class="cheka" style="overflow: clip; border-radius: 36px; background: #1DD382">
+<div style="padding: clamp(28px, 4.4cqi, 56px); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<img src="/_blob/eed077e8d6067fd4fef06ef128f3c069" alt="Cheka" style="display: block; width: 128px; height: auto">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(32px, 3.8cqi, 46px); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance">Te avisa en voz alta cuando te pagan</h2>
+<p style="margin: 0; max-width: 22em; font-size: 19px; line-height: 1.45">Por Yape, Plin o tu banco. Tú sigues atendiendo, sin sacar el celular. Está en pruebas y es gratis.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="osc bt" href="https://cheka-pe-six.vercel.app/tester?utm_source=nelaapps&amp;utm_medium=web" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #35160A">Probar Cheka gratis</a>
+<button type="button" class="{{claseEscuchar}}" data-morph="escuchar" onClick="{{escuchar}}" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF; justify-content: flex-start"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-texto="">{{textoEscuchar}}</span></button>
+</div>
+<a href="https://cheka-pe-six.vercel.app" style="min-height: 48px; display: inline-flex; align-items: center; font-weight: 600">Ver todo lo que hace Cheka</a>
+</div>
+<div style="position: relative; align-self: end; min-width: 0; padding: clamp(0px, 5cqi, 64px) 0 0 28px"><div style="overflow: hidden; border-radius: 24px 0 0 0; aspect-ratio: 1.42; background: #FFFFFF"><img src="/_blob/98aab4e0726c96a2bd8c210ca2fd45ca" alt="Panel de Cheka con los ingresos del día y los movimientos en vivo" style="display: block; width: 118%; max-width: none; height: auto"></div><div class="{{claseCel}}" aria-hidden="true"><img src="/_blob/e3c0787d893b7cee854b9edb0e7541c4" alt=""><span class="canta" data-morph="canta"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-texto="">{{frase}}</span></span></div></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Con Cheka también puedes</h2><div class="dos" style="gap: 0 40px"><a class="hacer" href="https://cheka-pe-six.vercel.app/tutoriales/cobros" target="_blank" rel="noopener"><strong>Cobra con tu QR y mira el check</strong><span>Muestra tu QR y confirma cuando entra el pago.</span></a><a class="hacer" href="https://cheka-pe-six.vercel.app/tutoriales/cajero-seguro" target="_blank" rel="noopener"><strong>Abre un turno para tu cajero</strong><span>Tu ayudante ve los cobros sin tener tu celular.</span></a><a class="hacer" href="https://cheka-pe-six.vercel.app/tutoriales/caja-chica" target="_blank" rel="noopener"><strong>Anota efectivo y cuadra tu caja</strong><span>Lo que entró, lo que salió y lo que queda.</span></a><a class="hacer" href="https://cheka-pe-six.vercel.app/tutoriales/contabilidad" target="_blank" rel="noopener"><strong>Cierra el mes para tu contador</strong><span>Exporta tus movimientos cuando te los pidan.</span></a></div></div>
+</section>
+<section aria-labelledby="vienen" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 id="vienen" style="margin: 0; font-family: Fredoka, Rubik, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.018em">Lo que viene</h2><p style="margin: 0; max-width: 30em; font-size: 20px; line-height: 1.45">Estas cuatro están en construcción y todavía no tienen fecha.</p></div>
+<div class="dos">
+<div class="app-g" style="background: #FFE08A"><img src="/_blob/133d37f2151b83c6a1b06d904f1d72e1" alt=""><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Tesoro</h3><p>Verás quién te pagó y quién te debe, los pagos a tus trabajadores y tus cuentas en orden.</p><a class="avisame bt" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20av%C3%ADsame%20cuando%20salga%20Tesoro" target="_blank" rel="noopener" aria-label="Avísame cuando salga Tesoro" style="margin-top: 6px">Avísame cuando salga</a></div>
+<div class="app-g" style="background: #FFC4D0"><img src="/_blob/f758db7a941c2bef5fe0925f3de8a4e7" alt=""><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Catálogo</h3><p>Tu tienda con pedidos: tu cliente elige y el pedido te llega.</p><a class="avisame bt" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20av%C3%ADsame%20cuando%20salga%20Cat%C3%A1logo" target="_blank" rel="noopener" aria-label="Avísame cuando salga Catálogo" style="margin-top: 6px">Avísame cuando salga</a></div>
+<div class="app-g" style="background: #BFE3FF"><img src="/_blob/680e4d05d4f1d13e8983b3b886fcdd27" alt=""><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Almacén</h3><p>Tus productos e insumos, para tienda o taller. Cuando quede poco, te avisará.</p><a class="avisame bt" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20av%C3%ADsame%20cuando%20salga%20Almac%C3%A9n" target="_blank" rel="noopener" aria-label="Avísame cuando salga Almacén" style="margin-top: 6px">Avísame cuando salga</a></div>
+<div class="app-g" style="background: #FFE9D6"><img src="/_blob/63ad8f1f0823cac943026027fc7c5a52" alt=""><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Reparto</h3><p>Tus envíos en un solo lugar. Tu cliente recibirá un aviso por WhatsApp.</p><a class="avisame bt" href="https://wa.me/51992594145?text=NELA%20APPS%3A%20av%C3%ADsame%20cuando%20salga%20Reparto" target="_blank" rel="noopener" aria-label="Avísame cuando salga Reparto" style="margin-top: 6px">Avísame cuando salga</a></div>
+</div>
+</section>
+
+<section aria-labelledby="donde" style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8cqi, 104px) 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4.4cqi, 56px)">
+<h2 id="donde" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4.6cqi, 56px); line-height: 1.06; letter-spacing: -0.018em; text-wrap: balance; text-align: center">En tu puesto o por internet</h2>
+<div class="dos">
+<div style="border-radius: 36px; background: #BFE3FF; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4fc6ffd7a0db5df0ffb9b67643b3fe7e" alt="Puesto con toldo rosado y blanco" style="display: block; align-self: center; width: min(100%, 400px); height: auto; margin-bottom: 12px"><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Vendes en persona</h3><p style="margin: 0; font-size: 19px">Tienes las manos ocupadas. Cheka te dice en voz alta quién te pagó, sin que saques el celular.</p></div>
+<div style="border-radius: 36px; background: #FFC52E; padding: clamp(28px, 3.6cqi, 44px); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/8b1b1c5c4b2bc655b86a55022b4cb433" alt="Celular con una tienda y un aviso de Cheka" style="display: block; align-self: center; width: min(100%, 400px); height: auto; margin-bottom: 12px"><h3 style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.2cqi, 38px); line-height: 1.1; letter-spacing: -0.015em">Vendes por internet</h3><p style="margin: 0; font-size: 19px">Te piden por redes y te pagan a cualquier hora. Con Catálogo y Reparto tendrás tu tienda, tus pedidos y tus envíos en un solo lugar.</p></div>
+</div>
+</section>
+
+<section style="background: #BFE3FF; overflow: clip">
+<div class="fin" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 6cqi, 80px) 20px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(43px, 6cqi, 76px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance">Cuéntanos de tu negocio</h2>
+<p style="margin: 0; max-width: 24em; font-size: 20px; line-height: 1.45">Pruébala gratis o escríbenos: te ayudamos a empezar con Cheka.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="osc bt" href="https://cheka-pe-six.vercel.app/tester?utm_source=nelaapps&amp;utm_medium=web" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #35160A">Probar Cheka gratis</a>
+<a href="https://wa.me/51992594145?text=NELA%20APPS%3A%20quiero%20empezar%20con%20Cheka%20en%20mi%20negocio" target="_blank" rel="noopener" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; gap: 10px; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"></path></svg>Escríbenos por WhatsApp</a>
+</div>
+</div>
+<img src="/_blob/a782237266f6cc9b4768e4bfbe56595e" alt="La caja de Nela Apps con sus apps" style="display: block; justify-self: center; width: min(112%, 640px); height: auto">
+</div>
+</section>
+
+</main>
+
+<footer class="pie noche">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7cqi, 96px) 20px 28px; box-sizing: border-box">
+<div class="pie-2">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<p style="margin: 0; font-family: Fredoka, Rubik, sans-serif; font-weight: 700; font-size: clamp(34px, 4.4cqi, 54px); line-height: 1.06; letter-spacing: -0.018em; color: #FFFFFF; text-wrap: balance">Tu negocio en orden, una app a la vez.</p>
+<a class="bt" href="https://panel-cheka.wilmeran12438.workers.dev" style="min-height: 56px; padding: 0 26px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 600; text-decoration: none; background: #FFC52E; color: #35160A">Entrar al panel</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="red" href="https://www.tiktok.com/@cheka_pe" target="_blank" rel="noopener" aria-label="Cheka en TikTok"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"></path></svg>TikTok</a><a class="red" href="https://www.instagram.com/cheka_pe/" target="_blank" rel="noopener" aria-label="Cheka en Instagram"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor"></path></svg>Instagram</a><a class="red" href="https://www.facebook.com/profile.php?id=61595162824612" target="_blank" rel="noopener" aria-label="Cheka en Facebook"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="currentColor"></path></svg>Facebook</a></div>
+</div>
+<nav aria-label="Pie de página">
+<div class="grupo"><button type="button" aria-expanded="{{ya}}" aria-controls="pie-a" onClick="{{za}}">Apps<span class="mas" aria-hidden="true"></span></button><div class="{{wa}}" id="pie-a"><ul><li><a href="https://cheka-pe-six.vercel.app" target="_blank" rel="noopener"><span>Cheka</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="{{hApps}}"><span>Tesoro, Catálogo, Almacén y Reparto</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="{{hEmpezar}}"><span>Cómo empezar</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li></ul></div></div>
+<div class="grupo"><button type="button" aria-expanded="{{yb}}" aria-controls="pie-b" onClick="{{zb}}">Conócenos<span class="mas" aria-hidden="true"></span></button><div class="{{wb}}" id="pie-b"><ul><li><a href="{{hNosotros}}"><span>Nosotros</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="{{hNoticias}}"><span>Noticias</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="https://cheka-pe-six.vercel.app/noticias" target="_blank" rel="noopener"><span>Chekalo, noticias para tu negocio</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li></ul></div></div>
+<div class="grupo"><button type="button" aria-expanded="{{yc}}" aria-controls="pie-c" onClick="{{zc}}">Ayuda<span class="mas" aria-hidden="true"></span></button><div class="{{wc}}" id="pie-c"><ul><li><a href="{{hAyuda}}"><span>Dudas frecuentes</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="https://cheka-pe-six.vercel.app/tutoriales" target="_blank" rel="noopener"><span>Guías de Cheka</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li><li><a href="https://wa.me/51992594145?text=NELA%20APPS%3A%20quiero%20empezar%20con%20Cheka%20en%20mi%20negocio" target="_blank" rel="noopener"><span>Escríbenos por WhatsApp</span><span class="f"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1.500 7h14M10.500 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li></ul></div></div>
+</nav>
+</div>
+<div class="marca-pie" role="img" aria-label="Nela Apps"><div><span class="fig" data-cae="" style="left: 1.3cqi; bottom: 15.8cqi; --r: 0s"><img src="/_blob/f758db7a941c2bef5fe0925f3de8a4e7" alt=""></span><span class="fig" data-cae="" style="left: 12.3cqi; bottom: 15.8cqi; --r: 0.1s"><img src="/_blob/680e4d05d4f1d13e8983b3b886fcdd27" alt=""></span><span class="fig" data-cae="" style="left: 33.0cqi; bottom: 15.8cqi; --r: 0.2s"><img src="/_blob/133d37f2151b83c6a1b06d904f1d72e1" alt=""></span><span class="fig" data-cae="" style="left: 51.0cqi; bottom: 15.8cqi; --r: 0.3s"><img src="/_blob/49e32a7c50925a67063eff43369f5d75" alt=""></span><span class="fig" data-cae="" style="left: 89.7cqi; bottom: 15.8cqi; --r: 0.4s"><img src="/_blob/63ad8f1f0823cac943026027fc7c5a52" alt=""></span><span translate="no" class="letras" aria-hidden="true" style="font-family: Fredoka, Rubik, sans-serif; white-space: nowrap; letter-spacing: -0.02em"><img class="l" src="/_blob/6f1828e61ec37598ef1bc741990a90f1" alt="" width="246" height="136" style="height: 1.05em; width: auto; display: inline-block; vertical-align: -0.285em"><span class="esp" style="width: 0.18em"> </span><span class="l" style="color: #FFD00F; font-weight: 400">a</span><span class="l" style="color: #FFD00F; font-weight: 400">p</span><span class="l" style="color: #FFD00F; font-weight: 400">p</span><span class="l" style="color: #FFD00F; font-weight: 400">s</span></span></div></div>
+<div style="margin-top: clamp(20px, 3cqi, 36px); padding-top: 14px; border-top: 2px solid #5A3022; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 0 26px"><a class="subraya" href="https://cheka-pe-six.vercel.app/terminos">Términos</a><a class="subraya" href="https://cheka-pe-six.vercel.app/privacidad">Privacidad</a><a class="subraya" href="https://cheka-pe-six.vercel.app/libro-de-reclamaciones">Libro de Reclamaciones</a></div>
+<button type="button" class="subir" onClick="{{arriba}}" style="min-height: 48px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 10px">Volver arriba <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 16V3M2.500 8L8 2.500 13.500 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<p style="margin: 8px 0 0; width: 100%; font-size: 16px">© 2026 Nela Apps. Cheka es un producto de Nela Apps. Hecho en Perú.</p>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"movil": {"editor": null, "default": false}, "ruta": {"editor": null, "default": "/apps"}, "$preview": {"width": 1280, "height": 5296}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { abierto: false, activa: 0, paso: 1, frase: 0, sonando: false, recorriendo: false, menu: null, grupo: 'a', tema: 'Todas', todas: false, copiado: false };
+    this.raiz = { current: null };
+    this.state.llegada = this.comoLlega();
+    this.medidas = {};
+    this.notas = [{"t": "Nuestras apps", "iso": "2026-12-25", "f": "25 de diciembre de 2026", "h": "Cheka está en pruebas y puedes usarla gratis", "r": "Te dice en voz alta quién te pagó. Mira qué necesitas para probarla.", "k": "NotaCheka"}, {"t": "Nuestras apps", "iso": "2026-12-25", "f": "25 de diciembre de 2026", "h": "Las cuatro apps que estamos construyendo", "r": "Tesoro, Catálogo, Almacén y Reparto: para qué servirá cada una.", "k": "NotaProximas"}, {"t": "Pagos y QR", "iso": "2026-12-24", "f": "24 de diciembre de 2026", "h": "¿Cómo se pagaría con TAPP? Paso a paso", "r": "A tu cliente le llega un aviso de su propia billetera, revisa y autoriza con su PIN. Qué está confirmado y qué falta saber.", "k": "como-se-pagaria-con-tapp-paso-a-paso"}, {"t": "Pagos y QR", "iso": "2026-12-24", "f": "24 de diciembre de 2026", "h": "¿De dónde salió TAPP? La idea que vino de la India", "r": "La red de pagos del Banco Central se inspira en UPI, la de la India. Esta es la historia, con fechas.", "k": "de-donde-salio-tapp-la-idea-que-vino-de-la-india"}, {"t": "Nuestras apps", "iso": "2026-12-22", "f": "22 de diciembre de 2026", "h": "Aprende a usar Cheka con 16 guías animadas", "r": "La voz de Keka te explica cada paso, con la app en movimiento.", "k": "/tutoriales"}, {"t": "Tu negocio", "iso": "2026-12-19", "f": "19 de diciembre de 2026", "h": "12 propósitos para tu negocio en 2027, uno por cada uva", "r": "Cada uno con algo concreto que puedes hacer desde la primera semana de enero.", "k": "12-propositos-para-tu-negocio-en-2027"}, {"t": "Tu negocio", "iso": "2026-12-19", "f": "19 de diciembre de 2026", "h": "¿Cuánto se paga por trabajar el 1 de enero y otros feriados?", "r": "Dar otro día de descanso o sumar dos días al sueldo. Un ejemplo con números.", "k": "cuanto-se-paga-por-trabajar-en-feriado"}, {"t": "Tu negocio", "iso": "2026-12-19", "f": "19 de diciembre de 2026", "h": "Empezar un negocio: 3 cosas que conviene hacer desde el primer día", "r": "Una cuenta para cobrar, todo anotado y la caja contada cada noche.", "k": "empezar-un-negocio-3-cosas-desde-el-primer-dia"}, {"t": "Tu negocio", "iso": "2026-12-19", "f": "19 de diciembre de 2026", "h": "Libro de Reclamaciones: cómo tenerlo gratis en tu negocio", "r": "Indecopi tiene una herramienta gratuita para hacer el libro y su aviso.", "k": "libro-de-reclamaciones-gratis-para-tu-negocio"}, {"t": "Tu negocio", "iso": "2026-12-18", "f": "18 de diciembre de 2026", "h": "Cómo salir unas horas y que tu negocio siga cobrando", "r": "Qué dejar listo en la tienda y qué revisar en tu celular antes de salir.", "k": "salir-y-que-tu-negocio-siga-cobrando"}, {"t": "Tu negocio", "iso": "2026-12-17", "f": "17 de diciembre de 2026", "h": "¿Cuaderno o Excel? Cómo no perder las cuentas de tu negocio", "r": "Tres formas de tener siempre una copia, con app o sin ella.", "k": "cuaderno-o-excel-como-no-perder-tus-cuentas"}, {"t": "Tu negocio", "iso": "2026-12-17", "f": "17 de diciembre de 2026", "h": "Cómo dejar a alguien en tu caja sin darle tu celular", "r": "Cómo puede saber si un pago llegó sin ver tu plata ni tus mensajes.", "k": "dejar-a-alguien-en-tu-caja-sin-dar-tu-celular"}, {"t": "Tu negocio", "iso": "2026-12-17", "f": "17 de diciembre de 2026", "h": "Pagos a quien te ayuda en el negocio: cómo anotarlos y por qué son un gasto", "r": "Un ejemplo con números y una hoja que basta.", "k": "pagos-a-quien-te-ayuda-como-anotarlos"}, {"t": "Pagos y QR", "iso": "2026-12-17", "f": "17 de diciembre de 2026", "h": "¿Cobras con POS? Lo que cambia el 1 de enero de 2027", "r": "Tu plata en una cuenta aparte, depósito en 48 horas hábiles como máximo y comisiones a la vista.", "k": "que-cambia-el-1-de-enero-si-cobras-con-pos"}, {"t": "Tu negocio", "iso": "2026-12-17", "f": "17 de diciembre de 2026", "h": "Separar tu cuenta de la de tu negocio: 3 pasos para saber cuánto ganas", "r": "Si todo cae en la misma cuenta, ya no sabes cuánto ganaste. Así se separa.", "k": "separar-tu-cuenta-de-la-de-tu-negocio"}, {"t": "Tu negocio", "iso": "2026-12-15", "f": "15 de diciembre de 2026", "h": "Hora punta en tu negocio: cómo saber quién te pagó sin parar la cola", "r": "Dos costumbres simples para saber quién pagó y seguir despachando.", "k": "hora-punta-como-saber-quien-te-pago"}, {"t": "Pagos y QR", "iso": "2026-12-15", "f": "15 de diciembre de 2026", "h": "¿Te pagan desde otra billetera? Qué cambia para tu negocio", "r": "Para tu negocio, casi nada. Lo dice el reglamento del Banco Central.", "k": "te-pagan-desde-otra-billetera"}, {"t": "Tu negocio", "iso": "2026-12-15", "f": "15 de diciembre de 2026", "h": "Tu caja no cuadra: qué revisar cuando falta plata en el cajón", "r": "Antes de pensar en un vuelto mal dado, revisa lo que salió.", "k": "tu-caja-no-cuadra-que-revisar"}, {"t": "SUNAT e impuestos", "iso": "2026-12-14", "f": "14 de diciembre de 2026", "h": "¿Vendes comida? Tu IGV sube a 15 % el 1 de enero de 2027", "r": "Por qué sube, a quién le toca y hasta cuándo dura.", "k": "igv-restaurantes-y-hoteles-2027"}, {"t": "Pagos y QR", "iso": "2026-12-14", "f": "14 de diciembre de 2026", "h": "Ya empezó el piloto de TAPP: qué cambia para tu negocio", "r": "Hoy no tienes que cambiar nada. Para qué sirve y qué no está confirmado todavía.", "k": "piloto-de-tapp-que-cambia-para-tu-negocio"}, {"t": "SUNAT e impuestos", "iso": "2026-12-14", "f": "14 de diciembre de 2026", "h": "¿Venta de hasta S/ 5? Cuándo tienes que dar boleta y cuándo no", "r": "La boleta es opcional, pero si el cliente la pide, se la das.", "k": "venta-de-hasta-5-soles-tienes-que-dar-boleta"}, {"t": "Pagos y QR", "iso": "2026-12-10", "f": "10 de diciembre de 2026", "h": "¿Puedes cobrar más si te pagan con tarjeta? Lo que dice la ley", "r": "Se puede solo si lo avisas antes. Un proyecto de ley quiere prohibirlo.", "k": "puedes-cobrar-mas-si-te-pagan-con-tarjeta"}, {"t": "Pagos y QR", "iso": "2026-12-08", "f": "8 de diciembre de 2026", "h": "TAPP: qué es, cuándo empieza y qué cambia para tu negocio", "r": "La nueva red de pagos del Banco Central. Tu Yape y tu Plin siguen igual.", "k": "tapp-que-es-y-que-cambia-para-tu-negocio"}, {"t": "Pagos y QR", "iso": "2026-12-08", "f": "8 de diciembre de 2026", "h": "QR Perú: ¿tienes que cambiar el QR de tu negocio?", "r": "Hoy no cambies nada: los QR de antes conviven con los nuevos hasta marzo de 2028.", "k": "tienes-que-cambiar-el-qr-de-tu-negocio"}, {"t": "Estafas", "iso": "2026-11-22", "f": "22 de noviembre de 2026", "h": "¡Hasta con IA! El “yape falso” sigue cazando bodegas", "r": "Pantallazos, apps piratas y comprobantes hechos con IA. Así te cuidas.", "k": "yape-falso-con-inteligencia-artificial"}];
+    this.frases = [
+      ['«Juan te yapeó 25 soles»', '/_blob/dfb8f6e7b50db1eb0c12571bf0d78427'],
+      ['«María te plineó 48 soles con 50»', '/_blob/cfeffeac060f82d48158dbac224be975'],
+      ['«Luis te transfirió 120 soles por BCP»', '/_blob/af4b8687ea656941e807ea4e7d926456']
+    ];
+  }
+  componentDidMount() {
+    this.morph();
+    this.marcar(true);
+    this.marcarTema(true);
+    this.guia(null, true);
+    this.aparecer();
+    this.anota();
+    this.fuera = (e) => {
+      if (!this.state.abierto && !this.state.menu) return;
+      const nav = this.raiz.current && this.raiz.current.querySelector('header nav');
+      if (e.key ? e.key === 'Escape' : nav && !nav.contains(e.target)) { const m = this.state.menu; this.setState({ abierto: false, menu: null }); if (e.key && m) nav.querySelector('[data-g="' + m + '"]').focus(); }
+    };
+    document.addEventListener('pointerdown', this.fuera);
+    document.addEventListener('keydown', this.fuera);
+    this.medir = () => {
+      const alta = window.innerHeight > 2000;
+      if (alta !== (this.state.llegada === 'quieta')) this.setState({ llegada: this.comoLlega() }, () => { this.aparecer(); this.anota(); });
+       this.medidas = {}; this.morph(); this.marcar(true); this.marcarTema(true); this.guia(this.state.menu, true); this.cajon(); };
+    window.addEventListener('resize', this.medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.medir);
+  }
+  componentDidUpdate(antes, estado) {
+    this.morph();
+    if (!estado || estado.paso !== this.state.paso) this.marcar(false);
+    const va = this.state.tema + this.state.todas, venia = this.vista || 'Todasfalse';
+    this.vista = va;
+    if (this.menuVisto !== this.state.menu) this.cajon();
+    if (va !== venia) { this.marcarTema(false); this.entrar(va === 'Todastrue' && venia === 'Todasfalse' ? 8 : 0); }
+  }
+  componentWillUnmount() {
+    document.removeEventListener('pointerdown', this.fuera);
+    document.removeEventListener('keydown', this.fuera);
+    window.removeEventListener('resize', this.medir);
+    clearTimeout(this.reloj);
+    if (this.audio) this.audio.pause();
+    if (this.ojo) this.ojo.disconnect();
+    clearTimeout(this.espera);
+  }
+  quieto() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  // Cuando cambia el texto de un botón o globo, su tamaño pasa de uno a otro sin saltar
+  morph() {
+    if (!this.raiz.current) return;
+    this.raiz.current.querySelectorAll('[data-morph]').forEach((el) => {
+      const id = el.dataset.morph, txt = el.querySelector('[data-texto]'), a = this.medidas[id];
+      if (a && a.t === txt.textContent) return;
+      if (a && a.anim) a.anim.cancel();
+      const w = el.offsetWidth, nuevo = { t: txt.textContent, w };
+      if (a && a.w && w && !this.quieto()) {
+        nuevo.anim = el.animate([{ width: a.w + 'px' }, { width: w + 'px' }], { duration: 480, easing: 'cubic-bezier(.3,1.25,.4,1)' });
+        txt.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 70, fill: 'backwards', easing: 'ease-out' });
+      }
+      this.medidas[id] = nuevo;
+    });
+  }
+  // La marca amarilla viaja al paso elegido y toma su alto final
+  marcar(directo) {
+    const r = this.raiz.current, m = r && r.querySelector('.marca');
+    if (!m) return;
+    let y = 0, alto = 0;
+    [...r.querySelectorAll('.paso')].forEach((b, i) => {
+      const d = b.querySelector('.det'), base = b.offsetHeight - d.offsetHeight;
+      if (i + 1 < this.state.paso) y += base + 8;
+      if (i + 1 === this.state.paso) alto = base + d.firstElementChild.firstElementChild.offsetHeight;
+    });
+    if (directo) m.style.transition = 'none';
+    m.style.transform = 'translateY(' + y + 'px)';
+    m.style.height = alto + 'px';
+    if (directo) { void m.offsetWidth; m.style.transition = ''; }
+  }
+  // La pastilla oscura viaja al tema elegido y toma su ancho
+  marcarTema(directo) {
+    const r = this.raiz.current, m = r && r.querySelector('.tema-m'), b = r && r.querySelector('.temas [aria-pressed="true"]');
+    if (!m || !b) return;
+    if (directo) m.style.transition = 'none';
+    m.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+    m.style.width = b.offsetWidth + 'px'; m.style.height = b.offsetHeight + 'px';
+    if (directo) { void m.offsetWidth; m.style.transition = ''; }
+  }
+  entrar(desde) {
+    if (this.quieto()) return;
+    [...this.raiz.current.querySelectorAll('.fila-n')].slice(desde, desde + 8).forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 35, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.3,1)' }));
+  }
+  // El fondo crema sigue al mouse y descansa en la página actual
+  guia(g, directo) {
+    const r = this.raiz.current, m = r && r.querySelector('.guia-m');
+    if (!m) return;
+    const b = (g && r.querySelector('.guia [data-g="' + g + '"]')) || r.querySelector('.guia [aria-current="page"]');
+    if (!b || !b.offsetWidth) { m.style.opacity = 0; return; }
+    if (directo || m.style.opacity !== '1') m.style.transition = 'opacity .2s';
+    m.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+    m.style.width = b.offsetWidth + 'px'; void m.offsetWidth; m.style.transition = ''; m.style.opacity = '1';
+  }
+  // Un solo cajón cambia de alto y de contenido, según el menú
+  cajon() {
+    const r = this.raiz.current, c = r && r.querySelector('.cajon'), orden = ['apps', 'noticias', 'ayuda'];
+    if (!c) return;
+    const n = this.state.menu, a = this.menuVisto;
+    c.querySelectorAll('.hoja').forEach((h) => {
+      const k = h.dataset.hoja, dif = n && a ? Math.sign(orden.indexOf(k) - orden.indexOf(k === n ? a : n)) : 0;
+      h.style.setProperty('--d', dif * 60 + 'px');
+      if (k === n) { h.style.transition = 'none'; void h.offsetWidth; h.style.transition = ''; }
+      if (n) h.classList.toggle('on', k === n);
+    });
+    const h = n && c.querySelector('.h-' + n);
+    c.style.height = h ? h.offsetHeight + 'px' : '0px';
+    this.menuVisto = n;
+    this.guia(n);
+  }
+  menu(n, espera) { clearTimeout(this.espera); this.espera = setTimeout(() => { if (this.state.menu !== n) { this.desde = Date.now(); this.setState({ menu: n }); } }, espera); }
+  // Cada bloque entra una vez al aparecer y sale por el lado contrario
+  aparecer() {
+    const r = this.raiz.current;
+    if (this.ojo) this.ojo.disconnect();
+    if (!r || this.quieto() || this.state.llegada === 'quieta' || !window.IntersectionObserver) { if (r) r.querySelectorAll('[data-v]').forEach((e) => delete e.dataset.v); return; }
+    const lados = (els) => els.forEach((e, i) => { e.dataset.m = i % 2 ? 'der' : 'izq'; });
+    const q = (s) => [...r.querySelectorAll(s)];
+    q('.cheka, .cambio, .foto, article .im').forEach((e) => { e.dataset.m = 'crece'; });
+    q('main .mini4, main .dos, .demo, .lado, .fin, .portada, .portada-n, .lazo, .dudas, .arti, .pie-2').forEach((g) => lados([...g.children].filter((e) => !e.dataset.m)));
+    q('main h1:not(.inicio-t), main h1 + p, main h2, main section h2 + p, main .fila, main .hacer, .cabeza-n, .temas, .firma, #nosotros p').forEach((e) => { const p = e.parentElement.closest('[data-m]'); if (!e.dataset.m && (!p || getComputedStyle(p).display === 'contents') && !e.closest('.texto, .cheka, .lista-n')) e.dataset.m = 'sube'; });
+    q('[data-cae]').forEach((e) => { e.dataset.m = 'cae'; });
+    const todos = q('[data-m]');
+    todos.forEach((e) => { e.dataset.v = 'abajo'; });
+    this.ojo = new IntersectionObserver((es) => es.forEach((x) => {
+      const figuras = x.target.classList.contains('marca-pie');
+      if (figuras) { if (x.isIntersecting) x.target.querySelectorAll('[data-cae]').forEach((e) => { e.dataset.v = 'dentro'; }); return; }
+      x.target.dataset.v = x.isIntersecting ? 'dentro' : x.boundingClientRect.top < window.innerHeight / 2 ? 'arriba' : 'abajo';
+    }), { rootMargin: '-7% 0px -9% 0px' });
+    todos.forEach((e) => { if (e.dataset.m !== 'cae') this.ojo.observe(e); });
+    q('.marca-pie').forEach((e) => this.ojo.observe(e));
+  }
+  // Decide qué animación toca al llegar a una página
+  comoLlega() {
+    if (window.innerHeight > 2000) return 'quieta';
+    let vista = false;
+    try { vista = !!sessionStorage.getItem('nela-apertura'); } catch (e) {}
+    return (this.props.ruta ?? '/apps') === '/' && !vista ? 'abre' : 'breve';
+  }
+  anota() { if (this.state.llegada === 'abre') { try { sessionStorage.setItem('nela-apertura', '1'); } catch (e) {} } }
+  copiar() {
+    const listo = () => { this.setState({ copiado: true }); clearTimeout(this.aviso); this.aviso = setTimeout(() => this.setState({ copiado: false }), 2200); };
+    if (navigator.clipboard) navigator.clipboard.writeText('https://nelaapps.com' + ((this.props.ruta ?? '/apps'))).then(listo, () => {});
+  }
+  callar() { if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); this.audio = null; } this.setState({ sonando: false }); }
+  hablar(n, hasta) {
+    if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); }
+    this.setState({ frase: n, sonando: true });
+    const a = this.audio = new Audio(this.frases[n][1]);
+    const sigue = () => { if (this.audio !== a) return; if (n < hasta) this.hablar(n + 1, hasta); else this.callar(); };
+    a.onended = sigue;
+    const p = a.play();
+    // Si el navegador no puede sonar, las frases igual pasan escritas
+    if (p && p.catch) p.catch(() => { if (this.audio === a) setTimeout(sigue, 2200); });
+  }
+  tocar(n) {
+    if (n === 2) {
+      const f = this.state.activa === 2 ? (this.state.frase + 1) % 3 : 0;
+      this.setState({ activa: 2 });
+      this.hablar(f, f);
+    } else { this.callar(); this.setState({ activa: this.state.activa === n ? 0 : n }); }
+  }
+  ir(n) { clearTimeout(this.reloj); this.setState({ paso: n, recorriendo: false }); }
+  recorrer() {
+    clearTimeout(this.reloj);
+    if (this.state.recorriendo) { this.setState({ recorriendo: false }); return; }
+    const va = (n) => {
+      this.setState({ paso: n, recorriendo: true });
+      this.reloj = setTimeout(() => n < 5 ? va(n + 1) : this.setState({ recorriendo: false }), 2400);
+    };
+    va(1);
+  }
+  renderVals() {
+    const { abierto, activa, paso, frase, sonando, recorriendo } = this.state;
+    const sube = (n, g) => activa === n ? 'translateY(-9%) rotate(' + g + 'deg)' : 'none';
+    const dicho = this.frases[frase][0], v = {};
+    [1, 2, 3, 4, 5].forEach((n) => {
+      const d = (n - paso + 5) % 5;
+      v['d' + n] = ['none', 'translate(50%, 40%) scale(.4) rotate(8deg)', 'translate(0, 55%) scale(.2)', 'translate(0, 55%) scale(.2)', 'translate(-50%, 40%) scale(.4) rotate(-8deg)'][d];
+      v['o' + n] = d === 2 || d === 3 ? 0 : 1;
+      v['a' + n] = paso === n;
+      v['ir' + n] = () => this.ir(n);
+    });
+    const tema = this.state.tema, todas = this.state.todas, chekalo = 'https://cheka-pe-six.vercel.app/noticias/';
+    const delTema = this.notas.filter((n) => tema === 'Todas' || n.t === tema).filter((n) => tema !== 'Todas' || !['NotaCheka', 'igv-restaurantes-y-hoteles-2027', 'que-cambia-el-1-de-enero-si-cobras-con-pos'].includes(n.k));
+    const cuenta = (t) => this.notas.filter((n) => t === 'Todas' || n.t === t).length;
+    const tope = tema === 'Todas' && !todas ? 8 : 99;
+    ['Inicio', 'Apps', 'Empezar', 'Nosotros', 'Noticias', 'NotaCheka', 'NotaProximas', 'Ayuda', 'NoEncontrada'].forEach((n) => { v['h' + n] = n + (this.props.movil ? 'Movil' : '') + '.dc.html'; });
+    const titulares = { 'Negocio en orden': ['Tu negocio en orden,', 'una app a la vez.'], 'Tú atiendes': ['Tú atiendes.', 'Nela te ayuda con las cuentas.'], 'De la casa': ['La tecnología asusta de lejos.', 'La nuestra es de la casa.'] };
+    const [linea1, linea2] = titulares[this.props.titular] || titulares['Negocio en orden'];
+    return {
+      ...v, linea1, linea2,
+      xapps: this.state.menu === 'apps', eapps: (e) => { if (e.pointerType === 'mouse') { this.guia('apps'); this.menu('apps', this.state.menu ? 60 : 130); } }, capps: () => { clearTimeout(this.espera); const ya = this.state.menu === 'apps'; if (ya && Date.now() - this.desde < 400) return; this.desde = Date.now(); this.setState({ menu: ya ? null : 'apps' }); },
+      xnoticias: this.state.menu === 'noticias', enoticias: (e) => { if (e.pointerType === 'mouse') { this.guia('noticias'); this.menu('noticias', this.state.menu ? 60 : 130); } }, cnoticias: () => { clearTimeout(this.espera); const ya = this.state.menu === 'noticias'; if (ya && Date.now() - this.desde < 400) return; this.desde = Date.now(); this.setState({ menu: ya ? null : 'noticias' }); },
+      xayuda: this.state.menu === 'ayuda', eayuda: (e) => { if (e.pointerType === 'mouse') { this.guia('ayuda'); this.menu('ayuda', this.state.menu ? 60 : 130); } }, cayuda: () => { clearTimeout(this.espera); const ya = this.state.menu === 'ayuda'; if (ya && Date.now() - this.desde < 400) return; this.desde = Date.now(); this.setState({ menu: ya ? null : 'ayuda' }); },
+      ya: this.state.grupo === 'a', wa: this.state.grupo === 'a' ? 'doblez on' : 'doblez', za: () => this.setState({ grupo: 'a' }),
+      yb: this.state.grupo === 'b', wb: this.state.grupo === 'b' ? 'doblez on' : 'doblez', zb: () => this.setState({ grupo: 'b' }),
+      yc: this.state.grupo === 'c', wc: this.state.grupo === 'c' ? 'doblez on' : 'doblez', zc: () => this.setState({ grupo: 'c' }),
+      enada: (e) => { if (e.pointerType === 'mouse') { this.guia(e.currentTarget.dataset.g); this.menu(null, 160); } },
+      quedar: () => { if (!this.state.menu) clearTimeout(this.espera); }, salir: (e) => { if (e.pointerType === 'mouse') { this.guia(null); this.menu(null, 240); } },
+      perder: (e) => { if (this.state.menu && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) this.setState({ menu: null }); },
+      arriba: () => window.scrollTo({ top: 0, behavior: this.quieto() ? 'auto' : 'smooth' }),
+      temas: ['Todas', 'Nuestras apps', 'Pagos y QR', 'SUNAT e impuestos', 'Tu negocio', 'Estafas'].map((t) => ({ t, c: cuenta(t), on: tema === t, ir: () => this.setState({ tema: t }) })),
+      todoTema: tema === 'Todas', tituloLista: tema === 'Todas' ? 'Lo último' : tema,
+      lista: delTema.slice(0, tope).map((n) => { const propia = n.k.startsWith('Nota'); return { ...n, u: propia ? v['h' + n.k] : n.k[0] === '/' ? 'https://cheka-pe-six.vercel.app' + n.k : chekalo + n.k, destino: propia ? undefined : '_blank', d: propia ? 'Nela Apps' : n.k[0] === '/' ? 'Guías de Cheka' : 'En Chekalo, las noticias de Cheka' }; }),
+      hayMas: tope === 8 && delTema.length > 8, textoMas: 'Ver ' + (delTema.length - 8) + ' noticias más', verMas: () => this.setState({ todas: true }),
+      copiar: () => this.copiar(), textoCopiar: this.state.copiado ? 'Enlace copiado' : 'Copiar enlace', raiz: this.raiz,
+      fondo: this.props.fondo ?? '#BFE3FF', mesa: 'min(20cqi, 164px)',
+      abierto, claseNav: abierto || this.state.menu ? 'nav abierta' : 'nav', claseCajon: this.state.menu ? 'cajon on' : 'cajon', textoMenu: abierto ? 'Cerrar' : 'Menú',
+      claseRaiz: 'k ' + this.state.llegada, cerrar: () => { clearTimeout(this.espera); this.setState({ abierto: false, menu: null }); },
+      alternarMenu: () => this.setState({ abierto: !abierto }),
+      t1: sube(1, -2), t2: sube(2, 1), t3: sube(3, 2),
+      ver1: () => this.tocar(1), ver2: () => this.tocar(2), ver3: () => this.tocar(3),
+      claseAviso: 'aviso a' + activa,
+      texto: ['Toca una pieza', 'Catálogo, en construcción', dicho, 'Tesoro, en construcción'][activa],
+      claseEscuchar: sonando ? 'escuchar bt suena' : 'escuchar bt',
+      claseCel: sonando ? 'cel-cheka suena' : 'cel-cheka',
+      textoEscuchar: sonando ? 'Detener' : 'Escuchar a Cheka', frase: dicho,
+      escuchar: () => sonando ? this.callar() : this.hablar(0, 2),
+      globo: ['Rosa pidió 3 polos', '«Rosa te yapeó 45 soles»', 'Pedido de Rosa, pagado', 'Quedan 9 polos', '«Tu pedido va en camino»'][paso - 1],
+      textoRecorrido: recorriendo ? 'Paso ' + paso + ' de 5' : 'Ver el recorrido completo',
+      recorrer: () => this.recorrer()
+    };
+  }
+}
+</script>
+</body>
+</html>

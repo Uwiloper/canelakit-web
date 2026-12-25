@@ -1,0 +1,14 @@
+// Dirección, título, descripción y datos para Google de cada página. Salen de la página «Mapa» de la maqueta.
+// Al comprar el dominio: cambia BASE por https://nelaapps.com y vuelve a correr armar.mjs.
+export const BASE = 'https://canelakit-web.wilmeran12438.workers.dev';
+export const PAGINAS = {
+  Inicio: { ruta: '/', archivo: 'index.html', t: 'Nela Apps: apps para negocios en Perú', d: 'Apps sencillas para negocios peruanos. Empieza con Cheka, que avisa en voz alta cuando te pagan por Yape, Plin o tu banco. Gratis en pruebas.', carga: ['caja-frente-nela'] },
+  Apps: { ruta: '/apps', archivo: 'apps.html', miga: 'Apps', t: 'Apps para tu negocio: Cheka, Tesoro y más | Nela Apps', d: 'Cheka ya avisa tus cobros en voz alta. Tesoro, Catálogo, Almacén y Reparto están en construcción. Mira para qué sirve cada una.' },
+  Empezar: { ruta: '/empezar', archivo: 'empezar.html', miga: 'Empezar', t: 'Empieza gratis con Cheka en tres pasos | Nela Apps', d: 'Te inscribes, te escribimos por WhatsApp y escuchas tu primer cobro. Sin contratos ni tarjeta. Mira qué ve Cheka y qué nunca toca.' },
+  Nosotros: { ruta: '/nosotros', archivo: 'nosotros.html', miga: 'Nosotros', tipo: 'AboutPage', t: 'Nosotros: el equipo peruano de Cheka | Nela Apps', d: 'Nela viene de Canela, una pitbull rescatada que cuidaba a los suyos. Conoce por qué hacemos apps claras y tranquilas para tu negocio.' },
+  Noticias: { ruta: '/noticias', archivo: 'noticias.html', miga: 'Noticias', tipo: 'CollectionPage', t: 'Noticias para negocios peruanos | Nela Apps', d: 'Yape, Plin, SUNAT, feriados y estafas: lo que cambia para tu negocio, explicado simple. Y lo nuevo de Cheka y las apps de Nela.' },
+  NotaCheka: { ruta: '/noticias/cheka-gratis-en-pruebas', archivo: 'noticias/cheka-gratis-en-pruebas.html', miga: 'Cheka está en pruebas', madre: 'Noticias', nota: '2026-12-25', titular: 'Cheka está en pruebas y puedes usarla gratis', t: 'Cheka está en pruebas y es gratis | Nela Apps', d: 'Cheka lee en voz alta los pagos que te llegan por Yape, Plin o tu banco. Mira qué necesitas para probarla gratis en tu negocio.' },
+  NotaProximas: { ruta: '/noticias/tesoro-catalogo-almacen-reparto', archivo: 'noticias/tesoro-catalogo-almacen-reparto.html', miga: 'Las apps que vienen', madre: 'Noticias', nota: '2026-12-25', titular: 'Las cuatro apps que estamos construyendo', t: 'Tesoro, Catálogo, Almacén y Reparto | Nela Apps', d: 'Las cuatro apps que estamos construyendo para acompañar a Cheka: cuentas, tienda, productos y envíos. Todavía no tienen fecha.' },
+  Ayuda: { ruta: '/ayuda', archivo: 'ayuda.html', miga: 'Ayuda', t: 'Ayuda y preguntas frecuentes | Nela Apps', d: 'Cuánto cuesta Cheka, qué necesitas para usarla y si puede mover tu plata. Respuestas claras y ayuda de una persona por WhatsApp.' },
+  NoEncontrada: { ruta: '/404', archivo: '404.html', no: true, t: 'Página no encontrada | Nela Apps', d: 'Esta página ya no está. Vuelve al inicio o escríbenos por WhatsApp.' },
+};

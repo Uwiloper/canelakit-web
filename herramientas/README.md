@@ -1,36 +1,26 @@
-# Herramientas de la web de CanelaKit
+# Herramientas de la web de Nela Apps
 
 Todo lo que se usa para probar la web y hacer sus imágenes vive aquí, no en carpetas temporales, para que funcione igual en las dos computadoras.
 
-Instalar una vez (dentro de `herramientas/`): `npm install`. Las pruebas usan Microsoft Edge sin ventana.
+Instalar una vez (dentro de `herramientas/`): `npm install`. Sirve para las imágenes 3D.
+
+## Páginas (`paginas/`)
+
+`armar.mjs` arma la web desde la maqueta; `datos.mjs` tiene los títulos y direcciones; `iconos.py` saca los íconos y la imagen para compartir. Ver el `README.md` de la raíz.
 
 ## Ver la web en local
 
-```
-cd public && python -m http.server 4370
-```
-
-Abre http://localhost:4370. Apágalo al terminar.
+Con las direcciones reales (`/apps`, `/noticias`): `npx wrangler dev --port 4370`, desde la raíz. Apágalo al terminar.
 
 ## Pruebas (`pruebas/`)
 
-Se corren desde la raíz del repo, con la web prendida en local o contra la dirección publicada.
+`python herramientas/pruebas/paginas.py <dirección> [carpeta-de-fotos]` (una vez: `pip install playwright` y `playwright install chromium`).
 
-| Prueba | Qué revisa | Uso |
-| --- | --- | --- |
-| `prueba.mjs` | Botón Escuchar (voz de Keka), barra del celular, pista «Toca una pieza», demo que avanza sola, menú, desborde y errores | `node herramientas/pruebas/prueba.mjs D:/proyectos/canelakit-web/public` |
-| `ciclo.mjs` | Tocar a Cheka 8 veces: las 7 frases y la vuelta, el celular que canta | `node herramientas/pruebas/ciclo.mjs <url> <carpeta>/ciclo` |
-| `recorrido.mjs` | Los 5 pasos de la demo (globo e imágenes), logo de Cheka en el menú | `node herramientas/pruebas/recorrido.mjs <url> <carpeta>/r [ancho alto celular]` |
-| `secciones.mjs` | Que cada sección entre bajo la barra y su título no quede tapado | `node herramientas/pruebas/secciones.mjs <url> <carpeta> e720 1280 720` |
-| `tamanos.mjs` | Cuánto de la caja del inicio se ve al entrar, de monitores a celulares chicos | `node herramientas/pruebas/tamanos.mjs <url> <carpeta> t` |
-| `dudas.mjs` | Que las dudas se abran y se cierren | `node herramientas/pruebas/dudas.mjs <url> <carpeta>` |
-| `una.mjs` | Una captura de un bloque | `node herramientas/pruebas/una.mjs <url> salida.png ".selector" 1280 720 0 90` |
-
-Antes de publicar, como mínimo: `prueba`, `recorrido` (computadora y celular `390 844 1`), `secciones` en 1280×720 y 1366×768, y `tamanos`. Después de publicar, `recorrido` y `ciclo` contra https://canelakit-web.wilmeran12438.workers.dev.
+Recorre las nueve páginas en 1280×900, 1280×720, 390 y 320 px: errores, enlaces, anclas, imágenes, descripciones, desbordes, títulos y que no se nombre CanelaKit. También prueba el menú, los cinco pasos del pedido, Escuchar, los temas de Noticias, que la apertura no se repita y que se lea sin JavaScript. Se corre antes de pedir aprobación y otra vez contra la dirección publicada.
 
 ## Imágenes 3D (`3d/`)
 
-Plastilina con Three.js. Solo lo de CanelaKit va en 3D (la caja, las piezas, los íconos de cada módulo); el logo y las pantallas de cada producto van planos.
+Plastilina con Three.js. Solo lo de Nela Apps va en 3D (la caja, las piezas, los íconos de cada módulo); el logo y las pantallas de cada producto van planos.
 
 - `escena.html`: el logo de Cheka en 3D (burbuja blanca, «chek» verde, «a» azul oscuro) a partir de `logo.svg`.
 - `iconos.html`: íconos de módulos. `?modelo=almacen|reparto`, `color` (principal), `c2` (detalles), `c3` (acento: carrete o pin), `gx`/`gy` (giro).

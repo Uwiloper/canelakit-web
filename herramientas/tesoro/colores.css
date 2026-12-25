@@ -1,0 +1,20 @@
+/* Tesoro en amarillo (decisión del usuario, 2026-12-25). Reemplaza al verde botella. Son papeles, no nombres de color. */
+:root{
+  --te-marca:#FFC52E;        /* barra, botón principal, portada */
+  --te-sobre-marca:#3D2A00;  /* texto e íconos encima del amarillo: nunca blanco */
+  --te-marca-toque:#F2B400;  /* el botón al pasar o presionar */
+  --te-suave:#FFE08A;        /* botón secundario, lo elegido, etiquetas */
+  --te-campo:#FFF1C2;        /* campos y filas marcadas */
+  --te-papel:#FFFBEF;        /* fondo de la pantalla */
+  --te-tarjeta:#FFFFFF;
+  --te-texto:#3D2A00;
+  --te-texto-suave:#6B4A00;
+  --te-enlace:#7A5200;       /* enlaces, íconos sueltos y borde de campos */
+  --te-linea:#EFDDA6;        /* separadores: nunca llevan información */
+  --te-debe:#B3300F;         /* solo lo que se debe o falta */
+  --te-debe-fondo:#FFE0D6;
+}
+[data-tema=oscuro]{
+  --te-marca:#FFC52E;--te-sobre-marca:#3D2A00;--te-marca-toque:#FFD560;--te-suave:#5A4210;--te-campo:#3A2B0A;--te-papel:#1D1604;--te-tarjeta:#292008;
+  --te-texto:#FFF3CF;--te-texto-suave:#E3CC8C;--te-enlace:#FFD560;--te-linea:#4A3A14;--te-debe:#FFA48A;--te-debe-fondo:#4F1D0E;
+}

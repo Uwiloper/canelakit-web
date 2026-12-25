@@ -1,5 +1,5 @@
 {
-  // Web de CanelaKit: sitio estático servido por Cloudflare (Workers con assets).
+  // Web de Nela Apps (el nombre interno del proyecto no cambia): sitio estático servido por Cloudflare (Workers con assets).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "canelakit-web",
   "compatibility_date": "2026-10-01",
