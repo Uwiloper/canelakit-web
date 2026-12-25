@@ -5,7 +5,7 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 - Sale de la maqueta «Web de Nela Apps» (artifact). Una copia vive en `herramientas/paginas/maqueta/`.
 - `node herramientas/paginas/armar.mjs` arma las nueve páginas, `estilos.css`, `sitemap.xml` y `robots.txt` dentro de `public/`. **Esos archivos no se editan a mano.**
 - A mano: `public/app.js` (menú, caja, voz, pedido, noticias y animaciones), `public/_headers` y `herramientas/paginas/datos.mjs` (dirección, título y descripción de cada página).
-- Se publica en Cloudflare: `npx wrangler deploy`, solo con el sí del usuario.
+- **Publicar**, solo con el sí del usuario: `git push origin main:publicar`. Cloudflare arma y publica lo que llega a la rama `publicar` (Workers › canelakit-web › Builds); subir a `main` no publica. Desde la PC también sirve `npx wrangler deploy`.
 - Dirección provisional: https://canelakit-web.wilmeran12438.workers.dev
 
 ## Páginas

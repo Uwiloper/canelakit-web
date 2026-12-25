@@ -3,7 +3,7 @@
 Web de la empresa Nela Apps (antes CanelaKit; ese nombre no se menciona al público). Antes de diseñar o escribir, lee la skill `canelakit-marca` (`.claude/skills/canelakit-marca/SKILL.md`); las reglas técnicas, el SEO y los pasos para el dominio están en `README.md`; las pruebas y las imágenes, en `herramientas/README.md`.
 
 - `public/*.html` y `estilos.css` se arman con `node herramientas/paginas/armar.mjs`: no se editan a mano.
-- Sitio estático en `public/`, publicado en Cloudflare con `../cheka-panel/node_modules/.bin/wrangler deploy` (o `npx wrangler deploy`). Dirección: https://canelakit-web.wilmeran12438.workers.dev
+- Sitio estático en `public/`, se publica con `git push origin main:publicar` (Cloudflare lo toma de ahí) o `npx wrangler deploy`. Dirección: https://canelakit-web.wilmeran12438.workers.dev
 - Responder al usuario en español, sin tecnicismos.
 
 ## Cómo avanzar (reglas del usuario, 2026-12-23)
