@@ -4,3 +4,8 @@
 /catalogo /apps 302
 /almacen /apps 302
 /reparto /apps 302
+# Las noticias (nelaapps.com/noticias) las sirve el proyecto cheka-web; estas son otras formas de llegar
+/blog /noticias 301
+/blog/* /noticias/:splat 301
+/chekalo /noticias 301
+/tendencias /noticias/tendencias 301
