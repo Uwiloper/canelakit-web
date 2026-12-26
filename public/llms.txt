@@ -1,0 +1,59 @@
+# Nela Apps
+
+> Equipo peruano que hace apps sencillas para negocios pequeños: bodegas, tiendas, puestos de mercado y talleres. Su primera app es Cheka.
+
+## Apps
+
+- [Cheka](https://nelaapps.com/cheka): Lee los avisos de Yape, Plin y bancos del Perú en el celular del negocio y dice en voz alta quién pagó. El cajero confirma el pago sin ver el saldo. No pide claves ni mueve dinero. Gratis mientras está en pruebas. Funciona en Android; todavía no está en Google Play y se instala con ayuda del equipo. Lee Yape, Plin (desde la app de BBVA), BCP, BBVA, Sip, Efectiva, Ripley y Compartamos, entre otros; Interbank y Scotiabank están en proceso. El panel se abre en cualquier navegador.
+- [Tesoro](https://tesoro.nelaapps.com): Muestra quién pagó, quién debe y las cuentas del negocio con los pagos que Cheka ya escuchó. En prueba abierta para usuarios de Cheka. Será de pago cuando termine la prueba.
+- [Catálogo, Almacén y Reparto](https://nelaapps.com/apps): en construcción, sin fecha.
+
+## Para saber más
+
+- [¿Qué app avisa en voz alta cuando te yapean?](https://nelaapps.com/noticias/app-que-avisa-en-voz-alta-cuando-te-yapean): qué revisar antes de elegir una.
+- [Tutoriales de Cheka](https://nelaapps.com/cheka/tutoriales): guías paso a paso.
+- [Pedir Cheka](https://nelaapps.com/cheka/tester): inscripción a la prueba.
+- [Noticias para negocios peruanos](https://nelaapps.com/noticias): pagos, SUNAT, estafas y consejos, con fuentes.
+- [Nosotros](https://nelaapps.com/nosotros) y [política de privacidad](https://nelaapps.com/cheka/privacidad).
+
+## Preguntas frecuentes
+
+### ¿Cuánto cuesta?
+
+Cheka es gratis mientras está en pruebas. Cuando haya planes, verás el precio antes de decidir.
+
+### ¿Cheka puede mover mi plata?
+
+No. Cheka no es un banco ni una billetera: solo lee el aviso de pago que ya te llega. Nunca te pide la clave de Yape, Plin ni de tu banco.
+
+### ¿Y si no sé instalar apps?
+
+Te ayudamos. Escríbenos por WhatsApp y te acompañamos paso a paso, por videollamada o en tu puesto.
+
+### ¿Tengo que usar todas las apps?
+
+No. Empiezas con Cheka y sumas lo que necesites cuando tu negocio crezca. Todo queda en la misma cuenta.
+
+### ¿Qué necesito para usar Cheka?
+
+Un celular Android donde te lleguen los avisos de Yape, Plin o tu banco. El panel lo abres desde el navegador.
+
+### ¿Funciona en iPhone?
+
+Todavía no. Cheka lee los avisos solo en celulares Android. El panel sí lo abres desde el navegador de cualquier equipo.
+
+### ¿Cómo borro mi cuenta?
+
+Cuando quieras, desde esta página. En la política de privacidad está qué datos usa Cheka.
+
+### ¿Cuándo salen las otras apps?
+
+Tesoro ya está en prueba abierta para usuarios de Cheka: entra con tu misma cuenta y pídela. Catálogo, Almacén y Reparto están en construcción y todavía no tienen fecha; lo contaremos en Noticias.
+
+### ¿Quiénes son?
+
+Somos Nela Apps, un equipo peruano. Cheka es nuestro primer producto y de a pocos sumaremos más. Detrás hay personas: si nos escribes, te responde alguien de verdad. Conócenos.
+
+## Contacto
+
+WhatsApp +51 992 594 145 · soporte@nelaapps.com · Perú · Español

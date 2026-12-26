@@ -48,12 +48,23 @@ function cuerpo(s, nombre) {
   if (/\{\{|_blob|sc-(if|for)/.test(h)) throw new Error(`${nombre}: quedó algo sin convertir: ${h.match(/.{40}(\{\{|_blob|sc-if|sc-for).{40}/)?.[0]}`);
   return h.replace(/ data-texto=""/g, ' data-texto').trim();
 }
+// Las redes son de Cheka, el producto: las mismas que en su web (portada.json › redes)
+const REDES = ['https://www.facebook.com/profile.php?id=61595162824612', 'https://www.instagram.com/cheka_pe/', 'https://www.tiktok.com/@cheka_pe'];
+const APPS = [
+  { nombre: 'Cheka', url: BASE + '/cheka', so: 'Android, Web', d: 'Lee los avisos de Yape, Plin y bancos del Perú en el celular del negocio y dice en voz alta quién pagó. El cajero confirma el pago sin ver el saldo. No pide claves ni mueve dinero.', gratis: true },
+  { nombre: 'Tesoro', url: 'https://tesoro.nelaapps.com', so: 'Web', d: 'Muestra quién pagó, quién debe y las cuentas del negocio con los pagos que Cheka ya escuchó. En prueba abierta para usuarios de Cheka.' },
+];
+const limpio = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+/** Las preguntas de Ayuda, leídas de la misma página: lo que ve la persona es lo que leen Google y las IA. */
+const preguntas = () => [...fuente.Ayuda.matchAll(/<details name="dudas">\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [limpio(m[1]), limpio(m[2])]);
 function google(nombre) {
-  const p = PAGINAS[nombre], u = BASE + p.ruta, emp = { '@type': 'Organization', '@id': `${BASE}/#empresa`, name: 'Nela Apps', url: `${BASE}/`, logo: `${BASE}/icono-512.png`, description: 'Equipo peruano que hace apps sencillas para negocios.', areaServed: 'PE', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: 'https://wa.me/51992594145', availableLanguage: 'es' } }, g = [emp];
+  const p = PAGINAS[nombre], u = BASE + p.ruta, emp = { '@type': 'Organization', '@id': `${BASE}/#empresa`, name: 'Nela Apps', url: `${BASE}/`, logo: `${BASE}/icono-512.png`, description: 'Equipo peruano que hace apps sencillas para negocios.', areaServed: 'PE', sameAs: REDES, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: 'https://wa.me/51992594145', availableLanguage: 'es' } }, g = [emp];
   if (nombre === 'Inicio') g.push({ '@type': 'WebSite', '@id': `${BASE}/#web`, url: `${BASE}/`, name: 'Nela Apps', inLanguage: 'es-PE', publisher: { '@id': emp['@id'] } });
   if (p.tipo) g.push({ '@type': p.tipo, '@id': `${u}#pagina`, url: u, name: p.t, description: p.d, inLanguage: 'es-PE', about: { '@id': emp['@id'] } });
   if (p.nota) g.push({ '@type': 'NewsArticle', headline: p.titular, description: p.d, datePublished: `${p.nota}T09:00:00-05:00`, dateModified: `${p.nota}T09:00:00-05:00`, mainEntityOfPage: u, image: `${BASE}/compartir.jpg`, inLanguage: 'es-PE', author: { '@id': emp['@id'] }, publisher: { '@id': emp['@id'] } });
   if (p.miga) { const l = [['Inicio', '/'], ...(p.madre ? [[PAGINAS[p.madre].miga, PAGINAS[p.madre].ruta]] : []), [p.miga, p.ruta]]; g.push({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: BASE + r })) }); }
+  if (nombre === 'Inicio' || nombre === 'Apps') for (const a of APPS) g.push({ '@type': 'SoftwareApplication', name: a.nombre, url: a.url, description: a.d, applicationCategory: 'BusinessApplication', operatingSystem: a.so, inLanguage: 'es-PE', publisher: { '@id': emp['@id'] }, ...(a.gratis && { offers: { '@type': 'Offer', price: '0', priceCurrency: 'PEN' } }) });
+  if (nombre === 'Ayuda') g.push({ '@type': 'FAQPage', '@id': `${u}#preguntas`, inLanguage: 'es-PE', mainEntity: preguntas().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
 }
 const huella = (f) => createHash('sha256').update(readFileSync(new URL(f, raiz))).digest('hex').slice(0, 8);
@@ -96,7 +107,7 @@ ${p.no ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <link rel="preload" href="/fuentes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilos.css?v=${vc}">
-${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script>if(/\\.workers\\.dev$/.test(location.hostname))location.replace('https://nelaapps.com'+location.pathname+location.search+location.hash)</script><script src="/app.js?v=${vj}" defer></script>
+${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script>if(/\\.workers\\.dev$/.test(location.hostname))location.replace('https://nelaapps.com'+location.pathname+location.search+location.hash)</script><script src="/app.js?v=${vj}" defer></script><script src="/cheka/temporada.js" defer></script>
 </head>
 <body>
 ${h}
@@ -110,5 +121,32 @@ ${h}
 // La página de error de Nela, igual a la de Cheka, Tesoro y el periódico (src/components/ErrorNela.astro de esos repos)
 writeFileSync(new URL('404.html', raiz), readFileSync(new URL('error.html', aqui), 'utf8'));
 const lista = ARMA.map(([, p]) => p).filter((p) => !p.no);
-writeFileSync(new URL('sitemap.xml', raiz), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lista.map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>2026-12-25</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(new URL('sitemap.xml', raiz), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lista.map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>2026-12-26</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// llms.txt: el resumen de Nela para las IA que lo leen (llmstxt.org). Mismos datos que la web, sin prometer de más.
+writeFileSync(new URL('llms.txt', raiz), `# Nela Apps
+
+> Equipo peruano que hace apps sencillas para negocios pequeños: bodegas, tiendas, puestos de mercado y talleres. Su primera app es Cheka.
+
+## Apps
+
+- [Cheka](${BASE}/cheka): ${APPS[0].d} Gratis mientras está en pruebas. Funciona en Android; todavía no está en Google Play y se instala con ayuda del equipo. Lee Yape, Plin (desde la app de BBVA), BCP, BBVA, Sip, Efectiva, Ripley y Compartamos, entre otros; Interbank y Scotiabank están en proceso. El panel se abre en cualquier navegador.
+- [Tesoro](${APPS[1].url}): ${APPS[1].d} Será de pago cuando termine la prueba.
+- [Catálogo, Almacén y Reparto](${BASE}/apps): en construcción, sin fecha.
+
+## Para saber más
+
+- [¿Qué app avisa en voz alta cuando te yapean?](${BASE}/noticias/app-que-avisa-en-voz-alta-cuando-te-yapean): qué revisar antes de elegir una.
+- [Tutoriales de Cheka](${BASE}/cheka/tutoriales): guías paso a paso.
+- [Pedir Cheka](${BASE}/cheka/tester): inscripción a la prueba.
+- [Noticias para negocios peruanos](${BASE}/noticias): pagos, SUNAT, estafas y consejos, con fuentes.
+- [Nosotros](${BASE}/nosotros) y [política de privacidad](${BASE}/cheka/privacidad).
+
+## Preguntas frecuentes
+
+${preguntas().map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+
+## Contacto
+
+WhatsApp +51 992 594 145 · soporte@nelaapps.com · Perú · Español
+`);
 writeFileSync(new URL('robots.txt', raiz), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\nSitemap: ${BASE}/cheka/sitemap-index.xml\n`);
