@@ -5,7 +5,7 @@
 ## Apps
 
 - [Cheka](https://nelaapps.com/cheka): Lee los avisos de Yape, Plin y bancos del Perú en el celular del negocio y dice en voz alta quién pagó. El cajero confirma el pago sin ver el saldo. No pide claves ni mueve dinero. Gratis mientras está en pruebas. Funciona en Android; todavía no está en Google Play y se instala con ayuda del equipo. Lee Yape, Plin (desde la app de BBVA), BCP, BBVA, Sip, Efectiva, Ripley y Compartamos, entre otros; Interbank y Scotiabank están en proceso. El panel se abre en cualquier navegador.
-- [Tesoro](https://tesoro.nelaapps.com): Muestra quién pagó, quién debe y las cuentas del negocio con los pagos que Cheka ya escuchó. En prueba abierta para usuarios de Cheka. Será de pago cuando termine la prueba.
+- [Tesoro](https://tesoro.nelaapps.com): Muestra quién pagó, quién debe y las cuentas del negocio con los pagos que Cheka ya escuchó. En prueba abierta para usuarios de Cheka.
 - [Catálogo, Almacén y Reparto](https://nelaapps.com/apps): en construcción, sin fecha.
 
 ## Para saber más
@@ -20,7 +20,7 @@
 
 ### ¿Cuánto cuesta?
 
-Cheka es gratis mientras está en pruebas. Cuando haya planes, verás el precio antes de decidir.
+Cheka es gratis mientras está en pruebas. No pedimos tarjeta.
 
 ### ¿Cheka puede mover mi plata?
 

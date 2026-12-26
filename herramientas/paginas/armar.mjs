@@ -130,7 +130,7 @@ writeFileSync(new URL('llms.txt', raiz), `# Nela Apps
 ## Apps
 
 - [Cheka](${BASE}/cheka): ${APPS[0].d} Gratis mientras está en pruebas. Funciona en Android; todavía no está en Google Play y se instala con ayuda del equipo. Lee Yape, Plin (desde la app de BBVA), BCP, BBVA, Sip, Efectiva, Ripley y Compartamos, entre otros; Interbank y Scotiabank están en proceso. El panel se abre en cualquier navegador.
-- [Tesoro](${APPS[1].url}): ${APPS[1].d} Será de pago cuando termine la prueba.
+- [Tesoro](${APPS[1].url}): ${APPS[1].d}
 - [Catálogo, Almacén y Reparto](${BASE}/apps): en construcción, sin fecha.
 
 ## Para saber más
