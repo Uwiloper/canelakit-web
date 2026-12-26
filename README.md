@@ -13,7 +13,8 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 | Dirección | Qué es |
 |---|---|
 | `/` | Inicio |
-| `/apps` | Cheka y las cuatro en construcción |
+| `/apps` | Cheka, Tesoro (prueba abierta para usuarios de Cheka) y las tres en construcción |
+| `/llms.txt` | El resumen de Nela para las IA; lo arma `armar.mjs` |
 | `/empezar` | Tres pasos para probar Cheka |
 | `/nosotros` | La historia |
 | `/noticias` | nela noticias: no se arma aquí, la sirve `cheka-web` en esta misma dirección |
@@ -28,6 +29,11 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 4. Arma, corre las pruebas y muestra en local.
 
 ## Reglas
+
+- **Tesoro está en prueba abierta para usuarios de Cheka** (decisión del usuario, 2026-12-26). Se dice así en toda la web, con «pídela»: todavía se prende a mano por cuenta. Será de pago al terminar. Si cambia, se corrige en Inicio, Apps, Ayuda, `armar.mjs`, las notas de `cheka-web` y la entrada del panel y de Tesoro.
+- **Temporadas** (2026-12-26): una sola decoración por fechas para todo Nela. Aquí solo se carga `/cheka/temporada.js`, que vive en `cheka-web`; las fechas y frases se cambian en el admin. Ese archivo se publica primero.
+- **Que las IA nos recomienden, además del SEO** (pedido del usuario, 2026-12-26): `llms.txt`, los datos de las apps y las preguntas de Ayuda salen de `armar.mjs`. Una sola empresa: Nela Apps. Solo datos ciertos, también lo que Cheka aún no tiene. La lista de bancos sale de la guía `preguntas-frecuentes.md` de `cheka-web`.
+- Prueba de las dos cosas: `node herramientas/pruebas/temporadas.mjs [dirección] [carpeta-de-fotos]`.
 
 - Todo el texto está en el HTML: se lee sin JavaScript.
 - **Las noticias son de Nela: un solo periódico** (decisión del usuario, 2026-12-26; reemplaza a «cada app tiene sus noticias», del 25). Se llama nela noticias y se lee en `nelaapps.com/noticias`. Cada nota lleva la app de la que habla (Cheka, Tesoro o Nela) y un tema: son sus secciones. Diseño de periódico: cabecera grande, líneas canela, una nota principal y dos columnas como máximo; el color de cada app solo marca su sección. Keka comenta solo en las de Cheka. Lo construye `cheka-web` (`src/pages/periodico`) y se escribe en nela admin.

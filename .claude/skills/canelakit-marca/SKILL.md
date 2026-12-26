@@ -49,6 +49,9 @@ Inspirada en Canela, una pitbull «tosca» por fuera y cariñosa en casa. Canela
 - Esquinas redondeadas de 16 a 36 px. Nela Apps va en 3D y las pantallas de cada producto van planas. Ilustraciones 3D de acabado plastilina: la caja canela con broches amarillos, las piezas de cada app, monedas con «S/».
 - **Logo** (aprobado el 2026-12-25): «nela» con la n que baja y subraya en amarillo #FFD00F. La segunda palabra cambia según el lugar: apps (web), noticias, panel (dueño del negocio) y admin (superadmin); va más delgada y en otro color. Archivos: `public/img/nela-claro.svg` (fondo claro), `nela-oscuro.svg` (fondo oscuro) y `nela-icono.svg`.
 
+## Temporadas (2026-12-26)
+Las cinco: Navidad (focos y copos de seis brazos, **nunca puntitos**), Año Nuevo (banderines amarillos y uvas), verano (soles, sandías, sombrillas), San Valentín (corazones) y Fiestas Patrias (banderines y escarapelas). Una guirnalda bajo la cabecera y pocas figuras que caen, sin tapar títulos ni botones. En noticias y en la app, solo la guirnalda. Son las mismas en todas las apps; con «reducir movimiento» queda quieta.
+
 ## Direcciones (decisión del 2026-12-22, tarea w-25 de la Ruta Cheka)
 `nelaapps.com` empresa · `nelaapps.com/cheka` web de Cheka · `cheka.nelaapps.com` panel con todos los módulos (la cuenta es de Nela) · `tesoro.nelaapps.com` Tesoro · `admin.nelaapps.com` admin. Dominio comprado en Cloudflare el 2026-12-25. Las direcciones anteriores siguen vivas. Todo corre en Cloudflare. **Regla del usuario (2026-12-26): la web pública de cada app va en `nelaapps.com/<app>` (hoy `/cheka`; `/tesoro` y las demás, cuando se construyan) y la app misma en `<app>.nelaapps.com`.**
 
