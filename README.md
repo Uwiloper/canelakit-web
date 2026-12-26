@@ -6,7 +6,7 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 - `node herramientas/paginas/armar.mjs` arma las nueve páginas, `estilos.css`, `sitemap.xml` y `robots.txt` dentro de `public/`. **Esos archivos no se editan a mano.**
 - A mano: `public/app.js` (menú, caja, voz, pedido, noticias y animaciones), `public/_headers` y `herramientas/paginas/datos.mjs` (dirección, título y descripción de cada página).
 - **Publicar**, solo con el sí del usuario: `git push origin main:publicar`. Cloudflare arma y publica lo que llega a la rama `publicar` (Workers › canelakit-web › Builds); subir a `main` no publica. Desde la PC también sirve `npx wrangler deploy`.
-- Dirección provisional: https://canelakit-web.wilmeran12438.workers.dev
+- Dirección: https://nelaapps.com (la anterior, canelakit-web.wilmeran12438.workers.dev, sigue viva)
 
 ## Páginas
 
@@ -47,16 +47,16 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 
 `python herramientas/paginas/iconos.py` los saca del logo (`public/img/nela-icono.svg`) y de `herramientas/compartir.html`.
 
-## Al comprar el dominio
+## Direcciones
 
-Cambia `BASE` en `herramientas/paginas/datos.mjs`, arma y prueba. Luego conecta el dominio en Cloudflare, regístralo en Google Search Console y envía el sitemap.
+Dominio comprado en Cloudflare el 2026-12-25. La lista completa de apps, páginas y pasos está en `cheka-panel/docs/9-mapa.md` y `3-tecnica.md` 3.2.0. Falta registrarlo en Google Search Console y enviar el sitemap.
 
 | Dirección | Qué es |
 |---|---|
 | `nelaapps.com` | Esta web |
 | `cheka.nelaapps.com` | La web de Cheka |
-| `tesoro.nelaapps.com` | La web de Tesoro, cuando abra |
-| `app.nelaapps.com` | El panel del dueño del negocio |
+| `tesoro.nelaapps.com` | Tesoro |
+| `app.nelaapps.com` | El panel de Cheka y la cuenta de Nela |
 | `admin.nelaapps.com` | nela admin |
 
 ## Tesoro en amarillo

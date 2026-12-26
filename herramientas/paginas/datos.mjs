@@ -1,6 +1,5 @@
 // Dirección, título, descripción y datos para Google de cada página. Salen de la página «Mapa» de la maqueta.
-// Al comprar el dominio: cambia BASE por https://nelaapps.com y vuelve a correr armar.mjs.
-export const BASE = 'https://canelakit-web.wilmeran12438.workers.dev';
+export const BASE = 'https://nelaapps.com';
 export const PAGINAS = {
   Inicio: { ruta: '/', archivo: 'index.html', t: 'Nela Apps: apps para negocios en Perú', d: 'Apps sencillas para negocios peruanos. Empieza con Cheka, que avisa en voz alta cuando te pagan por Yape, Plin o tu banco. Gratis en pruebas.', carga: ['caja-frente-nela'] },
   Apps: { ruta: '/apps', archivo: 'apps.html', miga: 'Apps', t: 'Apps para tu negocio: Cheka, Tesoro y más | Nela Apps', d: 'Cheka ya avisa tus cobros en voz alta. Tesoro, Catálogo, Almacén y Reparto están en construcción. Mira para qué sirve cada una.' },

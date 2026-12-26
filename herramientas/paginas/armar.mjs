@@ -30,7 +30,7 @@ function cuerpo(s, nombre) {
   h = h.replace(/<sc-for list="\{\{temas\}\}"[^>]*>(.*?)<\/sc-for>/s, () => v.temas.map((x) => `<button type="button" data-tema="${esc(x.t)}" aria-pressed="${x.on}">${esc(x.t)} <span>${x.c}</span></button>`).join(''));
   h = h.replace(/<sc-for list="\{\{lista\}\}"[^>]*>(.*?)<\/sc-for>/s, (_, fila) => {
     const ve = new Set(v.lista.map((n) => n.k)), arriba = new Set(['NotaCheka', 'igv-restaurantes-y-hoteles-2027', 'que-cambia-el-1-de-enero-si-cobras-con-pos']);
-    return c.notas.map((n) => { const propia = n.k.startsWith('Nota'), x = { ...n, u: propia ? PAGINAS[n.k].ruta : n.k[0] === '/' ? `https://cheka-pe-six.vercel.app${n.k}` : `https://cheka-pe-six.vercel.app/noticias/${n.k}`, destino: propia ? null : '_blank', d: propia ? 'Nela Apps' : n.k[0] === '/' ? 'Guías de Cheka' : 'En Chekalo, las noticias de Cheka' };
+    return c.notas.map((n) => { const propia = n.k.startsWith('Nota'), x = { ...n, u: propia ? PAGINAS[n.k].ruta : n.k[0] === '/' ? `https://cheka.nelaapps.com${n.k}` : `https://cheka.nelaapps.com/noticias/${n.k}`, destino: propia ? null : '_blank', d: propia ? 'Nela Apps' : n.k[0] === '/' ? 'Guías de Cheka' : 'En Chekalo, las noticias de Cheka' };
       let f = llenar(fila, { n: x }).replace('<a class="fila-n"', `<a class="fila-n" data-nota="${esc(n.t)}"${arriba.has(n.k) ? ' data-arriba' : ''}${ve.has(n.k) ? '' : ' hidden'}`); return propia ? f.replace(/ target="[^"]*" rel="noopener"/, '') : f; }).join('\n'); });
   h = h.replace(/<sc-if value="\{\{(\w+)\}\}"[^>]*>(.*?)<\/sc-if>/gs, (_, k, d) => `<div data-si="${k}"${v[k] ? '' : ' hidden'}>${d}</div>`);
   // Atributos y eventos

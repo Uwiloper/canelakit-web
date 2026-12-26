@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://canelakit-web.wilmeran12438.workers.dev/sitemap.xml
+Sitemap: https://nelaapps.com/sitemap.xml
