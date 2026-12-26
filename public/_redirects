@@ -1,0 +1,6 @@
+# Cada app tendrá su web en nelaapps.com/<app>. Mientras se construyen, llevan a la página de apps (302: temporal).
+# /cheka no va aquí: la sirve el proyecto cheka-web.
+/tesoro /apps 302
+/catalogo /apps 302
+/almacen /apps 302
+/reparto /apps 302

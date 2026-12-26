@@ -54,7 +54,8 @@ Dominio comprado en Cloudflare el 2026-12-25. La lista completa de apps, página
 | Dirección | Qué es |
 |---|---|
 | `nelaapps.com` | Esta web |
-| `chekaweb.nelaapps.com` | La web de Cheka |
+| `nelaapps.com/cheka` | La web de Cheka, con sus noticias (repo `cheka-web`) |
+| `nelaapps.com/tesoro`, `/catalogo`, `/almacen`, `/reparto` | La web de cada app, cuando exista. Hoy llevan a `/apps` (`public/_redirects`) |
 | `tesoro.nelaapps.com` | Tesoro |
 | `cheka.nelaapps.com` | El panel de Cheka y la cuenta de Nela |
 | `admin.nelaapps.com` | nela admin |

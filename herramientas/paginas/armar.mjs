@@ -30,7 +30,7 @@ function cuerpo(s, nombre) {
   h = h.replace(/<sc-for list="\{\{temas\}\}"[^>]*>(.*?)<\/sc-for>/s, () => v.temas.map((x) => `<button type="button" data-tema="${esc(x.t)}" aria-pressed="${x.on}">${esc(x.t)} <span>${x.c}</span></button>`).join(''));
   h = h.replace(/<sc-for list="\{\{lista\}\}"[^>]*>(.*?)<\/sc-for>/s, (_, fila) => {
     const ve = new Set(v.lista.map((n) => n.k)), arriba = new Set(['NotaCheka', 'igv-restaurantes-y-hoteles-2027', 'que-cambia-el-1-de-enero-si-cobras-con-pos']);
-    return c.notas.map((n) => { const propia = n.k.startsWith('Nota'), x = { ...n, u: propia ? PAGINAS[n.k].ruta : n.k[0] === '/' ? `https://chekaweb.nelaapps.com${n.k}` : `https://chekaweb.nelaapps.com/noticias/${n.k}`, destino: propia ? null : '_blank', d: propia ? 'Nela Apps' : n.k[0] === '/' ? 'Guías de Cheka' : 'En Chekalo, las noticias de Cheka' };
+    return c.notas.map((n) => { const propia = n.k.startsWith('Nota'), x = { ...n, u: propia ? PAGINAS[n.k].ruta : n.k[0] === '/' ? `https://nelaapps.com/cheka${n.k}` : `https://nelaapps.com/cheka/noticias/${n.k}`, destino: propia ? null : '_blank', d: propia ? 'Nela Apps' : n.k[0] === '/' ? 'Guías de Cheka' : 'En Chekalo, las noticias de Cheka' };
       let f = llenar(fila, { n: x }).replace('<a class="fila-n"', `<a class="fila-n" data-nota="${esc(n.t)}"${arriba.has(n.k) ? ' data-arriba' : ''}${ve.has(n.k) ? '' : ' hidden'}`); return propia ? f.replace(/ target="[^"]*" rel="noopener"/, '') : f; }).join('\n'); });
   h = h.replace(/<sc-if value="\{\{(\w+)\}\}"[^>]*>(.*?)<\/sc-if>/gs, (_, k, d) => `<div data-si="${k}"${v[k] ? '' : ' hidden'}>${d}</div>`);
   // Atributos y eventos
@@ -96,7 +96,7 @@ ${p.no ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <link rel="preload" href="/fuentes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilos.css?v=${vc}">
-${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script src="/app.js?v=${vj}" defer></script>
+${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script>if(/\\.workers\\.dev$/.test(location.hostname))location.replace('https://nelaapps.com'+location.pathname+location.search+location.hash)</script><script src="/app.js?v=${vj}" defer></script>
 </head>
 <body>
 ${h}
@@ -109,4 +109,4 @@ ${h}
 }
 const lista = Object.values(PAGINAS).filter((p) => !p.no);
 writeFileSync(new URL('sitemap.xml', raiz), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lista.map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>2026-12-25</lastmod></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(new URL('robots.txt', raiz), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+writeFileSync(new URL('robots.txt', raiz), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\nSitemap: ${BASE}/cheka/sitemap-index.xml\n`);

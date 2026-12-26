@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://nelaapps.com/sitemap.xml
+Sitemap: https://nelaapps.com/cheka/sitemap-index.xml
