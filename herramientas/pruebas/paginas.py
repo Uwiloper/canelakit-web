@@ -56,6 +56,14 @@ with sync_playwright() as w:
         for x in p.locator('[data-tema]').all()[1:]:
             x.click(); p.wait_for_timeout(450); ve(f() == int(x.locator('span').inner_text()), f'{t}: tema {x.inner_text()} muestra {f()}')
         ve(not er, f'{t}: errores en los recorridos {er[:3]}'); c.close(); print(t, 'listo')
+    # Pantallas bajas (720p con la barra del navegador): cada bloque entra entero debajo del menú, con 60 px de margen por el aire de arriba y abajo
+    for W, H in ((1280, 585), (1366, 633)):
+        c = b.new_context(viewport={'width': W, 'height': H}); p = c.new_page()
+        for r in R[:5] + ['/ayuda']:
+            p.goto(B + r, wait_until='networkidle'); p.wait_for_timeout(300)
+            for q, a in p.evaluate('''()=>[...document.querySelectorAll('.cheka,.cambio,.demo,.fin,.portada,.lado,.app-g,.pie-2')].map(e=>[e.className.toString().split(' ')[0],Math.round(e.getBoundingClientRect().height)])'''):
+                ve(a <= H - 78 + 60 + (78 if q == 'lado' else 0), f'{W}x{H} {r}: {q} mide {a} y no entra')
+        c.close()
     # Sin JavaScript y con movimiento reducido
     c = b.new_context(java_script_enabled=False); p = c.new_page(); p.goto(B + '/noticias'); ve('IGV' in p.inner_text('body') and p.locator('.fila-n').count() >= 20, 'sin JavaScript se leen las noticias'); p.goto(B + '/'); ve(p.locator('h1').is_visible(), 'sin JavaScript se ve el inicio'); c.close()
     b.close()

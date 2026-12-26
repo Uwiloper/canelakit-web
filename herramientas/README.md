@@ -16,7 +16,7 @@ Con las direcciones reales y comprimida: `python herramientas/pruebas/servir.py`
 
 `python herramientas/pruebas/paginas.py <dirección> [carpeta-de-fotos]` (una vez: `pip install playwright` y `playwright install chromium`).
 
-Recorre las nueve páginas en 1280×900, 1280×720, 390 y 320 px: errores, enlaces, anclas, imágenes, descripciones, desbordes, títulos y que no se nombre CanelaKit. También prueba el menú, los cinco pasos del pedido, Escuchar, los temas de Noticias, que la apertura no se repita y que se lea sin JavaScript. Se corre antes de pedir aprobación y otra vez contra la dirección publicada.
+En 1280×585 y 1366×633 (720p y laptop con la barra del navegador) comprueba que cada bloque entre entero en la pantalla. Recorre las nueve páginas en 1280×900, 1280×720, 390 y 320 px: errores, enlaces, anclas, imágenes, descripciones, desbordes, títulos y que no se nombre CanelaKit. También prueba el menú, los cinco pasos del pedido, Escuchar, los temas de Noticias, que la apertura no se repita y que se lea sin JavaScript. Se corre antes de pedir aprobación y otra vez contra la dirección publicada.
 
 ## Imágenes 3D (`3d/`)
 

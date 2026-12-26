@@ -200,7 +200,7 @@ body{margin:0}
 .k .fila-n p{margin:0;max-width:44em;font-size:17px;line-height:1.45}
 .k .tapa{height:100%;display:grid;place-items:center;box-sizing:border-box;padding:20px;container-type:inline-size}
 .k .tapa-n{background:#FFE9D6}.k .tapa-c{position:relative;background:#1DD382;overflow:hidden}.k .tapa-p{background:#FFE08A;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqi;align-items:center}
-.k .tapa img{display:block;max-width:100%;max-height:100%}
+.k .tapa img{display:block;max-width:100%;max-height:100%}.k .tapa-c img{height:auto}
 .k .arti{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:72px;align-items:start}
 .k .arti .texto{margin:0}
 .k .lado-n{display:flex;flex-direction:column;border-top:4px solid #35160A}
@@ -314,6 +314,38 @@ body{margin:0}
 .k .pie{border-radius:32px 32px 0 0;margin-top:-32px}.k .marca-pie{margin-top:72px}
 .k [data-m="izq"][data-v="abajo"]{translate:-44px 24px}.k [data-m="der"][data-v="abajo"]{translate:44px 24px}
 .k [data-m="izq"][data-v="arriba"]{translate:28px -20px}.k [data-m="der"][data-v="arriba"]{translate:-28px -20px}}
+/* Pantallas bajas (laptop, 720p): cada bloque entra entero debajo de la barra. Las medidas de siempre van en el estilo de cada bloque; aquí solo se achican. */
+@media (max-height:800px){@container (min-width:1000px){
+.k [style*="8cqi, 104px"]{padding-top:48px!important;padding-bottom:48px!important;gap:24px!important}
+.k [style*="78px + clamp(44px"]{padding-top:110px!important}
+.k [style*="padding: 0 20px clamp(64px"]{padding-top:0!important}
+.k #apps{padding-top:36px!important;gap:24px!important}
+.k [style*="4.6cqi, 56px"]{font-size:42px!important}
+.k [style*="6cqi, 76px"],.k [style*="5.2cqi, 66px"]{font-size:54px!important}
+.k #apps>* h2,.k #apps h2[style*="17em"]{max-width:none!important}
+.k .cheka{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.k .cheka [style*="4.4cqi, 56px"]{padding:28px 32px!important;gap:12px!important}.k .cheka .bt,.k .cheka button{padding-left:18px!important;padding-right:18px!important}
+.k .cheka [style*="5cqi, 64px"]{padding-top:36px!important}
+.k .cheka [style*="width: 118%"]{aspect-ratio:1.75;object-fit:cover;object-position:0 0}
+.k .demo,.k .lado,.k .dudas{gap:48px!important}
+.k .demo .izq{gap:14px!important}
+.k section[aria-labelledby="seguro-t"]{gap:44px!important}.k .dos>div>img[style*="13cqi, 150px"]{width:112px!important;top:-26px!important}
+.k .demo .derecha{width:100%;max-width:470px;justify-self:center}
+.k .pasos5{gap:6px}.k .paso{padding:9px 18px}
+.k .fin{padding-top:40px!important;padding-bottom:84px!important}
+.k .fin>img{width:auto!important;max-width:100%;max-height:380px}
+.k .portada>img{width:auto!important;max-width:100%;max-height:330px}
+.k main .portada{padding-bottom:40px!important}
+.k section:last-child>.portada{padding-bottom:84px!important}
+.k .app-g{padding:24px 32px;gap:8px}.k .app-g>img{height:150px;margin-bottom:4px}.k .app-g p{font-size:18px}
+.k .dos>div>img[style*="400px"]{width:auto!important;max-height:220px;margin-bottom:4px!important}
+.k .dos>div[style*="3.6cqi, 44px"]{padding:26px 34px!important;gap:10px!important}
+.k .fila{padding:18px 0}
+.k .portada-n{gap:32px}.k .portada-n .im{aspect-ratio:2.15}
+.k .fila-n{padding:16px 0}
+.k .lazo{padding:14px 0!important}
+.k .pie [style*="7cqi, 96px"]{padding-top:48px!important}
+.k .grupo>button{min-height:58px;font-size:28px}
+.k .marca-pie{margin-top:56px;width:86%;margin-inline:auto}}}
 @media print{.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
 @media (prefers-reduced-motion:reduce){.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
 </style>

@@ -39,6 +39,7 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 
 ## Velocidad
 
+- **Pantallas bajas** (hasta 800 px de alto; pedido del usuario, 2026-12-26): en 720p y laptops cada bloque entra entero debajo del menú. Las medidas compactas están juntas en `estilos.css`, «Pantallas bajas» (se editan en las maquetas, iguales en todas). Un bloque nuevo se revisa a 1280×585.
 - `python herramientas/pruebas/velocidad.py <dirección>` mide cada página como en un celular lento y **falla** si lo principal tarda más de 2,5 s, si la página salta o si pesa más de 450 KB al entrar. Se corre antes de cada publicación.
 - Cada equipo baja la imagen del tamaño que muestra. Al agregar o cambiar una imagen: `armar.mjs`, luego `python herramientas/paginas/medir.py <dirección local>` y otra vez `armar.mjs`.
 - Cómo se ordenan los datos para crecer: `herramientas/datos/LEEME.md`.
