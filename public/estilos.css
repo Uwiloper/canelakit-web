@@ -226,7 +226,6 @@ body{margin:0}
 /* Letras de la marca */
 .k .letras .l{display:inline-block;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
 .k .letras .esp{display:inline-block;width:.18em}
-@media (max-width:360px),(min-width:861px) and (max-width:980px){.k a[aria-label="Nela Apps, inicio"]{font-size:22px !important}}
 @keyframes brinca{35%{transform:translateY(-22%) rotate(-5deg)}70%{transform:translateY(4%)}}
 @media (hover:hover){.k a:hover>.letras .l{animation:brinca .5s cubic-bezier(.3,1.2,.5,1)}}
 .k .letras .l:nth-child(2){animation-delay:.04s}.k .letras .l:nth-child(3){animation-delay:.08s}.k .letras .l:nth-child(4){animation-delay:.12s}.k .letras .l:nth-child(6){animation-delay:.18s}.k .letras .l:nth-child(7){animation-delay:.22s}.k .letras .l:nth-child(8){animation-delay:.26s}.k .letras .l:nth-child(9){animation-delay:.3s}
@@ -340,3 +339,4 @@ body{margin:0}
 .k .marca-pie{margin-top:56px;width:86%;margin-inline:auto}}}
 @media print{.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
 @media (prefers-reduced-motion:reduce){.k [data-m]{translate:none!important;scale:none!important;opacity:1!important}}
+@media (max-width:360px),(min-width:861px) and (max-width:980px){.k a[aria-label="Nela Apps, inicio"]{font-size:22px !important}}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Esta página ya no está | Nela Apps</title>
+<meta name="theme-color" content="#BFE3FF">
+<link rel="icon" href="/img/nela-icono.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(/fuentes/fredoka-latin.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(/fuentes/rubik-latin.woff2) format("woff2")}
+    .en { --f: #BFE3FF; --t: #35160A; --s: #59321F; --b: #35160A; --bt: #FFE9D6; --p: #FFFFFF; --m: #8F3413; box-sizing: border-box; min-height: 100dvh; margin: 0; display: flex; flex-direction: column; background: var(--f); color: var(--t); font: 400 17px/1.5 "Inter Variable", Inter, "Rubik Variable", Rubik, system-ui, sans-serif; }
+    :root[data-tema=oscuro] .en, :root[data-tema=noche] .en { --f: #0B0F0D; --t: #EAF1ED; --s: #9BABA4; --b: #FFC52E; --bt: #35160A; --p: #1F2723; --m: #FFC52E; }
+        .en-cab { padding: 24px clamp(20px, 5vw, 56px); } .en-cab a { display: inline-block; } .en-cab img { display: block; height: 46px; width: auto; } .en-cab .oscuro { display: none; }
+    :root[data-tema=oscuro] .en-cab .claro, :root[data-tema=noche] .en-cab .claro { display: none; } :root[data-tema=oscuro] .en-cab .oscuro, :root[data-tema=noche] .en-cab .oscuro { display: block; }
+        .en-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 20px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+    .en-num { margin: 0; display: flex; align-items: center; justify-content: center; font: 700 clamp(130px, min(30vw, 38vh), 280px)/.9 "Fredoka", sans-serif; letter-spacing: -.03em; }
+    .en-num span { animation: en-cae .6s cubic-bezier(.22, 1.3, .36, 1) both; } .en-num span:last-child { animation-delay: .16s; }
+    .en-num img { width: 1.02em; height: auto; margin: 0 -.02em; animation: en-cae .7s cubic-bezier(.22, 1.3, .36, 1) .08s both, en-mece 3.4s ease-in-out 1s infinite; transform-origin: 50% 90%; }
+    @keyframes en-cae { from { opacity: 0; transform: translateY(-50px) rotate(-6deg); } }
+    @keyframes en-mece { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+    .en-titulo { margin: 10px 0 0; font: 600 clamp(28px, 4.4vw, 42px)/1.1 "Fredoka", sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+    .en-texto { margin: 0; max-width: 460px; color: var(--s); text-wrap: pretty; }
+    .en-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .en-bt { box-sizing: border-box; min-height: 54px; padding: 0 26px; border: 0; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center; background: var(--b); color: var(--bt); font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; }
+    .en-bt.suave { background: var(--p); color: var(--t); } .en-bt:hover { filter: brightness(1.08); }
+    .en :is(a, button):focus-visible { outline: 2px solid var(--m); outline-offset: 3px; }
+    .en-cuenta { margin: 10px 0 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; font-weight: 600; }
+    .en-cuenta button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--m); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .en-anillo { position: relative; width: 36px; height: 36px; display: grid; place-items: center; } .en-anillo svg { position: absolute; inset: 0; transform: rotate(-90deg); } .en-anillo b { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .en-anillo circle { fill: none; stroke-width: 3.5; stroke-linecap: round; } .en-anillo .pista { stroke: var(--p); } .en-anillo .va { stroke: var(--b); stroke-dasharray: 97.4; animation: en-anillo 10s linear forwards; }
+    @keyframes en-anillo { to { stroke-dashoffset: 97.4; } }
+    .en-cuenta.quieta .en-anillo { display: none; }
+    .en-ayuda { min-height: 44px; display: inline-flex; align-items: center; color: var(--s); font-size: 15px; font-weight: 600; }
+    @media (max-width: 480px) { .en-botones { width: 100%; flex-direction: column-reverse; } .en-bt { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .en-num :is(span, img) { animation: none; } }
+</style>
+</head>
+<body class="en">
+<header class="en-cab"><a href="/" aria-label="Nela, ir al inicio"><img src="/img/nela-claro.svg" alt="" width="83" height="46"></a></header>
+<main class="en-main">
+<h1 class="en-num" aria-label="Error 404"><span aria-hidden="true">4</span><img src="/img/caja-540.webp" alt="" width="540" height="427"><span aria-hidden="true">4</span></h1>
+<p class="en-titulo">Esta página ya no está</p>
+<p class="en-texto">Puede que el enlace esté mal escrito o que haya cambiado de lugar.</p>
+<div class="en-botones"><button type="button" class="en-bt suave" data-accion="atras">Volver atrás</button><a href="/" class="en-bt">Ir al inicio</a></div>
+<p class="en-cuenta" data-cuenta data-segundos="10" data-inicio="/"><span class="en-anillo" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="pista" cx="18" cy="18" r="15.5"/><circle class="va" cx="18" cy="18" r="15.5"/></svg><b data-n>10</b></span><span data-txt>Te llevamos al inicio en 10 segundos</span><button type="button" data-quedar>Quedarme aquí</button></p>
+<a href="https://wa.me/51992594145?text=NELA%20APPS%3A%20no%20encuentro%20una%20p%C3%A1gina" class="en-ayuda" target="_blank" rel="noopener">Escribir a soporte</a>
+</main>
+<script>
+const caja = document.querySelector('[data-cuenta]'), txt = caja.querySelector('[data-txt]'), inicio = caja.dataset.inicio;
+    let quedan = Number(caja.dataset.segundos) || 10;
+    const reloj = setInterval(() => {
+        quedan--;
+        caja.querySelector('[data-n]').textContent = String(quedan);
+        txt.textContent = quedan === 1 ? 'Te llevamos al inicio en 1 segundo' : `Te llevamos al inicio en ${quedan} segundos`;
+        if (quedan <= 0) { clearInterval(reloj); location.href = inicio; }
+    }, 1000);
+    caja.querySelector('[data-quedar]').addEventListener('click', (e) => { clearInterval(reloj); caja.classList.add('quieta'); txt.textContent = 'Listo, te quedas aquí.'; (e.currentTarget).remove(); });
+    document.querySelector('[data-accion]').addEventListener('click', (e) => (e.currentTarget).dataset.accion === 'otra' ? location.reload() : history.length > 1 ? history.back() : (location.href = inicio));
+</script>
+</body>
+</html>

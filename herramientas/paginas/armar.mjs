@@ -2,7 +2,6 @@
 // Cada página sale con todo su texto en el HTML (para Google y para quien no tiene JavaScript).
 // Lo que cambia al usarla queda marcado con data-b (atributos), data-t (texto) y data-on (eventos): lo mueve public/app.js.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { BASE, PAGINAS } from './datos.mjs';
 const aqui = new URL('.', import.meta.url), raiz = new URL('../../public/', import.meta.url);
@@ -60,14 +59,15 @@ function google(nombre) {
 const huella = (f) => createHash('sha256').update(readFileSync(new URL(f, raiz))).digest('hex').slice(0, 8);
 let css = null;
 const fuente = {};
-for (const n of Object.keys(PAGINAS)) { fuente[n] = readFileSync(new URL(`maqueta/${n}.dc.html`, aqui), 'utf8'); const c = fuente[n].match(/<style>(.*?)<\/style>/s)[1]; if (!css || c.length > css.length) css = c; }
+const ARMA = Object.entries(PAGINAS).filter(([, p]) => !p.fuera);
+for (const [n] of ARMA) { fuente[n] = readFileSync(new URL(`maqueta/${n}.dc.html`, aqui), 'utf8'); const c = fuente[n].match(/<style>(.*?)<\/style>/s)[1]; if (!css || c.length > css.length) css = c; }
 writeFileSync(new URL('estilos.css', raiz), `/* Sale de la maqueta con herramientas/paginas/armar.mjs: no lo edites a mano. */
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(/fuentes/fredoka-latin.woff2) format("woff2")}
 @font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(/fuentes/rubik-latin.woff2) format("woff2")}
 [hidden]{display:none!important}
 ${css.trim()}\n`);
 const vc = huella('estilos.css'), vj = huella('app.js');
-for (const [n, p] of Object.entries(PAGINAS)) {
+for (const [n, p] of ARMA) {
   const u = BASE + p.ruta, h = cuerpo(fuente[n], n).replace(/<div class="k (\w+)"/, `<div id="nela" data-ruta="${p.ruta}" class="k $1"`);
   const html = `<!doctype html>
 <html lang="es-PE">
@@ -105,8 +105,10 @@ ${h}
 `;
   // La apertura completa se ve solo la primera vez: se decide antes de pintar.
   const listo = p.ruta === '/' ? html.replace(/(<div id="nela"[^>]*>)/, `$1<script>try{if(sessionStorage.getItem('nela-apertura'))document.getElementById('nela').className='k breve'}catch(e){}</script>`) : html;
-  const f = new URL(p.archivo, raiz); mkdirSync(dirname(f.pathname), { recursive: true }); writeFileSync(f, listo); console.log(p.archivo.padEnd(56), Math.round(listo.length / 1024), 'KB');
+  const f = new URL(p.archivo, raiz); mkdirSync(new URL('.', f), { recursive: true }); writeFileSync(f, listo); console.log(p.archivo.padEnd(56), Math.round(listo.length / 1024), 'KB');
 }
-const lista = Object.values(PAGINAS).filter((p) => !p.no);
+// La página de error de Nela, igual a la de Cheka, Tesoro y el periódico (src/components/ErrorNela.astro de esos repos)
+writeFileSync(new URL('404.html', raiz), readFileSync(new URL('error.html', aqui), 'utf8'));
+const lista = ARMA.map(([, p]) => p).filter((p) => !p.no);
 writeFileSync(new URL('sitemap.xml', raiz), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lista.map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>2026-12-25</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(new URL('robots.txt', raiz), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\nSitemap: ${BASE}/cheka/sitemap-index.xml\n`);

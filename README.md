@@ -16,7 +16,7 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 | `/apps` | Cheka y las cuatro en construcción |
 | `/empezar` | Tres pasos para probar Cheka |
 | `/nosotros` | La historia |
-| `/noticias` y dos notas propias | Las notas de Nela y enlaces a Chekalo, con su origen escrito |
+| `/noticias` | nela noticias: no se arma aquí, la sirve `cheka-web` en esta misma dirección |
 | `/ayuda` | Dudas |
 | `404.html` | Página no encontrada |
 
@@ -30,7 +30,8 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 ## Reglas
 
 - Todo el texto está en el HTML: se lee sin JavaScript.
-- **Cada app tiene sus noticias y su diseño** (decisión del usuario, 2026-12-25). Las de Cheka se escriben y se leen en Cheka (Chekalo); aquí solo se enlazan. Tesoro tendrá las suyas.
+- **Las noticias son de Nela: un solo periódico** (decisión del usuario, 2026-12-26; reemplaza a «cada app tiene sus noticias», del 25). Se llama nela noticias y se lee en `nelaapps.com/noticias`. Cada nota lleva la app de la que habla (Cheka, Tesoro o Nela) y un tema: son sus secciones. Diseño de periódico: cabecera grande, líneas canela, una nota principal y dos columnas como máximo; el color de cada app solo marca su sección. Keka comenta solo en las de Cheka. Lo construye `cheka-web` (`src/pages/periodico`) y se escribe en nela admin.
+- **Una sola página de error** (2026-12-26): 403, 404, 500 y 503 con la caja 3D en lugar del 0, contador de 10 segundos para volver y «Quedarme aquí». Es la misma en el panel, Tesoro, la web de Cheka, el periódico y la web de Nela.
 - La apertura completa se ve una vez por visita y solo en Inicio. La barra nunca entra animada. Se respeta «reducir movimiento».
 - Lo que no funciona dice «En construcción». Máximo dos columnas.
 - Letras propias (`public/fuentes/`): Fredoka en titulares, Rubik en textos.
@@ -55,7 +56,7 @@ Dominio comprado en Cloudflare el 2026-12-25. La lista completa de apps, página
 | Dirección | Qué es |
 |---|---|
 | `nelaapps.com` | Esta web |
-| `nelaapps.com/cheka` | La web de Cheka, con sus noticias (repo `cheka-web`) |
+| `nelaapps.com/cheka` | La web de Cheka (repo `cheka-web`, que también construye `/noticias`) |
 | `nelaapps.com/tesoro`, `/catalogo`, `/almacen`, `/reparto` | La web de cada app, cuando exista. Hoy llevan a `/apps` (`public/_redirects`) |
 | `tesoro.nelaapps.com` | Tesoro |
 | `cheka.nelaapps.com` | El panel de Cheka y la cuenta de Nela |
