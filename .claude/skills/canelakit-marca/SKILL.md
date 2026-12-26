@@ -49,7 +49,7 @@ Inspirada en Canela, una pitbull «tosca» por fuera y cariñosa en casa. Canela
 - **Logo** (aprobado el 2026-12-25): «nela» con la n que baja y subraya en amarillo #FFD00F. La segunda palabra cambia según el lugar: apps (web), noticias, panel (dueño del negocio) y admin (superadmin); va más delgada y en otro color. Archivos: `public/img/nela-claro.svg` (fondo claro), `nela-oscuro.svg` (fondo oscuro) y `nela-icono.svg`.
 
 ## Direcciones (decisión del 2026-12-22, tarea w-25 de la Ruta Cheka)
-`nelaapps.com` empresa · `cheka.nelaapps.com` web de Cheka · `app.nelaapps.com` panel con todos los módulos (la cuenta es de Nela) · `tesoro.nelaapps.com` Tesoro · `admin.nelaapps.com` admin. Dominio comprado en Cloudflare el 2026-12-25. Las direcciones anteriores siguen vivas. Todo corre en Cloudflare.
+`nelaapps.com` empresa · `chekaweb.nelaapps.com` web de Cheka · `cheka.nelaapps.com` panel con todos los módulos (la cuenta es de Nela) · `tesoro.nelaapps.com` Tesoro · `admin.nelaapps.com` admin. Dominio comprado en Cloudflare el 2026-12-25. Las direcciones anteriores siguen vivas. Todo corre en Cloudflare.
 
 ## Firma
 Pies de página: «© {año} Nela Apps · Cheka es un producto de Nela Apps». El id de la app (`com.uwil.cheka`) no se toca sin orden del usuario.
