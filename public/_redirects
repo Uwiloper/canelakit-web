@@ -9,3 +9,8 @@
 /blog/* /noticias/:splat 301
 /chekalo /noticias 301
 /tendencias /noticias/tendencias 301
+# Lo legal de Nela (nelaapps.com/legal) también lo sirve cheka-web; estas son otras formas de llegar
+/terminos /legal/terminos 301
+/privacidad /legal/privacidad 301
+/libro-de-reclamaciones /legal/libro-de-reclamaciones 301
+/promociones /legal/promociones 301

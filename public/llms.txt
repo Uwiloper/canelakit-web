@@ -14,7 +14,7 @@
 - [Tutoriales de Cheka](https://nelaapps.com/cheka/tutoriales): guías paso a paso.
 - [Pedir Cheka](https://nelaapps.com/cheka/tester): inscripción a la prueba.
 - [Noticias para negocios peruanos](https://nelaapps.com/noticias): pagos, SUNAT, estafas y consejos, con fuentes.
-- [Nosotros](https://nelaapps.com/nosotros) y [política de privacidad](https://nelaapps.com/cheka/privacidad).
+- [Nosotros](https://nelaapps.com/nosotros) y [política de privacidad](https://nelaapps.com/legal/privacidad).
 
 ## Preguntas frecuentes
 

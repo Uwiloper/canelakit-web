@@ -139,7 +139,7 @@ writeFileSync(new URL('llms.txt', raiz), `# Nela Apps
 - [Tutoriales de Cheka](${BASE}/cheka/tutoriales): guías paso a paso.
 - [Pedir Cheka](${BASE}/cheka/tester): inscripción a la prueba.
 - [Noticias para negocios peruanos](${BASE}/noticias): pagos, SUNAT, estafas y consejos, con fuentes.
-- [Nosotros](${BASE}/nosotros) y [política de privacidad](${BASE}/cheka/privacidad).
+- [Nosotros](${BASE}/nosotros) y [política de privacidad](${BASE}/legal/privacidad).
 
 ## Preguntas frecuentes
 
