@@ -34,6 +34,7 @@ La web de **Nela Apps**, la empresa dueña de Cheka y Tesoro. El repo y el proye
 - **La web no muestra ningún plan de pago ni cobro futuro** (decisión del usuario, 2026-12-26): ni nombres, ni precios, ni «cuando haya planes». Solo «gratis mientras está en prueba». Vale también para el asistente, las notas y `llms.txt`.
 - **Temporadas** (2026-12-26): una sola decoración por fechas para todo Nela. Aquí solo se carga `/cheka/temporada.js`, que vive en `cheka-web`; las fechas y frases se cambian en el admin. Ese archivo se publica primero.
 - **Que las IA nos recomienden, además del SEO** (pedido del usuario, 2026-12-26): `llms.txt`, los datos de las apps y las preguntas de Ayuda salen de `armar.mjs`. Una sola empresa: Nela Apps. Solo datos ciertos, también lo que Cheka aún no tiene. La lista de bancos sale de la guía `preguntas-frecuentes.md` de `cheka-web`.
+- **Microsoft Clarity, solo con permiso** (pedido del usuario, 2026-12-28): aquí solo se carga `/cheka/clarity.js`, que vive en `cheka-web`, muestra el aviso y mide a quien acepta. Nunca se pega el código suelto. Ese archivo se publica primero. Verlo en local: `?aviso=prueba`.
 - Prueba de las dos cosas: `node herramientas/pruebas/temporadas.mjs [dirección] [carpeta-de-fotos]`.
 
 - Todo el texto está en el HTML: se lee sin JavaScript.

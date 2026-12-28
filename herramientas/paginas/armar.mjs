@@ -107,7 +107,7 @@ ${p.no ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <link rel="preload" href="/fuentes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilos.css?v=${vc}">
-${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script>if(/\\.workers\\.dev$/.test(location.hostname))location.replace('https://nelaapps.com'+location.pathname+location.search+location.hash)</script><script src="/app.js?v=${vj}" defer></script><script src="/cheka/temporada.js" defer></script>
+${p.no ? '' : `<script type="application/ld+json">${google(n)}</script>\n`}<script>if(/\\.workers\\.dev$/.test(location.hostname))location.replace('https://nelaapps.com'+location.pathname+location.search+location.hash)</script><script src="/app.js?v=${vj}" defer></script><script src="/cheka/temporada.js" defer></script><script src="/cheka/clarity.js" defer></script>
 </head>
 <body>
 ${h}
